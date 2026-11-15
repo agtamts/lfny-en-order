@@ -88,6 +88,18 @@ gh repo create snl-en-order --public --source=. --push
 >
 > 不收集任何数据，所有设置只存在本地。
 
+
+### 图片规格（商店最容易卡的地方）
+
+| 栏位 | 尺寸 | 文件 | 要求 |
+|---|---|---|---|
+| Store icon（商品图标） | **128×128** | `docs/store-icon-128.png`（或 `.jpg`） | **必须不透明**——带透明圆角的 PNG 会被拒，报错文案是 "The image size is incorrect"，其实是 alpha 通道的问题 |
+| Screenshot（截图） | 1280×800 或 640×400 | `docs/screenshot.png` | PNG/JPEG，不能有透明 |
+| Small promo tile（可选） | 440×280 | — | 不做也行 |
+| Marquee（可选） | 1400×560 | — | 只在首页推荐位用 |
+
+扩展包里 `extension/icon*.png` 保留透明没关系，Chrome 运行时接受；只有**商品页那一栏**要求不透明。
+
 ### 5. 审核
 
 - 提交后一般 1–3 个工作日；首次提交可能更久
