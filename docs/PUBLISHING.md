@@ -100,6 +100,32 @@ gh repo create snl-en-order --public --source=. --push
 
 扩展包里 `extension/icon*.png` 保留透明没关系，Chrome 运行时接受；只有**商品页那一栏**要求不透明。
 
+### 权限理由（整段复制进后台，各 ≤1000 字符）
+
+**storage**（585 字符）
+
+```
+Used only for three small pieces of local state, all required by the single purpose:
+
+1) Order cache — the broadcast order computed for the open episode playlist, cached 7 days so the SNL wiki is not queried on every page load.
+2) Manual order — when the user corrects the running order with the ▲▼ buttons, that per-episode order must survive reloads.
+3) Resume point — the clip last watched in each episode, so the panel can offer "Resume #7".
+
+chrome.storage.local only. Nothing is synced, transmitted, sold or shared, and no personal data is stored. Uninstalling deletes all of it.
+```
+
+**Host permission**（889 字符）
+
+```
+1) https://www.youtube.com/* — the content script that implements the single purpose. On an SNL episode playlist it reads the playlist title plus the clip titles/video IDs the page already shows, then loads the next clip of that same playlist in broadcast order. It does not read account, comment or history data, and stays inactive on every other YouTube page (the UI is hidden unless an official "SNL | Season N Episode M | Host" playlist is detected).
+
+2) https://snl.fandom.com/* — read-only GETs to the public MediaWiki API (action=parse&prop=wikitext) for that episode's lineup table, the source of the broadcast order. Only the episode page name is sent (e.g. "May 16, 2026"), credentials omitted: no cookies, tokens or identifiers.
+
+No tabs, history, bookmarks, scripting or debugger permissions are requested. The only thing added to the page is the extension's own overlay panel.
+```
+
+> 要点：审核员最在意「这个权限是不是单一用途必需」。这两段都写清了**具体存了什么/读了什么**、**只在什么条件下运行**、**没有申请哪些权限**。Host 那段同时覆盖了 `snl.fandom.com` 的 host permission 和 `youtube.com` 的 content script 匹配范围——后台把它们算在同一个框里。
+
 ### 5. 审核
 
 - 提交后一般 1–3 个工作日；首次提交可能更久
