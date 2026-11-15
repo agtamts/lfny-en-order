@@ -21,6 +21,9 @@
   const FALLBACK = {
     resetOrder: "Reset order", resumeFrom: "Resume #$1", clipsCount: "$1 clips",
     other: "Other", cutForTime: "Cut for Time", postBroadcast: "Post-Broadcast",
+    qLowMatch: "Order may be off: this clip was matched loosely.",
+    qWuOrder: "Weekend Update clip order is inferred from the upload order.",
+    qFallback: "Order came from the bundled snapshot (the wiki was unreachable).",
   };
   const t = (key, subs) => {
     try {
@@ -142,14 +145,16 @@
       } catch (e) { log("wiki 失败", e); }
     }
     let blocks = null;
+    let usedFallback = false;
     if (rows && rows.length >= 5) blocks = window.SNL.match(rows, items);
     if (!blocks) {
       const fb = await loadFallback();
-      if (fb[pid]) blocks = fb[pid].blocks;
+      if (fb[pid]) { blocks = fb[pid].blocks; usedFallback = true; }
     }
     if (!blocks) return null;
     const v = { label: meta ? meta.label : plTitle, season: meta ? meta.season : 0,
-                ep: meta ? meta.ep : 0, blocks, n: items.length, schema: ORDER_SCHEMA };
+                ep: meta ? meta.ep : 0, blocks, n: items.length, schema: ORDER_SCHEMA,
+                fallback: usedFallback };
     await set({ [key]: { v, ts: Date.now() } });
     return v;
   }
@@ -413,6 +418,7 @@
     .n{width:20px;text-align:right;color:#77838f;font-size:11px;flex:none}
     .tt{font-size:12px;color:#dfe6ee;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .k{font-size:10px;color:#77838f;flex:none}
+    .q{flex:none;color:#e6a23c;font-size:10px;margin-left:6px;cursor:help;opacity:.85}
     .k.cold{color:#ffd21f}.k.mono{color:#e39bff}.k.sketch{color:#ff8a7a}.k.prerec{color:#7fb3ff}
     .k.wu{color:#e6a23c}.k.music{color:#8fd6a0}.k.other{color:#8b98a5}
     .mv{display:flex;justify-content:flex-end;gap:2px;flex:none;width:32px;opacity:0}
@@ -534,8 +540,10 @@
       b.videos.forEach((v, si) => {
         cnt[g] += 1;
         const li = el("li", S.queue.indexOf(v.vid) === cur ? "cur" : "");
-        li.append(el("span", "n", `${prefix(g)}${cnt[g]}`),
-                  el("span", "tt", rowTitle(b, v, multi)),
+        const tt = el("span", "tt", rowTitle(b, v, multi));
+        const q = doubtTip(b, si, multi);
+        if (q) tt.append(q);
+        li.append(el("span", "n", `${prefix(g)}${cnt[g]}`), tt,
                   tagOf(b), arrowsFor(b, v, multi, si));
         li.onclick = () => navigateTo(v.vid, S.pid);
         ol.append(li);
@@ -562,6 +570,18 @@
   }
 
   function playableBlocks() { return displayBlocks().filter(b => b.videos.length); }
+
+  // 顺序存疑的小标记：只有真的不确定才出现
+  function doubtTip(b, si, multi) {
+    const flags = b.flags || [];
+    let key = null;
+    if (flags.includes("low-match") || flags.includes("renamed")) key = "qLowMatch";
+    else if (flags.includes("wu-order") && si === 0) key = "qWuOrder";   // 整组只在第一行标一次
+    if (!key) return null;
+    const s = el("span", "q", " ?");
+    s.title = t(key);
+    return s;
+  }
 
   function renderPill() {
     if (!S.pill) return;
@@ -593,6 +613,7 @@
         const r = await resolveOrder(pid, title, items);
         if (r) {
           S.blocks = r.blocks; S.label = r.label; S.season = r.season; S.ep = r.ep;
+          S.usedFallback = !!r.fallback;
           const co = (await get("custom:" + pid))["custom:" + pid];
           S.custom = co && co.length ? co : null;
           S.pos = (await get("pos:" + pid))["pos:" + pid] || null;

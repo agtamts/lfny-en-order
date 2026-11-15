@@ -188,7 +188,7 @@
         const s = sim(sub, v.clean.split(":").slice(1).join(":"));
         if (s > bs) { best = v; bs = s; }
       }
-      if (best && bs >= 0.6) { best.used = true; matches.push({ src: "wu_sub", title: r.title, idx: [best.i] }); }
+      if (best && bs >= 0.6) { best.used = true; matches.push({ src: "wu_sub", title: r.title, idx: [best.i], score: bs }); }
     }
 
     // B: 逐行贪心匹配
@@ -225,7 +225,7 @@
     for (const s of scored) {
       if (s.v.used || taken.has(s.r.title) || s.score < 0.45) continue;
       s.v.used = true; taken.add(s.r.title);
-      matches.push({ src: "row", title: s.r.title, idx: [s.v.i] });
+      matches.push({ src: "row", title: s.r.title, idx: [s.v.i], score: s.score });
     }
 
     // C: 剩下的 Weekend Update 片段归到主条目，保持片单顺序
@@ -256,7 +256,7 @@
         if (sub) s += 0.3;
         if (s > bs) { best = v; bs = s; }
       }
-      if (best && bs >= 0.55) { best.used = true; matches.push({ src: "renamed", title: r.title, idx: [best.i] }); }
+      if (best && bs >= 0.55) { best.used = true; matches.push({ src: "renamed", title: r.title, idx: [best.i], score: bs }); }
     }
 
     // 维基有、片单没有
@@ -275,17 +275,28 @@
       if (!groupOf.has(r.title)) groupOf.set(r.title, r.group || 0);
     });
 
-    return matches.map(m => ({
-      wiki: m.title,
-      // fandom 把 Monologue 归在 Other 里，但标题出现 monologue 就单列
-      cat: (MONO.test(m.title) || m.idx.some(i => MONO.test(vids[i].clean)))
-        ? "Monologue" : (catOf.get(m.title) || "Other"),
-      group: groupOf.get(m.title) || 0,
-      kind: m.idx.length ? classify(m.title) : "missing",
-      missing: !m.idx.length,
-      src: m.src,
-      videos: m.idx.sort((x, y) => x - y).map(i => ({ vid: vids[i].vid, title: vids[i].clean, i: vids[i].i })),
-    }));
+    return matches.map(m => {
+      const cat = (MONO.test(m.title) || m.idx.some(i => MONO.test(vids[i].clean)))
+        ? "Monologue" : (catOf.get(m.title) || "Other");
+      const flags = [];
+      // 相似度偏低 = 这段可能是靠猜配上的
+      if (m.score != null && m.score < 0.62) flags.push("low-match");
+      // Weekend Update 内部几条的先后是按片单上传顺序推的，维基只给一条
+      if (cat === "Weekend Update" && m.idx.length > 1) flags.push("wu-order");
+      // 靠"改名"阶段兜上的，也提示一下
+      if (m.src === "renamed") flags.push("renamed");
+      return {
+        wiki: m.title,
+        cat,
+        group: groupOf.get(m.title) || 0,
+        kind: m.idx.length ? classify(m.title) : "missing",
+        missing: !m.idx.length,
+        src: m.src,
+        confidence: m.score != null ? Math.round(m.score * 100) / 100 : null,
+        flags,
+        videos: m.idx.sort((x, y) => x - y).map(i => ({ vid: vids[i].vid, title: vids[i].clean, i: vids[i].i })),
+      };
+    });
   }
 
   const API = { match, classify, sim, stripSnl, norm,

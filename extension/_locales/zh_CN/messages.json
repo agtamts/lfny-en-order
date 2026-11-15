@@ -32,5 +32,14 @@
   },
   "postBroadcast": {
     "message": "Post-Broadcast"
+  },
+  "qLowMatch": {
+    "message": "这段的顺序可能不准：属于宽松匹配。"
+  },
+  "qWuOrder": {
+    "message": "Weekend Update 内部顺序是按上传顺序推断的。"
+  },
+  "qFallback": {
+    "message": "顺序来自内置备份（当时连不上维基）。"
   }
 }

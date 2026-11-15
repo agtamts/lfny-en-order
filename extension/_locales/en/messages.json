@@ -32,5 +32,14 @@
   },
   "postBroadcast": {
     "message": "Post-Broadcast"
+  },
+  "qLowMatch": {
+    "message": "Order may be off: this clip was matched loosely."
+  },
+  "qWuOrder": {
+    "message": "Weekend Update clip order is inferred from the upload order."
+  },
+  "qFallback": {
+    "message": "Order came from the bundled snapshot (the wiki was unreachable)."
   }
 }
