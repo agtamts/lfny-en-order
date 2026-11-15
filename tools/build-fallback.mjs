@@ -36,7 +36,7 @@ for (const k of keys) {
     out[pid] = {
       label: `S${season}E${ep}`,
       blocks: blocks.map(b => ({
-        wiki: b.wiki, cat: b.cat, group: b.group,
+        wiki: b.wiki, cat: b.cat, group: b.group, ...(b.extra ? { extra: true } : {}),
         videos: b.videos.map(v => ({ vid: v.vid, title: v.title })),
       })),
     };

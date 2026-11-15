@@ -575,7 +575,8 @@
   function doubtTip(b, si, multi) {
     const flags = b.flags || [];
     let key = null;
-    if (flags.includes("low-match") || flags.includes("renamed")) key = "qLowMatch";
+    if (flags.includes("alias")) key = "qAlias";
+    else if (flags.includes("low-match") || flags.includes("renamed")) key = "qLowMatch";
     else if (flags.includes("wu-order") && si === 0) key = "qWuOrder";   // 整组只在第一行标一次
     if (!key) return null;
     const s = el("span", "q", " ?");

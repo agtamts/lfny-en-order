@@ -10,6 +10,15 @@ const FIX = path.join(ROOT, "tools/fixtures");
 const UPDATE = process.argv.includes("--update");
 const CATS = new Set(["Cold Open", "Monologue", "Sketch", "Pre-recorded", "Weekend Update", "Music Performance", "Other"]);
 
+// 人工核对过的金标准：断言「某一行必须由某条视频占位」。
+// 和 expected 快照不同，这些是查过维基原文后写下的，用来防算法退化。
+const GOLD = {
+  S51E1: [
+    { row: "The Kid From Number Eight", contains: "El Chavo Del Ocho",
+      why: "维基简介写明 The Kid From Number Eight 就是 El Chavo Del Ocho 的英文版" },
+  ],
+};
+
 let fail = 0;
 const files = readdirSync(FIX).filter(f => f.endsWith(".json")).sort();
 if (!files.length) { console.log("没有 fixtures"); process.exit(1); }
@@ -40,6 +49,13 @@ for (const file of files) {
   if (lost.length) problems.push(`有条目没进队列：${lost.map(v => v.title).join(" / ")}`);
 
   const name = `S${fx.season}E${fx.ep}`;
+  for (const g of GOLD[name] || []) {
+    const blk = blocks.find(b => b.wiki === g.row);
+    if (!blk) problems.push(`金标准：${g.row} 这一行不在输出里`);
+    else if (!blk.videos.some(v => v.title.includes(g.contains)))
+      problems.push(`金标准：${g.row} 应落「${g.contains}」（${g.why}），实际是 ${
+        blk.videos.map(v => v.title).join(" / ") || "未上传"}`);
+  }
   if (problems.length) {
     fail++;
     console.log(`✗ ${name}  ${problems.length} 个问题`);

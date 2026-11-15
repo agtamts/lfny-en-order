@@ -65,7 +65,12 @@
         if (a && !COLORS.test(a)) { title = cleanWiki(a); break; }
         if (a && color === null) color = a.toLowerCase();
       }
-      if (title) rows.push({ title, cat: COLOR_CAT[color || ""] || "Other" });
+      if (title) {
+        // 简介里常写着别名（"…El Chavo Del Ocho - or, 'The Kid From Number 8.'"），
+        // 别名匹配只靠它，所以必须留下
+        const summary = args.length >= 4 ? cleanWiki(args[args.length - 1]).slice(0, 400) : "";
+        rows.push({ title, cat: COLOR_CAT[color || ""] || "Other", summary });
+      }
       i = j;
     }
     return rows;
@@ -259,6 +264,41 @@
       if (best && bs >= 0.55) { best.used = true; matches.push({ src: "renamed", title: r.title, idx: [best.i], score: bs }); }
     }
 
+    // E: 维基简介里写的别名（例：The Kid From Number Eight 的简介里有 El Chavo Del Ocho）
+    const aliasRows = rows.filter(r => !has(r.title) &&
+      !["montage", "bumper", "goodbye"].includes(classify(r.title)));
+    if (aliasRows.length) {
+      const pool = vids.filter(v => !v.used && !v.wu);
+      const scored = [];
+      for (const r of aliasRows) {
+        const hay = new Set(norm(`${r.title} ${r.summary || ""}`).split(" "));
+        if (!hay.size) continue;
+        for (const v of pool) {
+          const toks = [...distinct(v.clean)].filter(t => t.length >= 4);
+          if (!toks.length) continue;
+          const hit = toks.filter(t => hay.has(t)).length;
+          const score = hit / toks.length;
+          if (hit >= 2 && score >= 0.5) scored.push({ score, v, r });
+        }
+      }
+      scored.sort((a, b) => b.score - a.score);
+      for (const s of scored) {
+        if (s.v.used || has(s.r.title)) continue;
+        // 同一视频对两行的分数太接近就不猜，宁可留成 extra
+        const rival = scored.find(x => x.v === s.v && x.r.title !== s.r.title && !has(x.r.title));
+        if (rival && s.score - rival.score < 0.15) continue;
+        s.v.used = true;
+        matches.push({ src: "alias", title: s.r.title, idx: [s.v.i], score: s.score });
+      }
+    }
+
+    // 片单里有、维基里没有的：不静默丢，单列出来
+    for (const v of vids) {
+      if (v.used) continue;
+      v.used = true;
+      matches.push({ src: "extra", title: v.clean, idx: [v.i], extra: true });
+    }
+
     // 维基有、片单没有
     for (const r of rows) {
       if (has(r.title) || ["montage", "bumper", "goodbye"].includes(classify(r.title))) continue;
@@ -276,8 +316,10 @@
     });
 
     return matches.map(m => {
-      const cat = (MONO.test(m.title) || m.idx.some(i => MONO.test(vids[i].clean)))
-        ? "Monologue" : (catOf.get(m.title) || "Other");
+      const cat = m.extra
+        ? (MONO.test(m.title) ? "Monologue" : "Other")
+        : (MONO.test(m.title) || m.idx.some(i => MONO.test(vids[i].clean)))
+          ? "Monologue" : (catOf.get(m.title) || "Other");
       const flags = [];
       // 相似度偏低 = 这段可能是靠猜配上的
       if (m.score != null && m.score < 0.62) flags.push("low-match");
@@ -285,10 +327,13 @@
       if (cat === "Weekend Update" && m.idx.length > 1) flags.push("wu-order");
       // 靠"改名"阶段兜上的，也提示一下
       if (m.src === "renamed") flags.push("renamed");
+      // 靠维基简介里的别名称配上的（如 The Kid From Number Eight = El Chavo Del Ocho）
+      if (m.src === "alias") flags.push("alias");
       return {
         wiki: m.title,
         cat,
-        group: groupOf.get(m.title) || 0,
+        group: m.extra ? 2 : (groupOf.get(m.title) || 0),
+        extra: !!m.extra,
         kind: m.idx.length ? classify(m.title) : "missing",
         missing: !m.idx.length,
         src: m.src,

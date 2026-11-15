@@ -41,5 +41,8 @@
   },
   "qFallback": {
     "message": "Order came from the bundled snapshot (the wiki was unreachable)."
+  },
+  "qAlias": {
+    "message": "Matched through an alternate title named in the wiki summary."
   }
 }
