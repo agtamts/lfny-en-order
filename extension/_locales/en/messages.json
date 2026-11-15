@@ -3,7 +3,7 @@
     "message": "SNL en order"
   },
   "extDesc": {
-    "message": "Auto-detects Saturday Night Live episode playlists on YouTube, puts the clips back in the order they actually aired, and plays them back to back."
+    "message": "Plays SNL episode playlists on YouTube in the order the clips actually aired, back to back."
   },
   "resetOrder": {
     "message": "Reset order"

@@ -53,7 +53,9 @@ gh repo create snl-en-order --public --source=. --push
 ### 4. 文案（可直接复制）
 
 **English — short description**
-> Plays SNL episode playlists on YouTube in the order the sketches actually aired.
+> Plays SNL episode playlists on YouTube in the order the clips actually aired, back to back.
+
+（商店描述上限 **132 字符**，manifest 里的 `__MSG_extDesc__` 也按语言校验；`package.sh` 现在会预检这一条，超了直接拒绝打包。）
 
 **English — detailed description**
 > SNL's official YouTube channel puts every clip of an episode into one playlist — but not in broadcast order, and Weekend Update is split into several clips.
