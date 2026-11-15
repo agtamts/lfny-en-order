@@ -107,3 +107,27 @@ bash package.sh
 - **商标**：扩展名和描述避免暗示官方；建议在描述里保留 "unofficial fan tool" 这句话
 - **YouTube 服务条款**：扩展只是切换播放哪一条视频（等同于用户自己点播单里的下一条），不下载、不遮挡、不修改广告；这类"播放列表排序"扩展商店里已有很多
 - **不要用 `--load-extension` 发布流程**：Chrome 137 起该参数已移除，本地测试只能走「加载已解压」
+
+---
+
+## 四、同类扩展与定位（写商品页时用得上）
+
+商店里「YouTube 播放列表排序」类扩展不少，但它们解决的是另一个问题：
+
+| 扩展 | 用户量 / 评分 | 实际做什么 |
+|---|---|---|
+| Youtube Playlist Reverser | 2 万 / 4.2★ | 一键把自己播放列表倒序 |
+| Playlist Sorter for YouTube | 343 / 5.0★ | 按标题、日期排序，可倒序，显示上传日期 |
+| YouTube Playlist Organizer | 10 / 5.0★ | 用 AI 把 Watch Later 按主题分组，或按时长/标题/频道排序 |
+
+同类还有 YouTube Playlist Date Sorter、Independent YouTube Playlist Manager、Playlist Pro for YouTube、YouTube Playlist Tools、YouTube Sort 等。
+
+**共同点**：都是按**元数据**（日期/标题/时长/主题）重排，而且多数要**修改你自己的播放列表**（需要登录、会动你的数据）。
+
+**我们的差异（商品页重点讲这个）**：
+1. 顺序来自**外部权威来源**（SNL Fandom 维基的当期播出剧本），不是按元数据猜的；
+2. **不修改你的播放列表**，只在本地覆盖播放顺序；
+3. 一段播完**自动接下一段**，一期播完自动进下一期；
+4. 还原电视结构：正式播出 / CUT FOR TIME / POST-BROADCAST 分区，带段落分类标签。
+
+审核风险由此可控：不下载内容、不碰广告、不改用户数据，只是切换播放哪一条。
