@@ -542,9 +542,9 @@
         const li = el("li", S.queue.indexOf(v.vid) === cur ? "cur" : "");
         const tt = el("span", "tt", rowTitle(b, v, multi));
         const q = doubtTip(b, si, multi);
-        if (q) tt.append(q);
-        li.append(el("span", "n", `${prefix(g)}${cnt[g]}`), tt,
-                  tagOf(b), arrowsFor(b, v, multi, si));
+        li.append(el("span", "n", `${prefix(g)}${cnt[g]}`), tt);
+        if (q) li.append(q);          // 放在标题外面，否则长标题截断时标记会被一起裁掉
+        li.append(tagOf(b), arrowsFor(b, v, multi, si));
         li.onclick = () => navigateTo(v.vid, S.pid);
         ol.append(li);
       });
