@@ -31,4 +31,5 @@ Removing the extension deletes all of it.
 
 ## Contact
 
-Open an issue in this repository.
+Use the developer contact email shown on the Chrome Web Store listing for
+"SNL en order".
