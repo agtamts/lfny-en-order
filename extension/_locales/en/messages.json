@@ -1,0 +1,36 @@
+{
+  "extName": {
+    "message": "SNL en order"
+  },
+  "extDesc": {
+    "message": "Auto-detects Saturday Night Live episode playlists on YouTube, puts the clips back in the order they actually aired, and plays them back to back."
+  },
+  "resetOrder": {
+    "message": "Reset order"
+  },
+  "resumeFrom": {
+    "message": "Resume #$1",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "clipsCount": {
+    "message": "$1 clips",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "other": {
+    "message": "Other"
+  },
+  "cutForTime": {
+    "message": "Cut for Time"
+  },
+  "postBroadcast": {
+    "message": "Post-Broadcast"
+  }
+}
