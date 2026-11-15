@@ -131,10 +131,10 @@ No tabs, history, bookmarks, scripting or debugger permissions are requested. Th
 > 要点：审核员最在意「这个权限是不是单一用途必需」。这两段都写清了**具体存了什么/读了什么**、**只在什么条件下运行**、**没有申请哪些权限**。Host 那段同时覆盖了 `snl.fandom.com` 的 host permission 和 `youtube.com` 的 content script 匹配范围——后台把它们算在同一个框里。
 
 
-### Test instructions（后台限 500 字符，这段 407 字符）
+### Test instructions（后台限 500 字符，这段 463 字符）
 
 ```
-Test on https://www.youtube.com/playlist?list=PLS_gQd8UB-hLwl2RQorUAH4TztYNl276j (official SNL playlist). Click Play all; a pill appears bottom-right showing "S51E20 · 1/17". Click it to see clips re-sequenced into broadcast order (with CUT FOR TIME / POST-BROADCAST sections). Seek any clip to its end: play continues with the next clip in broadcast order. Hidden on other pages by design; no login needed.
+Test on https://www.youtube.com/playlist?list=PLS_gQd8UB-hLwl2RQorUAH4TztYNl276j (official SNL playlist). A pill appears bottom-right ("S51E20 · 17 clips"; while a clip plays it reads "S51E20 · 3/17"). Click it for the running order: clips are re-sequenced into broadcast order with CUT FOR TIME / POST-BROADCAST sections. Play or seek to a clip's end - playback continues with the next clip in broadcast order. Hidden on non-SNL pages by design; no login needed.
 ```
 
 ### 各标签是否必填
