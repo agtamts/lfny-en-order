@@ -40,6 +40,11 @@ if problems:
 print("  manifest / locales / 图标 / 依赖文件 都齐")
 PY
 
+# 隐私政策漂移检查：只警告不阻塞（无 gh / 离线时自然跳过）
+if command -v gh >/dev/null 2>&1; then
+  node tools/sync-privacy.mjs --check || echo "  ⚠ 商店用的隐私政策 gist 与 PRIVACY.md 不一致，跑 node tools/sync-privacy.mjs"
+fi
+
 echo "── 4/4 打包"
 VERSION=$(python3 -c "import json;print(json.load(open('extension/manifest.json'))['version'])")
 OUT="dist/snl-en-order-v${VERSION}.zip"
