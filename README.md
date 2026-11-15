@@ -1,4 +1,4 @@
-# SNL en order
+# LFNY en order
 
 A Chrome extension that plays Saturday Night Live episode playlists on YouTube **in the order the sketches actually aired**.
 

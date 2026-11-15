@@ -1,6 +1,6 @@
 # 上线清单（Chrome Web Store / GitHub）
 
-代码这边已经就绪：`bash package.sh` 会生成 `dist/snl-en-order-vX.Y.Z.zip`（manifest.json 在压缩包根目录，14 个文件，约 105 KB）。
+代码这边已经就绪：`bash package.sh` 会生成 `dist/lfny-en-order-vX.Y.Z.zip`（manifest.json 在压缩包根目录，14 个文件，约 105 KB）。
 
 ---
 
@@ -9,17 +9,17 @@
 仓库内容就是这个文件夹（`dist/` 和 `*.zip` 已被 .gitignore 忽略）。
 
 ```bash
-cd "~/Desktop/agt/projects/SNL en order"
+cd "~/Desktop/agt/projects/LFNY en order"
 git init -b main
 git add -A
-git commit -m "SNL en order: play SNL YouTube playlists in broadcast order"
-gh repo create snl-en-order --public --source=. --push
+git commit -m "LFNY en order: play SNL YouTube playlists in broadcast order"
+gh repo create lfny-en-order --public --source=. --push
 ```
 
-- 名字建议 `snl-en-order`（与扩展名一致）
+- 名字建议 `lfny-en-order`（与扩展名一致）
 - 如果想让别人直接装：README 里的「加载已解压」步骤就够了；也可以顺手开 GitHub Releases，把 `dist/*.zip` 作为附件挂上，别人解压即用
 - 隐私政策文件 `PRIVACY.md` 已在仓库里，Chrome 商店填隐私政策 URL 时可以直接用：
-  `https://github.com/<你的账号>/snl-en-order/blob/main/PRIVACY.md`
+  `https://github.com/<你的账号>/lfny-en-order/blob/main/PRIVACY.md`
 
 ## 二、Chrome Web Store（需要 $5 一次性开发者注册）
 
@@ -31,7 +31,7 @@ gh repo create snl-en-order --public --source=. --push
 
 ### 2. 上传
 
-- New item → 上传 `dist/snl-en-order-v1.6.0.zip`
+- New item → 上传 `dist/lfny-en-order-v1.7.2.zip`
 - 上传后商店会自动读取 `manifest.json`：名称、描述、图标、权限都会带出来
 
 ### 3. 需要填的表单
@@ -60,7 +60,7 @@ gh repo create snl-en-order --public --source=. --push
 **English — detailed description**
 > SNL's official YouTube channel puts every clip of an episode into one playlist — but not in broadcast order, and Weekend Update is split into several clips.
 >
-> SNL en order reads the real rundown from the SNL Fandom wiki and plays the clips back to back in that order:
+> LFNY en order reads the real rundown from the SNL Fandom wiki and plays the clips back to back in that order:
 >
 > • Auto-advance clip by clip, then roll into the next episode
 > • Sections for CUT FOR TIME and POST-BROADCAST clips, numbered C1/P1
@@ -79,7 +79,7 @@ gh repo create snl-en-order --public --source=. --push
 **中文 — 详细说明**
 > SNL 官方频道把一期的所有片段塞进同一个播放列表，顺序却和电视播出不一样，Weekend Update 还被拆成好几条。
 >
-> SNL en order 会从 SNL Fandom 维基读到那一期的真实播出顺序，然后照着播：
+> LFNY en order 会从 SNL Fandom 维基读到那一期的真实播出顺序，然后照着播：
 >
 > • 一段播完自动接下一段，一期播完自动进下一期
 > • 单独列出 CUT FOR TIME（C1…）和 POST-BROADCAST（P1…）分区

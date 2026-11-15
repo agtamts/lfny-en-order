@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "SNL en order",
-  "version": "1.7.1",
+  "name": "LFNY en order",
+  "version": "1.7.2",
   "description": "__MSG_extDesc__",
   "content_scripts": [
     {
@@ -39,7 +39,7 @@
     "128": "icon128.png"
   },
   "action": {
-    "default_title": "SNL en order",
+    "default_title": "LFNY en order",
     "default_icon": {
       "16": "icon16.png",
       "32": "icon32.png",
@@ -50,6 +50,6 @@
   "background": {
     "service_worker": "background.js"
   },
-  "short_name": "SNL en order",
+  "short_name": "LFNY en order",
   "default_locale": "en"
 }

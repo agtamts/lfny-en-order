@@ -1,4 +1,4 @@
-// SNL en order · 内容脚本
+// LFNY en order · 内容脚本
 // 在 SNL 分集 playlist 里按播出顺序连播：自动识别 → 重排 → 连续播放
 (() => {
   if (window.__snlOrderLoaded) return;
@@ -15,7 +15,7 @@
     hud: null, panel: null, pill: null,
   };
 
-  const log = (...a) => console.debug("[SNL en order]", ...a);
+  const log = (...a) => console.debug("[LFNY en order]", ...a);
 
   // 界面文案跟 Chrome 的界面语言走；万一取不到就退回英文
   const FALLBACK = {
@@ -486,7 +486,7 @@
     const cur = S.queue.indexOf(vidNow());
 
     const hd = el("div", "hd");
-    hd.append(el("span", "t", `SNL en order · ${S.label}`));
+    hd.append(el("span", "t", `LFNY en order · ${S.label}`));
     const x = el("span", "x", "\u2715");
     x.onclick = () => togglePanel(false);
     hd.append(x);
@@ -587,7 +587,7 @@
     if (!S.pill) return;
     const sh = S.hud.shadowRoot;
     const txt = sh.getElementById("txt");
-    if (!S.blocks.length) { txt.textContent = "SNL en order"; return; }
+    if (!S.blocks.length) { txt.textContent = "LFNY en order"; return; }
     const total = S.queue.length;
     const cur = S.queue.indexOf(vidNow());
     const no = cur >= 0 ? cur + 1 : 0;

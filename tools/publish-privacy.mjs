@@ -6,8 +6,8 @@ import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { ROOT } from "./lib.mjs";
 
-const REPO = process.env.SNL_POLICY_REPO || "agtamts/snl-en-order-policy";
-const LIVE = process.env.SNL_POLICY_URL || "https://agtamts.github.io/snl-en-order-policy/";
+const REPO = process.env.SNL_POLICY_REPO || "agtamts/lfny-en-order-policy";
+const LIVE = process.env.SNL_POLICY_URL || "https://agtamts.github.io/lfny-en-order-policy/";
 const FILE = "index.html";
 const CHECK = process.argv.includes("--check");
 const SENTINEL = "does not collect";

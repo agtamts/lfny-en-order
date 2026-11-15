@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "SNL en order"
+    "message": "LFNY en order"
   },
   "extDesc": {
     "message": "自动识别 YouTube 上的 Saturday Night Live 分集播放列表，按照节目原始播出顺序重新排列视频并连续播放，尽可能还原完整的 SNL 观看体验。"

@@ -45,7 +45,7 @@ node tools/publish-privacy.mjs --check || echo "  ⚠ 线上隐私政策与 docs
 
 echo "── 4/4 打包"
 VERSION=$(python3 -c "import json;print(json.load(open('extension/manifest.json'))['version'])")
-OUT="dist/snl-en-order-v${VERSION}.zip"
+OUT="dist/lfny-en-order-v${VERSION}.zip"
 mkdir -p dist
 rm -f "$OUT"
 (cd extension && zip -rq "../$OUT" . -x '.*' -x '*/.DS_Store')

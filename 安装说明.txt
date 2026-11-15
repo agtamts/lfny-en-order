@@ -1,4 +1,4 @@
-SNL en order · Chrome 扩展
+LFNY en order · Chrome 扩展
 ==============================
 
 装一次，30 秒
@@ -6,7 +6,7 @@ SNL en order · Chrome 扩展
 1. Chrome 地址栏打开  chrome://extensions  回车
 2. 右上角打开「开发者模式」
 3. 点左上「加载已解压的扩展程序」
-4. 选这个文件夹：   ~/Desktop/agt/projects/SNL en order/extension
+4. 选这个文件夹：   ~/Desktop/agt/projects/LFNY en order/extension
    （文件选择框里按 ⌘⇧G，粘贴上面的路径直接跳过去）
 5. 装好了
 

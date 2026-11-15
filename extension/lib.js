@@ -1,4 +1,4 @@
-// SNL en order —— 唯一一份解析 + 匹配实现
+// LFNY en order —— 唯一一份解析 + 匹配实现
 // 浏览器里由 content.js 使用；tools/*.mjs 用同一份文件跑回归和生成 fallback。
 //
 // 维基 wikitext ──► wiki.episodeRows() ──► match() ──► 播出顺序
