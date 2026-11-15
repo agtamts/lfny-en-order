@@ -6,6 +6,8 @@ SNL's official YouTube channel puts every clip of an episode into one playlist �
 
 ![Cold Open → Monologue → Sketch → Weekend Update → Music → CUT FOR TIME](docs/screenshot.png)
 
+> Unofficial fan tool. Not affiliated with NBC, Saturday Night Live or the SNL Fandom wiki.
+
 ## What it does
 
 - **Detects the episode** from the playlist title (`SNL | Season 51 Episode 17 | Colman Domingo`).
@@ -55,6 +57,19 @@ All matching happens locally in the content script. Wiki responses are cached in
 
 No data is collected, no analytics, no accounts. The extension reads the current YouTube playlist from the page and requests the relevant SNL Fandom wiki page. Everything else (settings, manual order, resume point) stays in your browser's local extension storage. See [PRIVACY.md](PRIVACY.md).
 
+## Development
+
+```bash
+node tools/test.mjs                       # 回归测试：fixtures 里的维基行+片单，比对顺序
+node tools/fetch-fixtures.mjs 51:17 52:5  # 抓新 fixture（改匹配逻辑后补几个）
+node tools/build-fallback.mjs --season 51,52   # 重新生成 extension/fallback.json
+bash package.sh                           # stamp → 测试 → 预检 → 出 zip
+```
+
+- `extension/lib.js` 是**唯一一份**解析 + 匹配实现，浏览器和 node 工具共用；改它就等于改了全部。
+- `tools/` 需要装了 `yt-dlp` 的 python（脚本会自动找；找不到就把路径写进 `.ytdlp-python`）。
+- `extension/build.js` 是 stamp 生成的缓存版本号，改了 `lib.js`/`content.js` 就跟着变，旧顺序缓存自动失效。
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
@@ -64,6 +79,8 @@ MIT — see [LICENSE](LICENSE).
 # 中文说明
 
 把 YouTube 上 SNL 的分集播放列表，按节目**实际播出顺序**重新排列并连续播放的 Chrome 扩展。
+
+非官方粉丝工具，与 NBC、Saturday Night Live、SNL Fandom 无关。
 
 SNL 官方频道会把一期的所有片段塞进同一个播放列表，但顺序和电视播出不一样，Weekend Update 还会被拆成好几条。这个扩展会去 [snl.fandom.com](https://snl.fandom.com/wiki/Episode_Guide) 读那一期的播出顺序，把片段对齐后一段接一段播放。
 

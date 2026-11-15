@@ -1,0 +1,205 @@
+{
+ "season": 52,
+ "ep": 5,
+ "date": "November 7, 2026",
+ "playlist": "PLfCgWQMP26UE",
+ "host": "Druski",
+ "rows": [
+  {
+   "title": "Post-Midterm Cold Opening",
+   "cat": "Cold Open",
+   "group": 0
+  },
+  {
+   "title": "Opening Montage",
+   "cat": "Other",
+   "group": 0
+  },
+  {
+   "title": "Monologue by Druski",
+   "cat": "Other",
+   "group": 0
+  },
+  {
+   "title": "Washington in Focus",
+   "cat": "Sketch",
+   "group": 0
+  },
+  {
+   "title": "Dru Can See Everything",
+   "cat": "Pre-recorded",
+   "group": 0
+  },
+  {
+   "title": "Bubu Mobile",
+   "cat": "Sketch",
+   "group": 0
+  },
+  {
+   "title": "Next Episode Commercial Bumper",
+   "cat": "Other",
+   "group": 0
+  },
+  {
+   "title": "Birthday Girl",
+   "cat": "Sketch",
+   "group": 0
+  },
+  {
+   "title": "New Health Tracker",
+   "cat": "Pre-recorded",
+   "group": 0
+  },
+  {
+   "title": "The Strokes performed \"Lonely in the Future\"",
+   "cat": "Music Performance",
+   "group": 0
+  },
+  {
+   "title": "Weekend Update with Colin Jost and Michael Che",
+   "cat": "Weekend Update",
+   "group": 0
+  },
+  {
+   "title": "Proposal",
+   "cat": "Sketch",
+   "group": 0
+  },
+  {
+   "title": "Wedding Photographers",
+   "cat": "Sketch",
+   "group": 0
+  },
+  {
+   "title": "The Strokes performed \"Going Shopping\"",
+   "cat": "Music Performance",
+   "group": 0
+  },
+  {
+   "title": "Golden Age of Hip Hop",
+   "cat": "Sketch",
+   "group": 0
+  },
+  {
+   "title": "In Memoriam",
+   "cat": "Other",
+   "group": 0
+  },
+  {
+   "title": "Goodbyes and Closing Credits. Dave Chappelle, Michael B. Jordan, Austin Butler and Chris Rock appear in the goodnights.",
+   "cat": "Other",
+   "group": 0
+  },
+  {
+   "title": "Post-Election Ad",
+   "cat": "Pre-recorded",
+   "group": 1
+  }
+ ],
+ "videos": [
+  {
+   "vid": "3Bl6gav2Ofg",
+   "title": "Post-Midterm Cold Open",
+   "dur": 408
+  },
+  {
+   "vid": "A_McuuSsNiI",
+   "title": "Druski Monologue",
+   "dur": 236
+  },
+  {
+   "vid": "NB15mTMlKck",
+   "title": "Weekend Update: Democrats Win Control of Congress, Trump Blames Poor Quality GOP Candidates",
+   "dur": 265
+  },
+  {
+   "vid": "N5Ws09EYV3s",
+   "title": "Weekend Update: Elon Musk on His Tough Week After Midterms",
+   "dur": 266
+  },
+  {
+   "vid": "lw99lLIkcTg",
+   "title": "Weekend Update: Bob Dylan Meets with Pope Leo, Martha Stewart Apologizes for Halloween Costume",
+   "dur": 150
+  },
+  {
+   "vid": "ljMvm20rg-4",
+   "title": "Weekend Update: Two People Who Just Hooked Up on the Midterms",
+   "dur": 251
+  },
+  {
+   "vid": "war5ANHUpiA",
+   "title": "Dru Can See Everything",
+   "dur": 243
+  },
+  {
+   "vid": "KQ7bqXzrD0g",
+   "title": "Washington in Focus",
+   "dur": 227
+  },
+  {
+   "vid": "8YBeaoF_zLE",
+   "title": "Bubu Mobile",
+   "dur": 291
+  },
+  {
+   "vid": "fNWgcwrK4hI",
+   "title": "Birthday Girl",
+   "dur": 267
+  },
+  {
+   "vid": "8cfZQ5Njnb8",
+   "title": "New Health Tracker",
+   "dur": 162
+  },
+  {
+   "vid": "fLmK4rwUFQw",
+   "title": "The Strokes: Lonely in the Future (Live)",
+   "dur": 236
+  },
+  {
+   "vid": "b84KRcISOl8",
+   "title": "Proposal",
+   "dur": 300
+  },
+  {
+   "vid": "-W47zrSTCpY",
+   "title": "Wedding Photographers",
+   "dur": 236
+  },
+  {
+   "vid": "EQ4r3YBGGX0",
+   "title": "The Strokes: Going Shopping (Live)",
+   "dur": 293
+  },
+  {
+   "vid": "YRVKmQEgL48",
+   "title": "Golden Age of Hip-Hop",
+   "dur": 170
+  },
+  {
+   "vid": "Wb8KSed6Zhc",
+   "title": "Post-Election Ad",
+   "dur": 140
+  }
+ ],
+ "expected": [
+  "3Bl6gav2Ofg",
+  "A_McuuSsNiI",
+  "KQ7bqXzrD0g",
+  "war5ANHUpiA",
+  "8YBeaoF_zLE",
+  "fNWgcwrK4hI",
+  "8cfZQ5Njnb8",
+  "fLmK4rwUFQw",
+  "NB15mTMlKck",
+  "N5Ws09EYV3s",
+  "lw99lLIkcTg",
+  "ljMvm20rg-4",
+  "b84KRcISOl8",
+  "-W47zrSTCpY",
+  "EQ4r3YBGGX0",
+  "YRVKmQEgL48",
+  "Wb8KSed6Zhc"
+ ]
+}

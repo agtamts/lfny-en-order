@@ -1,12 +1,119 @@
-// SNL 播出顺序 —— 匹配引擎（从 build.py 移植）
-// 输入：wiki 剧集页的行（按播出先后）+ YouTube 片单里的视频
-// 输出：按播出顺序排列的段落
+// SNL en order —— 唯一一份解析 + 匹配实现
+// 浏览器里由 content.js 使用；tools/*.mjs 用同一份文件跑回归和生成 fallback。
+//
+// 维基 wikitext ──► wiki.episodeRows() ──► match() ──► 播出顺序
 (function (global) {
+  /* ============================================================
+   * 一、fandom 维基解析（纯函数，输入 wikitext，输出结构化行）
+   * ============================================================ */
+
   const COLORS = /^(grey|gray|black|darkred|navy|white|red|blue|green|purple|orange|yellow|darkblue|pink|brown|teal|gold|silver|maroon|olive|cyan|magenta|#?[0-9a-fA-F]{3,8})$/;
+
+  // 颜色 → fandom 的分类（见 Template:Lineup-key）
+  const COLOR_CAT = {
+    grey: "Cold Open", gray: "Cold Open",
+    darkred: "Sketch",
+    navy: "Pre-recorded",
+    "#bf7b00": "Weekend Update",
+    green: "Music Performance",
+    black: "Other", "#191919": "Other",
+  };
+
+  // 章节切分：{ "sketches and musical performances": "正文", ... }
+  function splitSections(wt) {
+    const heads = [...wt.matchAll(/\n(==+)\s*([^=\n]+?)\s*\1\s*\n/g)]
+      .map(m => ({ start: m.index, end: m.index + m[0].length, name: m[2].trim().toLowerCase() }));
+    const out = {};
+    heads.forEach((h, i) => {
+      const next = i + 1 < heads.length ? heads[i + 1].start : wt.length;
+      if (!(h.name in out)) out[h.name] = wt.slice(h.end, next);
+    });
+    return out;
+  }
+
+  // 按顶层 | 切分模板参数（跳过 {{...}} 和 [[...]] 里的）
+  function splitTop(s) {
+    const parts = []; let buf = "", depth = 0, k = 0;
+    while (k < s.length) {
+      if (s.startsWith("{{", k) || s.startsWith("[[", k)) { depth++; buf += s.slice(k, k + 2); k += 2; continue; }
+      if (s.startsWith("}}", k) || s.startsWith("]]", k)) { depth--; buf += s.slice(k, k + 2); k += 2; continue; }
+      if (s[k] === "|" && depth === 0) { parts.push(buf); buf = ""; k++; continue; }
+      buf += s[k]; k++;
+    }
+    parts.push(buf);
+    return parts;
+  }
+
+  const cleanWiki = s => (s || "").replace(/\[\[([^\]|]*\|)?([^\]]*)\]\]/g, "$2")
+    .replace(/'''/g, "").replace(/''/g, "").replace(/<[^>]+>/g, "").trim();
+
+  // "{{lineup3|颜色|标题|图|简介}}" 序列 → [{title, cat}]
+  function lineupRows(body) {
+    const rows = []; let i = 0;
+    while (true) {
+      const at = body.indexOf("{{lineup", i);
+      if (at < 0) break;
+      let j = at + 2, depth = 1;
+      while (j < body.length && depth) {
+        if (body.startsWith("{{", j)) { depth++; j += 2; }
+        else if (body.startsWith("}}", j)) { depth--; j += 2; }
+        else j++;
+      }
+      const args = splitTop(body.slice(at + 2, j - 2)).slice(1).map(a => a.trim());
+      let title = null, color = null;
+      for (const a of args.slice(0, 3)) {
+        if (a && !COLORS.test(a)) { title = cleanWiki(a); break; }
+        if (a && color === null) color = a.toLowerCase();
+      }
+      if (title) rows.push({ title, cat: COLOR_CAT[color || ""] || "Other" });
+      i = j;
+    }
+    return rows;
+  }
+
+  // 整页 → [{title, cat, group}]，group: 0 正式播出 / 1 Cut for Time / 2 Post-Broadcast
+  function episodeRows(wt) {
+    const secs = splitSections(wt);
+    const pick = (...keys) => {
+      for (const [k, v] of Object.entries(secs)) {
+        const kk = k.replace(/[^a-z]+/g, " ");
+        if (keys.some(x => kk.includes(x))) return lineupRows(v);
+      }
+      return [];
+    };
+    const rows = [];
+    const add = (list, group) => list.forEach(r => rows.push({ ...r, group }));
+    add(pick("sketches and musical"), 0);
+    add(pick("cut for time"), 1);
+    add(pick("post broadcast"), 2);
+    return rows;
+  }
+
+  // Episode Guide → { 第几期: "May 16, 2026" }
+  function parseGuide(wt, season) {
+    const start = wt.search(new RegExp(`===\\s*\\[\\[Season ${season}\\]\\]\\s*===`));
+    if (start < 0) return null;
+    const rest = wt.slice(start + 10);
+    const end = rest.search(/\n===[^=]/);
+    const sect = end > 0 ? rest.slice(0, end) : rest;
+    const map = {};
+    for (const line of sect.split("\n")) {
+      const d = /\[\[([A-Z][a-z]+ \d{1,2}, \d{4})\]\]/.exec(line);
+      const nums = line.match(/^\|([\d,]+)\|\|(\d+)\|\|/);
+      if (d && nums) map[parseInt(nums[2], 10)] = d[1];
+    }
+    return Object.keys(map).length ? map : null;
+  }
+
+  /* ============================================================
+   * 二、匹配：维基行（播出顺序）× YouTube 片单（上传顺序）
+   * ============================================================ */
+
   const MG_RE = /(.+?)\s+performed\s+["\u201c](.+?)["\u201d]/;
   const STOP = new Set(["the", "a", "an"]);
   const GENERIC = new Set(["movie", "trailer", "commercial", "the", "a", "an", "live", "sketch",
     "part", "2", "3", "4", "and", "of", "with", "ft"]);
+  const MONO = /monologue/i;
 
   const stripSnl = t => (t || "").replace(/\s*-\s*SNL\s*$/i, "").trim();
 
@@ -61,9 +168,12 @@
     return new Set(norm(t).split(" ").filter(w => w && !GENERIC.has(w)));
   }
 
-  // rows: [{title, group(0广播/1删减/2播出后)}]  videos: [{vid, title}] 片单原顺序
+  // rows: [{title, cat, group}]  videos: [{vid, title}] 片单原顺序
   function match(rows, videos) {
-    const vids = videos.map((v, i) => ({ ...v, clean: stripSnl(v.title), used: false, i, wu: stripSnl(v.title).toLowerCase().startsWith("weekend update") }));
+    const vids = videos.map((v, i) => ({
+      ...v, clean: stripSnl(v.title), used: false, i,
+      wu: stripSnl(v.title).toLowerCase().startsWith("weekend update"),
+    }));
     const matches = [];
     const has = t => matches.some(m => m.title === t);
 
@@ -135,7 +245,8 @@
       for (const v of vids) {
         if (v.used) continue;
         const dv = distinct(v.clean);
-        let inter = 0, union = new Set([...dr, ...dv]);
+        let inter = 0;
+        const union = new Set([...dr, ...dv]);
         for (const w of dr) if (dv.has(w)) inter++;
         if (!inter) continue;
         let s = inter / union.size;
@@ -163,7 +274,6 @@
       if (!catOf.has(r.title)) catOf.set(r.title, r.cat || "Other");
       if (!groupOf.has(r.title)) groupOf.set(r.title, r.group || 0);
     });
-    const MONO = /monologue/i;
 
     return matches.map(m => ({
       wiki: m.title,
@@ -178,5 +288,9 @@
     }));
   }
 
-  global.SNLMatch = { match, classify, sim, stripSnl, norm };
-})(window);
+  const API = { match, classify, sim, stripSnl, norm,
+    wiki: { splitSections, splitTop, cleanWiki, lineupRows, episodeRows, parseGuide, COLOR_CAT } };
+
+  global.SNL = API;
+  global.SNLMatch = API;          // 兼容旧引用
+})(typeof window !== "undefined" ? window : globalThis);

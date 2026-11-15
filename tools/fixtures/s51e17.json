@@ -1,0 +1,177 @@
+{
+ "season": 51,
+ "ep": 17,
+ "date": "April 11, 2026",
+ "playlist": "PLS_gQd8UB-hItIMS-VBcMSfxfINHj2aqi",
+ "host": "Colman Domingo",
+ "rows": [
+  {
+   "title": "Trump Making Calls Cold Opening",
+   "cat": "Cold Open",
+   "group": 0
+  },
+  {
+   "title": "Opening Montage",
+   "cat": "Other",
+   "group": 0
+  },
+  {
+   "title": "Monologue by Colman Domingo",
+   "cat": "Other",
+   "group": 0
+  },
+  {
+   "title": "Fashion District Robbery",
+   "cat": "Sketch",
+   "group": 0
+  },
+  {
+   "title": "Barbershop",
+   "cat": "Pre-recorded",
+   "group": 0
+  },
+  {
+   "title": "Artemis II",
+   "cat": "Sketch",
+   "group": 0
+  },
+  {
+   "title": "Next Episode Commercial Bumper",
+   "cat": "Other",
+   "group": 0
+  },
+  {
+   "title": "What If I Told You",
+   "cat": "Sketch",
+   "group": 0
+  },
+  {
+   "title": "Anitta performs \"Choka Choka\"",
+   "cat": "Music Performance",
+   "group": 0
+  },
+  {
+   "title": "Weekend Update with Colin Jost and Michael Che",
+   "cat": "Weekend Update",
+   "group": 0
+  },
+  {
+   "title": "Grandpa’s Wake",
+   "cat": "Sketch",
+   "group": 0
+  },
+  {
+   "title": "Anitta performs \"Várias Quejas\"",
+   "cat": "Music Performance",
+   "group": 0
+  },
+  {
+   "title": "Prep School",
+   "cat": "Sketch",
+   "group": 0
+  },
+  {
+   "title": "Beastomorphs",
+   "cat": "Pre-recorded",
+   "group": 0
+  },
+  {
+   "title": "Goodbyes and Closing Credits",
+   "cat": "Other",
+   "group": 0
+  },
+  {
+   "title": "Weekend Update with Colin Jost and Michael Che: Jack Harlow On His New Album",
+   "cat": "Weekend Update",
+   "group": 1
+  }
+ ],
+ "videos": [
+  {
+   "vid": "YjIW4oB01Cc",
+   "title": "Trump Making Calls Cold Open",
+   "dur": 312
+  },
+  {
+   "vid": "yuzxTaSZnYk",
+   "title": "Colman Domingo Monologue",
+   "dur": 282
+  },
+  {
+   "vid": "4lkuq7Gg2AM",
+   "title": "Weekend Update: U.S. and Iran Peace Talks, Melania Trump Denies Ties to Epstein",
+   "dur": 293
+  },
+  {
+   "vid": "a_TGrd4Vq4g",
+   "title": "Weekend Update: Two Kids from the Back of the Bus",
+   "dur": 286
+  },
+  {
+   "vid": "V2BjrBFpQmg",
+   "title": "Weekend Update: King Charles III to Address Congress, Talking Pig Sets World Record",
+   "dur": 180
+  },
+  {
+   "vid": "vtbfqr4n658",
+   "title": "Weekend Update: Gen Z Sexpert Lindt Greer",
+   "dur": 192
+  },
+  {
+   "vid": "FOI8vLhRzkE",
+   "title": "Artemis II",
+   "dur": 290
+  },
+  {
+   "vid": "CRhChR6Vk_k",
+   "title": "Fashion District Robbery",
+   "dur": 334
+  },
+  {
+   "vid": "_EXG8BPEPWk",
+   "title": "Uneek Kutz Barbershop",
+   "dur": 205
+  },
+  {
+   "vid": "7WcySx1ssrs",
+   "title": "What If I Told You",
+   "dur": 306
+  },
+  {
+   "vid": "IHhNKpb21vY",
+   "title": "Grandpa’s Wake",
+   "dur": 358
+  },
+  {
+   "vid": "JXc1pd-eY5Y",
+   "title": "Prep School",
+   "dur": 357
+  },
+  {
+   "vid": "y7FlyhsmsZw",
+   "title": "Beastomorphs",
+   "dur": 230
+  },
+  {
+   "vid": "4Qw7DgRSgbU",
+   "title": "Weekend Update: Jack Harlow on His New Album",
+   "dur": 213
+  }
+ ],
+ "expected": [
+  "YjIW4oB01Cc",
+  "yuzxTaSZnYk",
+  "CRhChR6Vk_k",
+  "_EXG8BPEPWk",
+  "FOI8vLhRzkE",
+  "7WcySx1ssrs",
+  "4lkuq7Gg2AM",
+  "a_TGrd4Vq4g",
+  "V2BjrBFpQmg",
+  "vtbfqr4n658",
+  "IHhNKpb21vY",
+  "JXc1pd-eY5Y",
+  "y7FlyhsmsZw",
+  "4Qw7DgRSgbU"
+ ]
+}

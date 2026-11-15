@@ -1,0 +1,210 @@
+{
+ "season": 51,
+ "ep": 20,
+ "date": "May 16, 2026",
+ "playlist": "PLS_gQd8UB-hLwl2RQorUAH4TztYNl276j",
+ "host": "Will Ferrell",
+ "rows": [
+  {
+   "title": "Jeffrey Epstein Ghost Cold Opening",
+   "cat": "Cold Open",
+   "group": 0
+  },
+  {
+   "title": "Opening Montage",
+   "cat": "Other",
+   "group": 0
+  },
+  {
+   "title": "Monologue by Will Ferrell",
+   "cat": "Other",
+   "group": 0
+  },
+  {
+   "title": "Post-Op",
+   "cat": "Sketch",
+   "group": 0
+  },
+  {
+   "title": "Bobbin's Sacrifice",
+   "cat": "Pre-recorded",
+   "group": 0
+  },
+  {
+   "title": "Cast List 2",
+   "cat": "Sketch",
+   "group": 0
+  },
+  {
+   "title": "Paul McCartney performed \"Days We Left Behind\"",
+   "cat": "Music Performance",
+   "group": 0
+  },
+  {
+   "title": "Weekend Update with Colin Jost and Michael Che",
+   "cat": "Weekend Update",
+   "group": 0
+  },
+  {
+   "title": "Mechanics",
+   "cat": "Sketch",
+   "group": 0
+  },
+  {
+   "title": "Paul McCartney performed \"Band on the Run\"",
+   "cat": "Music Performance",
+   "group": 0
+  },
+  {
+   "title": "The Nudemans",
+   "cat": "Sketch",
+   "group": 0
+  },
+  {
+   "title": "Goodbyes and Closing Credits/Paul McCartney performed \"Coming Up'\" (Surprise Encore)",
+   "cat": "Other",
+   "group": 0
+  },
+  {
+   "title": "Paul McCartney performed \"Coming Up\" and Closing Credits",
+   "cat": "Music Performance",
+   "group": 0
+  },
+  {
+   "title": "Hormuz Jeff",
+   "cat": "Pre-recorded",
+   "group": 1
+  },
+  {
+   "title": "Juicy Toobins",
+   "cat": "Sketch",
+   "group": 1
+  },
+  {
+   "title": "Dad's Birthday",
+   "cat": "Sketch",
+   "group": 1
+  },
+  {
+   "title": "Weekend Update with Colin Jost and Michael Che: Sarah Sherman Reflects on Season 51",
+   "cat": "Weekend Update",
+   "group": 1
+  },
+  {
+   "title": "Paul McCartney performed \"Help!\"",
+   "cat": "Music Performance",
+   "group": 2
+  },
+  {
+   "title": "Paul McCartney performed \"Drive My Car\"",
+   "cat": "Music Performance",
+   "group": 2
+  }
+ ],
+ "videos": [
+  {
+   "vid": "YzqJh6WnQOM",
+   "title": "Jeffrey Epstein Ghost Cold Open",
+   "dur": 386
+  },
+  {
+   "vid": "mEYXVOoREk0",
+   "title": "Will Ferrell Monologue",
+   "dur": 290
+  },
+  {
+   "vid": "b9Qgoo_pQAE",
+   "title": "Weekend Update: Trump Meets with Xi Jinping in China, Rejects Iran's Reparations Demands",
+   "dur": 275
+  },
+  {
+   "vid": "mrW2ld-13iQ",
+   "title": "Weekend Update: Mr. On Blast Speaks His Mind Again Without Holding Back",
+   "dur": 249
+  },
+  {
+   "vid": "AXAjdUZj7cY",
+   "title": "Weekend Update: 40th Anniversary of NBC Logo, Rare Flower Only Exists in New Jersey",
+   "dur": 96
+  },
+  {
+   "vid": "WY8lNAmso1Y",
+   "title": "Weekend Update: Colin Jost and Michael Che Swap Jokes for Season 51 Finale",
+   "dur": 339
+  },
+  {
+   "vid": "i8H68D63ROE",
+   "title": "Cast List 2",
+   "dur": 469
+  },
+  {
+   "vid": "wOxYAOpZfhk",
+   "title": "Post-Op",
+   "dur": 300
+  },
+  {
+   "vid": "DjcsjzDefzE",
+   "title": "Mechanics",
+   "dur": 343
+  },
+  {
+   "vid": "hvJnj8wBlhc",
+   "title": "Bobbin's Sacrifice",
+   "dur": 241
+  },
+  {
+   "vid": "nQDGm1-a17c",
+   "title": "The Nudemans",
+   "dur": 227
+  },
+  {
+   "vid": "nS97AzfKp3U",
+   "title": "Hormuz Jeff",
+   "dur": 178
+  },
+  {
+   "vid": "wct0ZtvRBUQ",
+   "title": "Juicy Toobins",
+   "dur": 351
+  },
+  {
+   "vid": "h87Nm6zMlfM",
+   "title": "Dad's Birthday",
+   "dur": 367
+  },
+  {
+   "vid": "G_zWpHlTbsE",
+   "title": "Weekend Update: Sarah Sherman Reflects on Season 51",
+   "dur": 224
+  },
+  {
+   "vid": "QaWFoV6MLvY",
+   "title": "Paul McCartney: Help!",
+   "dur": 168
+  },
+  {
+   "vid": "lce7Jr5YF80",
+   "title": "Paul McCartney: Drive My Car",
+   "dur": 186
+  }
+ ],
+ "expected": [
+  "YzqJh6WnQOM",
+  "mEYXVOoREk0",
+  "wOxYAOpZfhk",
+  "hvJnj8wBlhc",
+  "i8H68D63ROE",
+  "b9Qgoo_pQAE",
+  "mrW2ld-13iQ",
+  "AXAjdUZj7cY",
+  "WY8lNAmso1Y",
+  "DjcsjzDefzE",
+  "nQDGm1-a17c",
+  "nS97AzfKp3U",
+  "wct0ZtvRBUQ",
+  "h87Nm6zMlfM",
+  "G_zWpHlTbsE",
+  "QaWFoV6MLvY",
+  "lce7Jr5YF80"
+ ]
+}

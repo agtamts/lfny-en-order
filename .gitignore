@@ -2,3 +2,4 @@ dist/
 .DS_Store
 *.zip
 node_modules/
+tools/cache/

@@ -6,7 +6,7 @@
 
   const API = "https://snl.fandom.com/api.php";
   const CACHE_TTL = 7 * 24 * 3600 * 1000;
-  const ORDER_SCHEMA = 3;      // 匹配/分类逻辑改了就把这个 +1，旧缓存自动作废
+  const ORDER_SCHEMA = (typeof SNL_SCHEMA !== "undefined" ? SNL_SCHEMA : "dev");  // 打包时按 lib.js 内容算的 hash，改代码自动作废旧缓存
   const CUTOFF = 0.45;         // 结束前多少秒切下一段（早于 YouTube 自己的自动下一个）
 
   const S = {
@@ -55,97 +55,14 @@
     return v;
   }
 
-  function splitSections(wt) {
-    const heads = [...wt.matchAll(/\n(==+)\s*([^=\n]+?)\s*\1\s*\n/g)]
-      .map(m => ({ start: m.index, end: m.index + m[0].length, name: m[2].trim().toLowerCase() }));
-    const out = {};
-    heads.forEach((h, i) => {
-      const next = i + 1 < heads.length ? heads[i + 1].start : wt.length;
-      if (!(h.name in out)) out[h.name] = wt.slice(h.end, next);
-    });
-    return out;
-  }
-
-  function splitTop(s) {
-    const parts = []; let buf = "", depth = 0, k = 0;
-    while (k < s.length) {
-      if (s.startsWith("{{", k) || s.startsWith("[[", k)) { depth++; buf += s.slice(k, k + 2); k += 2; continue; }
-      if (s.startsWith("}}", k) || s.startsWith("]]", k)) { depth--; buf += s.slice(k, k + 2); k += 2; continue; }
-      if (s[k] === "|" && depth === 0) { parts.push(buf); buf = ""; k++; continue; }
-      buf += s[k]; k++;
-    }
-    parts.push(buf);
-    return parts;
-  }
-
-  const cleanWiki = s => (s || "").replace(/\[\[([^\]|]*\|)?([^\]]*)\]\]/g, "$2")
-    .replace(/'''/g, "").replace(/''/g, "").replace(/<[^>]+>/g, "").trim();
-
-  const COLOR_CAT = {
-    grey: "Cold Open", gray: "Cold Open", darkred: "Sketch", navy: "Pre-recorded",
-    "#bf7b00": "Weekend Update", green: "Music Performance", black: "Other", "#191919": "Other",
-  };
-  const MONO = /monologue/i;
-
-  function lineupRows(body) {
-    const rows = []; let i = 0;
-    const COLORS = /^(grey|gray|black|darkred|navy|white|red|blue|green|purple|orange|yellow|darkblue|pink|brown|teal|gold|silver|maroon|olive|cyan|magenta|#?[0-9a-fA-F]{3,8})$/;
-    while (true) {
-      const at = body.indexOf("{{lineup", i);
-      if (at < 0) break;
-      let j = at + 2, depth = 1;
-      while (j < body.length && depth) {
-        if (body.startsWith("{{", j)) { depth++; j += 2; }
-        else if (body.startsWith("}}", j)) { depth--; j += 2; }
-        else j++;
-      }
-      const args = splitTop(body.slice(at + 2, j - 2)).slice(1).map(a => a.trim());
-      let title = null, color = null;
-      for (const a of args.slice(0, 3)) {
-        if (a && !COLORS.test(a)) { title = cleanWiki(a); break; }
-        if (a && color === null) color = a.toLowerCase();
-      }
-      if (title) rows.push({ title, cat: COLOR_CAT[color || ""] || "Other" });
-      i = j;
-    }
-    return rows;
-  }
-
-  function episodeRows(wt) {
-    const secs = splitSections(wt);
-    const pick = (...keys) => {
-      for (const [k, v] of Object.entries(secs)) {
-        const kk = k.replace(/[^a-z]+/g, " ");
-        if (keys.some(x => kk.includes(x))) return lineupRows(v);
-      }
-      return [];
-    };
-    const rows = [];
-    const add = (list, group) => list.forEach(r => rows.push({ ...r, group }));
-    add(pick("sketches and musical"), 0);
-    add(pick("cut for time"), 1);
-    add(pick("post broadcast"), 2);
-    return rows;
-  }
-
   async function guideFor(season) {
     const key = "guide:" + season;
     const c = (await get(key))[key];
     if (c && Date.now() - c.ts < CACHE_TTL) return c.v;
     const wt = await wikiText("Episode Guide");
     if (!wt) return null;
-    const start = wt.search(new RegExp(`===\\s*\\[\\[Season ${season}\\]\\]\\s*===`));
-    if (start < 0) return null;
-    const rest = wt.slice(start + 10);
-    const end = rest.search(/\n===[^=]/);
-    const sect = end > 0 ? rest.slice(0, end) : rest;
-    const map = {};
-    for (const line of sect.split("\n")) {
-      const d = /\[\[([A-Z][a-z]+ \d{1,2}, \d{4})\]\]/.exec(line);
-      const nums = line.match(/^\|([\d,]+)\|\|(\d+)\|\|/);
-      if (d && nums) map[parseInt(nums[2], 10)] = d[1];
-    }
-    if (Object.keys(map).length) await set({ [key]: { v: map, ts: Date.now() } });
+    const map = window.SNL.wiki.parseGuide(wt, season);
+    if (map) await set({ [key]: { v: map, ts: Date.now() } });
     return map;
   }
 
@@ -220,12 +137,12 @@
         const date = guide && guide[meta.ep];
         if (date) {
           const wt = await wikiText(date);
-          if (wt) rows = episodeRows(wt);
+          if (wt) rows = window.SNL.wiki.episodeRows(wt);
         }
       } catch (e) { log("wiki 失败", e); }
     }
     let blocks = null;
-    if (rows && rows.length >= 5) blocks = window.SNLMatch.match(rows, items);
+    if (rows && rows.length >= 5) blocks = window.SNL.match(rows, items);
     if (!blocks) {
       const fb = await loadFallback();
       if (fb[pid]) blocks = fb[pid].blocks;
@@ -339,40 +256,99 @@
   const isLast = () => S.queue.length > 0 && S.queue.indexOf(vidNow()) === S.queue.length - 1;
 
   /* 一期播完 → 自动接下一期（季终滚到下一季第 1 期） */
+  const CH_MARK = '"lockupMetadataViewModel":{"title":{"content":"';
+  const CH_PREFIX = "SNL | Season ";
+
+  // 频道页的锁卡片里是 contentId，搜索结果里是 playlistId，两种都认
+  function grabPid(win) {
+    for (const key of ['"contentId":"', '"playlistId":"']) {
+      const i = win.indexOf(key);
+      if (i >= 0) {
+        const s = i + key.length, e = win.indexOf('"', s);
+        const v = win.slice(s, e);
+        if (/^PL[\w-]+$/.test(v)) return v;
+      }
+    }
+    return null;
+  }
+
+  function parsePlaylistCards(html) {
+    const map = {};
+    let i = html.indexOf(CH_MARK);
+    while (i >= 0) {
+      const rest = html.slice(i + CH_MARK.length);
+      const q = rest.indexOf('"');
+      const title = rest.slice(0, q);
+      if (title.startsWith(CH_PREFIX)) {
+        const parts = title.slice(CH_PREFIX.length).split(" Episode ");
+        const seasonN = parseInt(parts[0], 10);
+        const tail = (parts[1] || "").split(" | ");
+        const epN = parseInt(tail[0], 10);
+        const pid = grabPid(rest.slice(q, q + 2600));
+        if (pid && seasonN && epN) map[seasonN + "/" + epN] = { pid, host: tail[1] || "" };
+      }
+      i = html.indexOf(CH_MARK, i + CH_MARK.length);
+    }
+    return map;
+  }
+
   async function playlistMap(season) {
     const key = "plmap:" + season;
     const c = (await get(key))[key];
     if (c && Date.now() - c.ts < 6 * 3600 * 1000) return c.v;
     const html = await (await fetch("https://www.youtube.com/@SaturdayNightLive/playlists?view=1&sort=dd",
                                     { credentials: "include" })).text();
-    const re = /"lockupMetadataViewModel":\{"title":\{"content":"SNL \| Season (\d+) Episode (\d+) \| ([^"]*)"[\s\S]{0,2500}?"contentId":"(PL[\w-]+)"/g;
+    const all = parsePlaylistCards(html);
     const map = {};
-    let m;
-    while ((m = re.exec(html))) {
-      if (+m[1] !== +season) continue;
-      map[m[2]] = { pid: m[4], host: m[3] };
+    for (const [k, v] of Object.entries(all)) {
+      const [s, e] = k.split("/");
+      if (+s === +season) map[e] = v;
     }
     if (Object.keys(map).length) await set({ [key]: { v: map, ts: Date.now() } });
     return map;
   }
 
+  // 频道页只有首屏 ~30 个片单，老季/刚播完的期数可能翻不到 → 再用搜索兜底
+  async function findPlaylist(season, ep) {
+    const map = await playlistMap(season);
+    if (map[ep]) return map[ep];
+    const q = encodeURIComponent(`SNL | Season ${season} Episode ${ep}`);
+    const html = await (await fetch(
+      `https://www.youtube.com/results?search_query=${q}&sp=EgIQAw%253D%253D`,
+      { credentials: "include" })).text();
+    const hit = parsePlaylistCards(html)[`${season}/${ep}`];
+    if (hit) {
+      map[ep] = hit;
+      await set({ ["plmap:" + season]: { v: map, ts: Date.now() } });
+    }
+    return hit || null;
+  }
+
   async function advanceSeason() {
     if (!S.season || !S.ep) return false;
+    // 先按同季下一期找（跳过停机周），季终进下一季第 1 期
     const cands = [];
     for (let n = S.ep + 1; n <= S.ep + 3; n++) cands.push([S.season, n]);
     for (let n = 1; n <= 3; n++) cands.push([S.season + 1, n]);
     try {
+      // 1) 只看缓存/频道页，不起搜索
       for (const [season, n] of cands) {
         const map = await playlistMap(season);
-        const hit = map[n];
-        if (hit) {
-          await set({ snlAutostart: hit.pid });
-          location.assign(`/playlist?list=${hit.pid}`);
-          return true;
-        }
+        if (map[n]) return openNext(map[n].pid);
+      }
+      // 2) 前两个候选再补一次搜索
+      for (const [season, n] of cands.slice(0, 2)) {
+        const hit = await findPlaylist(season, n);
+        if (hit) return openNext(hit.pid);
       }
     } catch (e) { log("接下一期失败", e); }
     return false;
+  }
+
+  async function openNext(pid) {
+    await set({ snlAutostart: pid });
+    location.assign(`/playlist?list=${pid}`);
+    return true;
   }
 
   function hookVideo() {
@@ -655,7 +631,7 @@
     });
   }
 
-  window.__snlDebug = { S, boot, playlistMap, advanceSeason, moveBlock };
+  window.__snlDebug = { S, boot, playlistMap, findPlaylist, advanceSeason, moveBlock };
   setTimeout(boot, 800);
   setTimeout(boot, 2500);
 })();

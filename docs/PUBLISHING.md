@@ -47,7 +47,7 @@ gh repo create snl-en-order --public --source=. --push
 | 权限理由：host `snl.fandom.com` | Reads the episode's broadcast order from the SNL wiki. |
 | 权限理由：content script on `youtube.com` | Reads the current playlist and advances to the next clip. |
 | 数据使用声明 | 勾选"不收集用户数据"，三项都选 No（无分析、无广告、无出售） |
-| 隐私政策 URL | GitHub 上的 `PRIVACY.md` 链接（见上） |
+| 隐私政策 URL | 见下方「隐私政策 URL 用哪个」 |
 | 远程代码 | 选"No, I am not using remote code"（所有 JS 都在包内） |
 
 ### 4. 文案（可直接复制）
@@ -70,6 +70,8 @@ gh repo create snl-en-order --public --source=. --push
 > • English and Simplified Chinese UI
 >
 > No accounts, no analytics, no data collection. Everything stays in your browser.
+>
+> Unofficial fan tool, not affiliated with NBC or Saturday Night Live.
 
 **中文 — 简短说明**
 > 在 YouTube 上按实际播出顺序连播 SNL 分集播放列表。
@@ -87,6 +89,8 @@ gh repo create snl-en-order --public --source=. --push
 > • 中英双语界面
 >
 > 不收集任何数据，所有设置只存在本地。
+>
+> 非官方粉丝工具，与 NBC、Saturday Night Live 无关。
 
 
 ### 图片规格（商店最容易卡的地方）
