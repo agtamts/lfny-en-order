@@ -126,6 +126,34 @@ No tabs, history, bookmarks, scripting or debugger permissions are requested. Th
 
 > 要点：审核员最在意「这个权限是不是单一用途必需」。这两段都写清了**具体存了什么/读了什么**、**只在什么条件下运行**、**没有申请哪些权限**。Host 那段同时覆盖了 `snl.fandom.com` 的 host permission 和 `youtube.com` 的 content script 匹配范围——后台把它们算在同一个框里。
 
+
+### Test instructions（粘进后台，省一轮来回）
+
+```
+1) Open this official SNL episode playlist:
+   https://www.youtube.com/playlist?list=PLS_gQd8UB-hLwl2RQorUAH4TztYNl276j
+2) Click "Play all" (any clip will do).
+3) A small pill appears at the bottom-right: "S51E20 · 1/17". Click it to see the full
+   running order; the episode's clips are re-sequenced into broadcast order, split into
+   the main show, CUT FOR TIME (C1...) and POST-BROADCAST (P1...) sections.
+4) Let a clip run to its last second (or seek to the end): playback advances to the next
+   clip in broadcast order rather than YouTube's own playlist order.
+5) The overlay stays hidden on any other YouTube page - that is expected, not a bug.
+No account, login or credentials are needed.
+```
+
+### 各标签是否必填
+
+| 标签 | 必填 | 备注 |
+|---|---|---|
+| Package | 是 | 上传 zip |
+| Store listing | 是 | 名称/描述/图标/截图/类别/语言 |
+| Privacy | 是 | 单一用途、权限理由、数据使用、远程代码、隐私政策 URL |
+| Distribution | 是 | 可见性（建议先 Unlisted）、地区、免费 |
+| Test instructions | 否（强烈建议） | 审核员找不到入口就不会测 |
+| Access | 否 | 无 OAuth/API 范围，可跳过 |
+| Analytics | 否 | 自动统计，无需填写 |
+
 ### 5. 审核
 
 - 提交后一般 1–3 个工作日；首次提交可能更久
