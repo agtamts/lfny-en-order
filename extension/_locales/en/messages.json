@@ -44,5 +44,8 @@
   },
   "qAlias": {
     "message": "Matched through an alternate title named in the wiki summary."
+  },
+  "storeWarn": {
+    "message": "Chrome refused to save settings, so manual order and resume won't stick."
   }
 }

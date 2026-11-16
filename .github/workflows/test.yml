@@ -1,0 +1,30 @@
+name: test
+
+# 只跑离线回归，不部署任何东西。
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # 改了 lib.js / content.js 却忘了重算缓存版本号 → 拦下
+      - name: cache schema up to date
+        run: node tools/stamp.mjs --check
+
+      # fixtures 是离线的，这一步不需要网络
+      - name: regression fixtures
+        run: node tools/test.mjs

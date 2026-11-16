@@ -44,5 +44,8 @@
   },
   "qAlias": {
     "message": "靠维基简介里写明的别名称匹配上。"
+  },
+  "storeWarn": {
+    "message": "Chrome 拒绝保存设置，手动顺序和断点续看将不会记住。"
   }
 }

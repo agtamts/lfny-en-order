@@ -24,6 +24,7 @@
     qLowMatch: "Order may be off: this clip was matched loosely.",
     qWuOrder: "Weekend Update clip order is inferred from the upload order.",
     qFallback: "Order came from the bundled snapshot (the wiki was unreachable).",
+    storeWarn: "Chrome refused to save settings, so manual order and resume won't stick.",
   };
   const t = (key, subs) => {
     try {
@@ -36,8 +37,41 @@
   };
   const qs = () => new URLSearchParams(location.search);
   const vidNow = () => new URLSearchParams(location.search).get("v");
-  const get = k => new Promise(r => chrome.storage.local.get(k, r));
-  const set = o => new Promise(r => chrome.storage.local.set(o, r));
+  // chrome.storage 失败是静默的（配额满、站点数据被禁用都会这样），
+  // 所以每次读写都查 lastError，失败时在面板底部说一句，别让用户以为设置生效了
+  let storeFailed = false;
+  function noteStoreError(e) {
+    if (!storeFailed) console.warn("[LFNY en order] storage 读写失败，改动不会被记住：", (e && e.message) || e);
+    storeFailed = true;
+    if (S.panel && S.panel.style.display !== "none") renderPanel();
+  }
+  // 配额清理：过期的顺序缓存、太久以前的断点，顺手删掉
+  let pruned = false;
+  async function pruneStorage() {
+    if (pruned) return;
+    pruned = true;
+    const all = await get(null);
+    const now = Date.now(), del = [];
+    for (const [k, v] of Object.entries(all || {})) {
+      const ts = v && v.ts;
+      if (!ts) continue;
+      if ((k.startsWith("order:") || k.startsWith("plmap:")) && now - ts > CACHE_TTL) del.push(k);
+      else if (k.startsWith("pos:") && now - ts > 60 * 864e5) del.push(k);
+    }
+    if (del.length) { log("清理过期键", del.length); chrome.storage.local.remove(del); }
+  }
+
+  const lastErr = () => (chrome.runtime && chrome.runtime.lastError) || null;
+  const get = k => new Promise(r => chrome.storage.local.get(k, o => {
+    const e = lastErr();
+    if (e) { noteStoreError(e); r({}); return; }
+    r(o || {});
+  }));
+  const set = o => new Promise(r => chrome.storage.local.set(o, () => {
+    const e = lastErr();
+    if (e) { noteStoreError(e); r(false); return; }
+    r(true);
+  }));
 
   /* ============ 维基数据 ============ */
   async function fetchJSON(url) {
@@ -401,6 +435,7 @@
       border:1px solid #2c343d;border-radius:999px;padding:7px 12px;cursor:pointer;
       box-shadow:0 6px 20px rgba(0,0,0,.45);font-size:12px;user-select:none}
     .pill:hover{border-color:#3d4752}
+    .sw{color:#e0a028;font-size:11px;line-height:1.3;padding:4px 2px 0}
     .dot{width:7px;height:7px;border-radius:50%;background:#ffd21f;flex:none}
     b{color:#ffd21f;font-weight:600}
     .card{background:#11151a;border:1px solid #2c343d;border-radius:12px;margin-bottom:8px;
@@ -565,6 +600,7 @@
       buildQueue(); render();
     };
     ft.append(b2);
+    if (storeFailed) ft.append(el("span", "sw", t("storeWarn")));
 
     S.panel.append(hd, list, ft);
   }
@@ -603,6 +639,7 @@
     const pid = qs().get("list");
     if (!pid) { if (S.hud) S.hud.style.display = "none"; return; }
     if (!S.hud) buildHUD();
+    pruneStorage();
     if (pid !== S.pid) {
       S.pid = pid; S.blocks = []; S.queue = []; S.custom = null; S.pos = null;
     }
