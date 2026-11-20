@@ -25,6 +25,8 @@
     qWuOrder: "Weekend Update clip order is inferred from the upload order.",
     qFallback: "Order came from the bundled snapshot (the wiki was unreachable).",
     storeWarn: "Chrome refused to save settings, so manual order and resume won't stick.",
+    naNotAvailable: "Not Available",
+    naWhy: "Couldn't load the broadcast order. The wiki is unreachable and this episode isn't in the bundled snapshot.",
   };
   const t = (key, subs) => {
     try {
@@ -437,6 +439,7 @@
     .pill:hover{border-color:#3d4752}
     .sw{color:#e0a028;font-size:11px;line-height:1.3;padding:4px 2px 0}
     .dot{width:7px;height:7px;border-radius:50%;background:#ffd21f;flex:none}
+    .dot.warn{background:#e0a028}
     b{color:#ffd21f;font-weight:600}
     .card{background:#11151a;border:1px solid #2c343d;border-radius:12px;margin-bottom:8px;
       width:356px;max-height:62vh;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.5);overflow:hidden}
@@ -620,7 +623,20 @@
     return s;
   }
 
+  function renderFail() {
+    if (!S.pill || !S.hud) return;
+    const sh = S.hud.shadowRoot;
+    const txt = sh.getElementById("txt");
+    txt.replaceChildren();
+    txt.append(`${S.label} \u00b7 `, el("b", null, t("naNotAvailable")));
+    const dot = sh.getElementById("dot");
+    if (dot) dot.className = "dot warn";
+    S.pill.title = t("naWhy");
+    S.pill.onclick = null;
+  }
+
   function renderPill() {
+    if (S.fail) { renderFail(); return; }
     if (!S.pill) return;
     const sh = S.hud.shadowRoot;
     const txt = sh.getElementById("txt");
@@ -641,7 +657,7 @@
     if (!S.hud) buildHUD();
     pruneStorage();
     if (pid !== S.pid) {
-      S.pid = pid; S.blocks = []; S.queue = []; S.custom = null; S.pos = null;
+      S.pid = pid; S.blocks = []; S.queue = []; S.custom = null; S.pos = null; S.fail = null;
     }
     S.hud.style.display = "none";
 
@@ -650,6 +666,7 @@
       if (items.length >= 3) {
         const r = await resolveOrder(pid, title, items);
         if (r) {
+          S.fail = null;
           S.blocks = r.blocks; S.label = r.label; S.season = r.season; S.ep = r.ep;
           S.usedFallback = !!r.fallback;
           const co = (await get("custom:" + pid))["custom:" + pid];
@@ -672,7 +689,18 @@
       }
       await new Promise(r => setTimeout(r, 800));
     }
-    S.hud.style.display = "none";
+    // 到这里 = 片单取不到顺序。只对"像 SNL 片单"的才显示不可用胶囊，普通片单继续隐形
+    const { title } = readPlaylist();
+    const meta = parseLabel(title);
+    if (meta) {
+      S.fail = true;
+      S.label = meta.label;
+      console.warn("[LFNY en order] 取不到顺序（wiki 不可达或该期不在内置快照）：", S.pid);
+      S.hud.style.display = "";
+      renderFail();
+    } else {
+      S.hud.style.display = "none";
+    }
   }
 
   let lastUrl = location.href;

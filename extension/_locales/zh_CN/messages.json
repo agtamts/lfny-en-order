@@ -47,5 +47,11 @@
   },
   "storeWarn": {
     "message": "Chrome 拒绝保存设置，手动顺序和断点续看将不会记住。"
+  },
+  "naNotAvailable": {
+    "message": "不可用"
+  },
+  "naWhy": {
+    "message": "取不到播出顺序。维基不可达，且这一期不在内置快照里。"
   }
 }

@@ -47,5 +47,11 @@
   },
   "storeWarn": {
     "message": "Chrome refused to save settings, so manual order and resume won't stick."
+  },
+  "naNotAvailable": {
+    "message": "Not Available"
+  },
+  "naWhy": {
+    "message": "Couldn't load the broadcast order. The wiki is unreachable and this episode isn't in the bundled snapshot."
   }
 }
