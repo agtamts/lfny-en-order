@@ -1,2 +1,2 @@
 // 自动生成（tools/stamp.mjs），勿手改
-var SNL_SCHEMA = "e126b1c11dbc";
+var SNL_SCHEMA = "0178b94107a5";

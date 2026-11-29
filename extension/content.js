@@ -276,6 +276,7 @@
 
   /* ============ 播放控制 ============ */
   let navLock = 0, fired = false, hooked = null;
+  let expectNext = null, expectUntil = 0;   // 自动续播纠偏：YouTube 抢跳时拉回插件顺序
 
   function navigateTo(vid, pid) {
     if (!vid) return;
@@ -397,14 +398,21 @@
   }
 
   function hookVideo() {
-    const v = document.querySelector("video.html5-main-video") || document.querySelector("video");
+    const v = document.querySelector("video.html5-main-video")
+      || [...document.querySelectorAll("video")].find(x => x.readyState > 0 && x.duration)
+      || document.querySelector("video");
     if (!v || v === hooked) return;
     hooked = v;
     fired = false;
     const go = async () => {
       if (fired) return;
       const n = nextVid();
-      if (n) { fired = true; navigateTo(n, S.pid); return; }
+      if (n) {
+        fired = true;
+        expectNext = n; expectUntil = Date.now() + 4000;
+        navigateTo(n, S.pid);
+        return;
+      }
       if (isLast()) { fired = true; await advanceSeason(); }
     };
     v.addEventListener("timeupdate", () => {
@@ -418,6 +426,12 @@
   setInterval(() => {
     hookVideo();
     if (vidNow() !== S.lastVid) { S.lastVid = vidNow(); fired = false; savePos(); render(); }
+    // YouTube 有时会在扩展刚跳完的瞬间用自己的"自动下一个"抢走 → 4 秒窗口内拉回插件排的下一段
+    if (expectNext && Date.now() < expectUntil) {
+      const cur = vidNow();
+      if (cur === expectNext) expectNext = null;
+      else if (cur) location.assign(`/watch?v=${expectNext}&list=${S.pid}`);
+    }
   }, 1000);
 
   async function savePos() {
