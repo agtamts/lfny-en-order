@@ -28,6 +28,7 @@
     naNotAvailable: "Not Available",
     naWhy: "Couldn't load the broadcast order. The wiki is unreachable and this episode isn't in the bundled snapshot.",
     extras: "Extras",
+    wiki: "Wiki",
   };
   const t = (key, subs) => {
     try {
@@ -441,6 +442,9 @@
       box-shadow:0 6px 20px rgba(0,0,0,.45);font-size:12px;user-select:none}
     .pill:hover{border-color:#3d4752}
     .sw{color:#e0a028;font-size:11px;line-height:1.3;padding:4px 2px 0}
+    a.wiki{flex:0 0 auto;background:#222a33;color:#e9eef4;border:1px solid #2f3944;border-radius:8px;
+      padding:6px 12px;font-size:11px;cursor:pointer;font-family:inherit;white-space:nowrap;text-decoration:none}
+    a.wiki:hover{border-color:#3d4752}
     .dot{width:7px;height:7px;border-radius:50%;background:#ffd21f;flex:none}
     .dot.warn{background:#e0a028}
     b{color:#ffd21f;font-weight:600}
@@ -607,6 +611,11 @@
       buildQueue(); render();
     };
     ft.append(b2);
+    if (S.wikiUrl) {
+      const w = el("a", "wiki", t("wiki"));
+      w.href = S.wikiUrl; w.target = "_blank"; w.rel = "noopener";
+      ft.append(w);
+    }
     if (storeFailed) ft.append(el("span", "sw", t("storeWarn")));
 
     S.panel.append(hd, list, ft);
@@ -622,11 +631,9 @@
     else if (flags.includes("low-match") || flags.includes("renamed")) key = "qLowMatch";
     else if (flags.includes("wu-order") && si === 0) key = "qWuOrder";   // 整组只在第一行标一次
     if (!key) return null;
-    const a = el("a", "q", " ?");
-    if (S.wikiUrl) { a.href = S.wikiUrl; a.target = "_blank"; a.rel = "noopener"; }
-    a.title = t(key) + (S.wikiUrl ? "\n\n" + S.wikiUrl : "");
-    a.onclick = e => e.stopPropagation();   // 别触发整行跳转
-    return a;
+    const s = el("span", "q", " ?");
+    s.title = t(key);
+    return s;
   }
 
   function renderFail() {
