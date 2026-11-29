@@ -170,12 +170,13 @@
     }
 
     const meta = parseLabel(plTitle);
-    let rows = null;
+    let rows = null, wikiDate = null;
     if (meta) {
       try {
         const guide = await guideFor(meta.season);
         const date = guide && guide[meta.ep];
         if (date) {
+          wikiDate = date;
           const wt = await wikiText(date);
           if (wt) rows = window.SNL.wiki.episodeRows(wt);
         }
@@ -191,7 +192,8 @@
     if (!blocks) return null;
     const v = { label: meta ? meta.label : plTitle, season: meta ? meta.season : 0,
                 ep: meta ? meta.ep : 0, blocks, n: items.length, schema: ORDER_SCHEMA,
-                fallback: usedFallback };
+                fallback: usedFallback,
+                wikiUrl: wikiDate ? "https://snl.fandom.com/wiki/" + wikiDate.replace(/ /g, "_") : null };
     await set({ [key]: { v, ts: Date.now() } });
     return v;
   }
@@ -457,7 +459,8 @@
     .n{width:20px;text-align:right;color:#77838f;font-size:11px;flex:none}
     .tt{font-size:12px;color:#dfe6ee;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .k{font-size:10px;color:#77838f;flex:none}
-    .q{flex:none;color:#e6a23c;font-size:10px;margin-left:6px;cursor:help;opacity:.85}
+    .q{flex:none;color:#e6a23c;font-size:10px;margin-left:6px;cursor:pointer;opacity:.85;text-decoration:none}
+    .q:hover{text-decoration:underline;opacity:1}
     .k.cold{color:#ffd21f}.k.mono{color:#e39bff}.k.sketch{color:#ff8a7a}.k.prerec{color:#7fb3ff}
     .k.wu{color:#e6a23c}.k.music{color:#8fd6a0}.k.other{color:#8b98a5}
     .mv{display:flex;justify-content:flex-end;gap:2px;flex:none;width:32px;opacity:0}
@@ -619,9 +622,11 @@
     else if (flags.includes("low-match") || flags.includes("renamed")) key = "qLowMatch";
     else if (flags.includes("wu-order") && si === 0) key = "qWuOrder";   // 整组只在第一行标一次
     if (!key) return null;
-    const s = el("span", "q", " ?");
-    s.title = t(key);
-    return s;
+    const a = el("a", "q", " ?");
+    if (S.wikiUrl) { a.href = S.wikiUrl; a.target = "_blank"; a.rel = "noopener"; }
+    a.title = t(key) + (S.wikiUrl ? "\n\n" + S.wikiUrl : "");
+    a.onclick = e => e.stopPropagation();   // 别触发整行跳转
+    return a;
   }
 
   function renderFail() {
@@ -649,6 +654,12 @@
     txt.append(`${S.label} \u00b7 `);
     if (no) txt.append(el("b", null, String(no)), `/${total}`);
     else txt.append(t("clipsCount", String(total)));
+    if (S.usedFallback) {
+      const q = el("a", "q", " ?");
+      q.title = t("qFallback");
+      q.onclick = e => { e.stopPropagation(); e.preventDefault(); };
+      txt.append(q);
+    }
   }
 
   /* ============ 主流程 ============ */
@@ -658,7 +669,7 @@
     if (!S.hud) buildHUD();
     pruneStorage();
     if (pid !== S.pid) {
-      S.pid = pid; S.blocks = []; S.queue = []; S.custom = null; S.pos = null; S.fail = null;
+      S.pid = pid; S.blocks = []; S.queue = []; S.custom = null; S.pos = null; S.fail = null; S.wikiUrl = null;
     }
     S.hud.style.display = "none";
 
@@ -670,6 +681,7 @@
           S.fail = null;
           S.blocks = r.blocks; S.label = r.label; S.season = r.season; S.ep = r.ep;
           S.usedFallback = !!r.fallback;
+          S.wikiUrl = r.wikiUrl || null;
           const co = (await get("custom:" + pid))["custom:" + pid];
           S.custom = co && co.length ? co : null;
           S.pos = (await get("pos:" + pid))["pos:" + pid] || null;
