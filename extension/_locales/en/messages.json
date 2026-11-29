@@ -53,5 +53,8 @@
   },
   "naWhy": {
     "message": "Couldn't load the broadcast order. The wiki is unreachable and this episode isn't in the bundled snapshot."
+  },
+  "extras": {
+    "message": "Extras"
   }
 }

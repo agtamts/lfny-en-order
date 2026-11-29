@@ -127,7 +127,7 @@
     if (t.includes("cold open")) return "cold_open";
     if (t.includes("opening montage")) return "montage";
     if (t.includes("monologue")) return "monologue";
-    if (t.includes("commercial bumper") || t.includes("next episode") || t.includes("promo")) return "bumper";
+    if (t.includes("commercial bumper") || t.includes("next episode")) return "bumper";
     if (t.startsWith("weekend update")) return "wu";
     if (t.startsWith("goodbyes") || t.includes("closing credits")) return "goodbye";
     if (t.includes(" performed ")) return "musical";
@@ -332,7 +332,7 @@
       return {
         wiki: m.title,
         cat,
-        group: m.extra ? 2 : (groupOf.get(m.title) || 0),
+        group: m.extra ? 3 : (groupOf.get(m.title) || 0),
         extra: !!m.extra,
         kind: m.idx.length ? classify(m.title) : "missing",
         missing: !m.idx.length,

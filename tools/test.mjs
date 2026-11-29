@@ -42,7 +42,7 @@ for (const file of files) {
   }
   for (const b of blocks) {
     if (!CATS.has(b.cat)) problems.push(`未知分类「${b.cat}」（${b.wiki}）`);
-    if (![0, 1, 2].includes(b.group)) problems.push(`未知分区 ${b.group}（${b.wiki}）`);
+    if (![0, 1, 2, 3].includes(b.group)) problems.push(`未知分区 ${b.group}（${b.wiki}）`);
   }
   const placed = new Set(got);
   const lost = fx.videos.filter(v => !placed.has(v.vid));

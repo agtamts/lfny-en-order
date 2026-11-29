@@ -27,6 +27,7 @@
     storeWarn: "Chrome refused to save settings, so manual order and resume won't stick.",
     naNotAvailable: "Not Available",
     naWhy: "Couldn't load the broadcast order. The wiki is unreachable and this episode isn't in the bundled snapshot.",
+    extras: "Extras",
   };
   const t = (key, subs) => {
     try {
@@ -531,9 +532,9 @@
 
     const list = el("div", "list");
     const ol = el("ol");
-    const GROUP_LABEL = { 1: t("cutForTime"), 2: t("postBroadcast") };
-    const prefix = g => (g === 1 ? "C" : g === 2 ? "P" : "");
-    const cnt = { 0: 0, 1: 0, 2: 0 };
+    const GROUP_LABEL = { 1: t("cutForTime"), 2: t("postBroadcast"), 3: t("extras") };
+    const prefix = g => (g === 1 ? "C" : g === 2 ? "P" : g === 3 ? "X" : "");
+    const cnt = { 0: 0, 1: 0, 2: 0, 3: 0 };
     let lastGroup = 0;
     const tagOf = b => el("span", "k " + catCls(b.cat), catLabel(b.cat));
     const spacer = () => el("span", "mv");          // 没有箭头的行也占位，保证标签右对齐

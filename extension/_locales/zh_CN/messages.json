@@ -53,5 +53,8 @@
   },
   "naWhy": {
     "message": "取不到播出顺序。维基不可达，且这一期不在内置快照里。"
+  },
+  "extras": {
+    "message": "Extras"
   }
 }
