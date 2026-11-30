@@ -5,8 +5,7 @@ import { ROOT, loadSNL } from "./lib.mjs";
 import { wiki, playlistItems, playlistMap } from "./data.mjs";
 
 const SNL = loadSNL();
-const URL_BASE = (process.env.LFNY_REVIEW_URL || "").replace(/\/$/, "");
-if (!URL_BASE) { console.error("先设 LFNY_REVIEW_URL"); process.exit(1); }
+const URL_BASE = (process.env.LFNY_REVIEW_URL || "https://lfny.agtamts.uk").replace(/\/$/, "");
 
 const seasons = process.argv.slice(2).map(Number).filter(Boolean).length
   ? process.argv.slice(2).map(Number)
