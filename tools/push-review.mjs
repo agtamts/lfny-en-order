@@ -40,13 +40,18 @@ for (const season of seasons) {
 
     const payload = { season, ep: hit.ep, date, host: hit.host, pid: hit.pid,
       rows: flat, videos: videos.map(v => ({ vid: v.vid, title: v.title })) };
-    const r = await fetch(`${URL_BASE}/api/import`, {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const j = await r.json();
-    console.log(`S${season}E${hit.ep} → ${r.status} ${j.ok ? `rows=${j.rows} videos=${j.videos}` : j.error}`);
-    if (r.ok && j.ok) ok++;
+    let j = null;
+    for (let t = 0; t < 3 && !j; t++) {
+      const r = await fetch(`${URL_BASE}/api/import`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const txt = await r.text();
+      try { j = JSON.parse(txt); }
+      catch { if (t === 2) { console.log(`S${season}E${hit.ep} → ${r.status} 非 JSON 响应：${txt.slice(0, 120)}`); break; } }
+    }
+    if (j && j.ok) { ok++; console.log(`S${season}E${hit.ep} → rows=${j.rows} videos=${j.videos}`); }
+    else if (j) console.log(`S${season}E${hit.ep} → 失败：${j.error}`);
   }
 }
 console.log(`\n导入完成：${ok} 期成功`);
