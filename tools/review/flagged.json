@@ -1,0 +1,2095 @@
+[
+ {
+  "ep": "S50E1",
+  "host": "Jean Smart",
+  "date": "September 28, 2024",
+  "items": [
+   {
+    "id": "S50E1-01",
+    "type": "missing",
+    "wiki": "Harris and Trump Rallies Cold Opening",
+    "cat": "Cold Open"
+   },
+   {
+    "id": "S50E1-02",
+    "type": "missing",
+    "wiki": "Monologue by Jean Smart",
+    "cat": "Monologue"
+   },
+   {
+    "id": "S50E1-07",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Calls Kamala Harris “Mentally Disabled Person”"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Baby Hippo Moo Deng on Fame"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: New York City Mayor Eric Adams on His Federal Indictments"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Meryl Streep Speaks at United Nations"
+     }
+    ]
+   },
+   {
+    "id": "S50E1-12",
+    "type": "missing",
+    "wiki": "In Memoriam",
+    "cat": "Other"
+   }
+  ]
+ },
+ {
+  "ep": "S50E2",
+  "host": "Nate Bargatze",
+  "date": "October 5, 2024",
+  "items": [
+   {
+    "id": "S50E2-06",
+    "type": "missing",
+    "wiki": "Devil Dog's Drop",
+    "cat": "Sketch"
+   },
+   {
+    "id": "S50E2-08",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Scrolled Twitter During January 6"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Jane Wickline"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update ft. Jane Wickline"
+     }
+    ]
+   },
+   {
+    "id": "S50E2-09",
+    "type": "flagged",
+    "flags": [
+     "low-match"
+    ],
+    "wiki": "Smitty's Burger Garage",
+    "cat": "Sketch",
+    "got": [
+     "Mile High Burger Challenge"
+    ]
+   },
+   {
+    "id": "S50E2-12",
+    "type": "missing",
+    "wiki": "Football",
+    "cat": "Sketch"
+   },
+   {
+    "id": "S50E2-13",
+    "type": "missing",
+    "wiki": "In Memoriam",
+    "cat": "Other"
+   },
+   {
+    "id": "S50E2-14",
+    "type": "extra",
+    "got": [
+     "Water Park"
+    ]
+   },
+   {
+    "id": "S50E2-15",
+    "type": "extra",
+    "got": [
+     "Coach Alan"
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S50E3",
+  "host": "Ariana Grande",
+  "date": "October 12, 2024",
+  "items": [
+   {
+    "id": "S50E3-03",
+    "type": "flagged",
+    "flags": [
+     "low-match"
+    ],
+    "wiki": "Wedding",
+    "cat": "Sketch",
+    "got": [
+     "Domingo: Bridesmaid Speech"
+    ]
+   },
+   {
+    "id": "S50E3-06",
+    "type": "flagged",
+    "flags": [
+     "low-match",
+     "alias"
+    ],
+    "wiki": "UFC",
+    "cat": "Pre-recorded",
+    "got": [
+     "Celine Dion Sports Promo"
+    ]
+   },
+   {
+    "id": "S50E3-08",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Agrees to Fox News Town Hall with All-Women Audience"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Monica a Happy Amazon Employee on Prime Day"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Noel Gallagher and Liam Gallagher on Oasis' Reunion Tour"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: LeBron James and Son Bronny Make NBA History"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S50E4",
+  "host": "Michael Keaton",
+  "date": "October 19, 2024",
+  "items": [
+   {
+    "id": "S50E4-05",
+    "type": "missing",
+    "wiki": "Forbidden Romance",
+    "cat": "Sketch"
+   },
+   {
+    "id": "S50E4-08",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Dances for 40 Minutes Straight at Campaign Rally"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Emil Wakim on Voting in the 2024 Election"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Bath & Body Works Pulls Offensive Candles From the Shelves"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Sarah Sherman on the Victoria's Secret Fashion Show"
+     },
+     {
+      "pos": 5,
+      "title": "Weekend Update ft. Sarah Sherman, Emil Wakim"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S50E5",
+  "host": "John Mulaney",
+  "date": "November 2, 2024",
+  "items": [
+   {
+    "id": "S50E5-07",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Dodgers Win World Series, NYC Legalizes Jaywalking"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: 2024 Presidential Election, Trump's MSG Rally"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Reba McEntire on the 2024 Election"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: The Couple You Can't Believe Are Together"
+     }
+    ]
+   },
+   {
+    "id": "S50E5-08",
+    "type": "flagged",
+    "flags": [
+     "alias"
+    ],
+    "wiki": "Sitcom Pioneers: Family Bonds",
+    "cat": "Sketch",
+    "got": [
+     "Little Richard"
+    ]
+   },
+   {
+    "id": "S50E5-10",
+    "type": "flagged",
+    "flags": [
+     "low-match"
+    ],
+    "wiki": "Harvey Epstein for City Council",
+    "cat": "Pre-recorded",
+    "got": [
+     "New York City Council Campaign"
+    ]
+   },
+   {
+    "id": "S50E5-11",
+    "type": "missing",
+    "wiki": "Band Shot",
+    "cat": "Other"
+   },
+   {
+    "id": "S50E5-12",
+    "type": "missing",
+    "wiki": "In Memoriam",
+    "cat": "Other"
+   },
+   {
+    "id": "S50E5-13",
+    "type": "missing",
+    "wiki": "Superman",
+    "cat": "Sketch"
+   }
+  ]
+ },
+ {
+  "ep": "S50E6",
+  "host": "Bill Burr",
+  "date": "November 9, 2024",
+  "items": [
+   {
+    "id": "S50E6-05",
+    "type": "flagged",
+    "flags": [
+     "low-match"
+    ],
+    "wiki": "Snake Skin: Rock Band",
+    "cat": "Sketch",
+    "got": [
+     "Sex Rock CD"
+    ]
+   },
+   {
+    "id": "S50E6-07",
+    "type": "missing",
+    "wiki": "Dads",
+    "cat": "Sketch"
+   },
+   {
+    "id": "S50E6-09",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Wins 2024 Election, Becomes First Felon Elected President"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Woman Who Can't Find Something in Her Purse on How to Be an Active Listener"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: 43 Monkeys Escape Research Facility, Moo Deng's New Rival"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Michael Che's Neighbor Willie on the 2024 Election Outcome"
+     },
+     {
+      "pos": 5,
+      "title": "Weekend Update ft. Ego Nwodim and Kenan Thompson"
+     }
+    ]
+   },
+   {
+    "id": "S50E6-10",
+    "type": "flagged",
+    "flags": [
+     "low-match"
+    ],
+    "wiki": "Bald Men",
+    "cat": "Sketch",
+    "got": [
+     "Bald Guys"
+    ]
+   },
+   {
+    "id": "S50E6-14",
+    "type": "missing",
+    "wiki": "In Memoriam",
+    "cat": "Other"
+   },
+   {
+    "id": "S50E6-15",
+    "type": "extra",
+    "got": [
+     "Calling Dad"
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S50E7",
+  "host": "Charli xcx",
+  "date": "November 16, 2024",
+  "items": [
+   {
+    "id": "S50E7-06",
+    "type": "flagged",
+    "flags": [
+     "renamed"
+    ],
+    "wiki": "SNL Digital Short: Andy Samberg performed \"Here I Go\" (ft. Charli XCX)",
+    "cat": "Pre-recorded",
+    "got": [
+     "Here I Go (ft. Charli xcx) - SNL Digital Short"
+    ]
+   },
+   {
+    "id": "S50E7-09",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump’s Shocking Cabinet Picks, Elon Musk Spending Every Day with Trump"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: “Tiger King” Joe Exotic"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Peanut the Squirrel’s Widow"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Scientists Concerned Men Could Go Extinct in 6 Million Years"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S50E8",
+  "host": "Paul Mescal",
+  "date": "December 7, 2024",
+  "items": [
+   {
+    "id": "S50E8-09",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Manhunt for CEO Assassin, President Biden Pardons Son Hunter"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: A Mom Whose Son Just Got Famous"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update ft. Heidi Gardner and Marcello Hernández"
+     }
+    ]
+   },
+   {
+    "id": "S50E8-14",
+    "type": "missing",
+    "wiki": "Irish Americans",
+    "cat": "Sketch"
+   }
+  ]
+ },
+ {
+  "ep": "S50E9",
+  "host": "Chris Rock",
+  "date": "December 14, 2024",
+  "items": [
+   {
+    "id": "S50E9-05",
+    "type": "missing",
+    "wiki": "Grandpa's Magic Car",
+    "cat": "Pre-recorded"
+   },
+   {
+    "id": "S50E9-08",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: UnitedHealthcare CEO Shooter Arrested, Trump Named TIME Person of the Year"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: A Bald Man on a U.K. Court Harassment Ruling"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Golden Globes Nominations, Krispy Kreme's Cyberattack"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Jane Wickline on Sabrina Carpenter's Netflix Christmas Special"
+     },
+     {
+      "pos": 5,
+      "title": "Weekend Update ft. Andrew Dismukes and Jane Wickline"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S50E10",
+  "host": "Martin Short",
+  "date": "December 21, 2024",
+  "items": [
+   {
+    "id": "S50E10-01",
+    "type": "missing",
+    "wiki": "Martin Short Enter the Five-Timers Club Cold Opening",
+    "cat": "Cold Open"
+   },
+   {
+    "id": "S50E10-04",
+    "type": "missing",
+    "wiki": "An Act of Kindness",
+    "cat": "Pre-recorded"
+   },
+   {
+    "id": "S50E10-07",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Luigi Mangione in Same Prison as Sean Combs, Gaetz Report to Be Released"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: A Drone Discusses the Mysterious Drone Sightings"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Pizza Shop Refuses to Cater Same-Sex Wedding"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Christmas Joke Swap 2024"
+     },
+     {
+      "pos": 5,
+      "title": "Weekend Update ft. Bowen Yang and Christmas Joke Swap 2024"
+     }
+    ]
+   },
+   {
+    "id": "S50E10-11",
+    "type": "missing",
+    "wiki": "Band Shot",
+    "cat": "Other"
+   }
+  ]
+ },
+ {
+  "ep": "S50E11",
+  "host": "Dave Chappelle",
+  "date": "January 18, 2025",
+  "items": [
+   {
+    "id": "S50E11-06",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump’s Inauguration Moved Inside, Steve Bannon Calls Elon Evil"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: The Original Nosferatu"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Spikes Installed in NYC Subways, New Orleans Prepares for Super Bowl"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Michael Longfellow Pleads for TikTok to Not Be Banned"
+     },
+     {
+      "pos": 5,
+      "title": "Weekend Update ft. Michael Longfellow, Sarah Sherman"
+     }
+    ]
+   },
+   {
+    "id": "S50E11-10",
+    "type": "missing",
+    "wiki": "Band Shot",
+    "cat": "Other"
+   },
+   {
+    "id": "S50E11-11",
+    "type": "missing",
+    "wiki": "In Memoriam",
+    "cat": "Other"
+   }
+  ]
+ },
+ {
+  "ep": "S50E12",
+  "host": "Timothée Chalamet",
+  "date": "January 25, 2025",
+  "items": [
+   {
+    "id": "S50E12-03",
+    "type": "missing",
+    "wiki": "Exercise",
+    "cat": "Sketch"
+   },
+   {
+    "id": "S50E12-05",
+    "type": "missing",
+    "wiki": "Big Benny's Cafe",
+    "cat": "Sketch"
+   },
+   {
+    "id": "S50E12-09",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Defends January 6 Pardons, Musk Criticized for Nazi Salute"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Giselle, A Concerned Businesswoman, on Trump's Executive Orders"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Emilia Pérez Leads Oscar Nominations, JetBlue Accepts Venmo Payments"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Andrew Dismukes and His Puppet Dad on Crazy Families"
+     }
+    ]
+   },
+   {
+    "id": "S50E12-10",
+    "type": "missing",
+    "wiki": "If Dogs Acted and Talked Like People",
+    "cat": "Sketch"
+   },
+   {
+    "id": "S50E12-14",
+    "type": "extra",
+    "got": [
+     "Bungee"
+    ]
+   },
+   {
+    "id": "S50E12-15",
+    "type": "extra",
+    "got": [
+     "AI Software"
+    ]
+   },
+   {
+    "id": "S50E12-16",
+    "type": "extra",
+    "got": [
+     "Dog Run"
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S50E13",
+  "host": "Shane Gillis",
+  "date": "March 1, 2025",
+  "items": [
+   {
+    "id": "S50E13-09",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Scolds Ukraine President Zelenskyy, Kisses Elon Musk's Feet in AI Video"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: The Movie Guy Shares His 2025 Oscars Predictions"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Couple Sits Next to Dead Body on Plane, Man Hides $10K Worth of Cocaine in Wig"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Jane Wickline Gives Dating Advice"
+     },
+     {
+      "pos": 5,
+      "title": "Weekend Update ft. Marcello Hernández and Jane Wickline"
+     }
+    ]
+   },
+   {
+    "id": "S50E13-13",
+    "type": "missing",
+    "wiki": "Band Shot",
+    "cat": "Other"
+   },
+   {
+    "id": "S50E13-14",
+    "type": "missing",
+    "wiki": "In Memoriam",
+    "cat": "Other"
+   }
+  ]
+ },
+ {
+  "ep": "S50E14",
+  "host": "Lady Gaga",
+  "date": "March 8, 2025",
+  "items": [
+   {
+    "id": "S50E14-09",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Causes Tariff Confusion, Elon Musk's SpaceX Starship Explodes"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Kendrick Perkins on the 2025 NBA Playoffs"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Heterosexual Man Sues Starbucks for Discrimination, Scientists Create \"Woolly Mouse\""
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Lord Gaga on His Unwavering Support for His Wife Lady Gaga"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S50E15",
+  "host": "Mikey Madison",
+  "date": "March 29, 2025",
+  "items": [
+   {
+    "id": "S50E15-08",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Pete Hegseth Sends Attack Plans on Signal Group Chat"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Will Smith's New Album, 23andMe Goes Bankrupt"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Joann on JOANN Fabric and Crafts' Bankruptcy"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Devon Walker Shares His Morning Routine"
+     },
+     {
+      "pos": 5,
+      "title": "Weekend Update ft. Devon Walker, Ashley Padilla"
+     }
+    ]
+   },
+   {
+    "id": "S50E15-11",
+    "type": "missing",
+    "wiki": "Barry the Midwife 2",
+    "cat": "Sketch"
+   }
+  ]
+ },
+ {
+  "ep": "S50E16",
+  "host": "Jack Black",
+  "date": "April 5, 2025",
+  "items": [
+   {
+    "id": "S50E16-02",
+    "type": "missing",
+    "wiki": "Monologue by Jack Black",
+    "cat": "Monologue"
+   },
+   {
+    "id": "S50E16-05",
+    "type": "missing",
+    "wiki": "One Uppers",
+    "cat": "Sketch"
+   },
+   {
+    "id": "S50E16-09",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Tariffs Cause $6 Trillion Loss, Tesla Stock Plummets 10%"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: The Couple You Can't Believe Are Together on Maintaining a Healthy Relationship"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Hooters Files for Bankruptcy, Subway Unveils Footlong Doritos Nachos"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Miss Eggy on the White House Correspondents' Dinner"
+     }
+    ]
+   },
+   {
+    "id": "S50E16-14",
+    "type": "missing",
+    "wiki": "In Memoriam",
+    "cat": "Other"
+   }
+  ]
+ },
+ {
+  "ep": "S50E17",
+  "host": "Jon Hamm",
+  "date": "April 12, 2025",
+  "items": [
+   {
+    "id": "S50E17-08",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Pauses Tariffs, Robert F. Kennedy Jr. Wants Fluoride Out of Water"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Chen Biao on Trump's China Tariffs"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Tesla Having Trouble Selling Cybertrucks, New AI-Powered Sex Doll"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Colin's Accountant Dawn Altman on Taxes"
+     },
+     {
+      "pos": 5,
+      "title": "Weekend Update: Emil Wakim on American Patriotism"
+     },
+     {
+      "pos": 6,
+      "title": "Weekend Update ft. Bowen Yang, Emil Wakim and Sarah Sherman"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S50E18",
+  "host": "Quinta Brunson",
+  "date": "May 3, 2025",
+  "items": [
+   {
+    "id": "S50E18-05",
+    "type": "missing",
+    "wiki": "Compliments",
+    "cat": "Sketch"
+   },
+   {
+    "id": "S50E18-06",
+    "type": "flagged",
+    "flags": [
+     "low-match"
+    ],
+    "wiki": "Traffic Altercation",
+    "cat": "Sketch",
+    "got": [
+     "Ferry Altercation"
+    ]
+   },
+   {
+    "id": "S50E18-10",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Shares AI-Generated Image of Himself as Pope"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Michael Longfellow on REAL ID"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Diddy’s Trial Kicks Off, US Navy Loses Fighter Jet"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Two Applebee's Barflies Darlene and Duke"
+     }
+    ]
+   },
+   {
+    "id": "S50E18-11",
+    "type": "flagged",
+    "flags": [
+     "low-match"
+    ],
+    "wiki": "Addicts' Meeting",
+    "cat": "Sketch",
+    "got": [
+     "Addicts Anonymous"
+    ]
+   },
+   {
+    "id": "S50E18-13",
+    "type": "flagged",
+    "flags": [
+     "alias"
+    ],
+    "wiki": "The Greats",
+    "cat": "Sketch",
+    "got": [
+     "Jerry “Jackrabbit” Tulane"
+    ]
+   },
+   {
+    "id": "S50E18-14",
+    "type": "extra",
+    "got": [
+     "Leadership Summit"
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S50E19",
+  "host": "Walton Goggins",
+  "date": "May 10, 2025",
+  "items": [
+   {
+    "id": "S50E19-02",
+    "type": "missing",
+    "wiki": "Monologue by Walton Goggins",
+    "cat": "Monologue"
+   },
+   {
+    "id": "S50E19-06",
+    "type": "missing",
+    "wiki": "Play",
+    "cat": "Sketch"
+   },
+   {
+    "id": "S50E19-08",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: The Movie Guy on Upcoming Summer Blockbusters"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Catholic Church Elects First American Pope, Trump Wants to Reopen Alcatraz"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: A Guy Who Just Walked into a Spiderweb on Trump's Tariffs"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Dianne, The Mom Who's Only Read About New York on Facebook, Gives Tourists Tips"
+     },
+     {
+      "pos": 5,
+      "title": "Weekend Update: Lamborghini Yacht Sinks in Miami, U.S. Navy Loses Second Fighter Jet"
+     },
+     {
+      "pos": 6,
+      "title": "Weekend Update ft. Marcello Hernández, Mikey Day and Heidi Gardner"
+     }
+    ]
+   },
+   {
+    "id": "S50E19-11",
+    "type": "flagged",
+    "flags": [
+     "alias"
+    ],
+    "wiki": "Saturday Night Matinee: Boss' Bathroom",
+    "cat": "Pre-recorded",
+    "got": [
+     "Boss's Bathroom"
+    ]
+   },
+   {
+    "id": "S50E19-12",
+    "type": "extra",
+    "got": [
+     "Service Dogs"
+    ]
+   },
+   {
+    "id": "S50E19-13",
+    "type": "extra",
+    "got": [
+     "Amazing Anna"
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S50E20",
+  "host": "Scarlett Johansson",
+  "date": "May 17, 2025",
+  "items": [
+   {
+    "id": "S50E20-02",
+    "type": "missing",
+    "wiki": "Monologue by Scarlett Johansson",
+    "cat": "Monologue"
+   },
+   {
+    "id": "S50E20-03",
+    "type": "flagged",
+    "flags": [
+     "low-match"
+    ],
+    "wiki": "Channel 4: New York City News",
+    "cat": "Sketch",
+    "got": [
+     "Local News Stories"
+    ]
+   },
+   {
+    "id": "S50E20-07",
+    "type": "flagged",
+    "flags": [
+     "low-match"
+    ],
+    "wiki": "Celebrities in Elevator",
+    "cat": "Sketch",
+    "got": [
+     "Mike Myers Elevator Ride"
+    ]
+   },
+   {
+    "id": "S50E20-09",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Accepts Corrupt $400M Jet Bribe, RFK Jr. Swims in Sewage-Contaminated Water"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Amazon Driver Defecates on Porch, Dick's Acquires Foot Locker for $2B"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Miss Eggy on Airplane Food"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Colin Jost and Michael Che Swap Jokes for Season 50 Finale"
+     }
+    ]
+   },
+   {
+    "id": "S50E20-11",
+    "type": "missing",
+    "wiki": "Band Shot",
+    "cat": "Other"
+   },
+   {
+    "id": "S50E20-12",
+    "type": "missing",
+    "wiki": "TV Takes",
+    "cat": "Sketch"
+   },
+   {
+    "id": "S50E20-17",
+    "type": "extra",
+    "got": [
+     "TV Press Junket"
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S51E1",
+  "host": "Bad Bunny",
+  "date": "October 4, 2025",
+  "items": [
+   {
+    "id": "S51E1-01",
+    "type": "missing",
+    "wiki": "Pete Hegseth Cold Opening",
+    "cat": "Cold Open"
+   },
+   {
+    "id": "S51E1-06",
+    "type": "missing",
+    "wiki": "K-Pop Demon Hunters Brunch",
+    "cat": "Sketch"
+   },
+   {
+    "id": "S51E1-08",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: The Government Shutdown, Israel and Hamas Peace Deal"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Dobby The House Elf on J.K. Rowling"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Zohran Mamdani’s Campaign Ad, Nicole Kidman and Keith Urban to Divorce"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Kam Patterson"
+     }
+    ]
+   },
+   {
+    "id": "S51E1-12",
+    "type": "flagged",
+    "flags": [
+     "alias"
+    ],
+    "wiki": "The Kid From Number Eight",
+    "cat": "Sketch",
+    "got": [
+     "El Chavo Del Ocho (English Version)"
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S51E2",
+  "host": "Amy Poehler",
+  "date": "October 11, 2025",
+  "items": [
+   {
+    "id": "S51E2-09",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Loses Nobel Peace Prize, RFK Jr.'s Obsession with Autism Continues"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: 13lb Baby Joke-Off with Amy Poehler, Tina Fey, Seth Meyers, Colin Jost & Michael Che"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Concerned New Yorker Rhonda LaCenzo on Zohran Mamdani"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Gen Z Men are Becoming \"Trad Sons,\" National German-American Day"
+     },
+     {
+      "pos": 5,
+      "title": "Weekend Update: The Couple You Can't Believe Are Together on Cuffing Season"
+     }
+    ]
+   },
+   {
+    "id": "S51E2-14",
+    "type": "missing",
+    "wiki": "In Memoriam",
+    "cat": "Other"
+   }
+  ]
+ },
+ {
+  "ep": "S51E3",
+  "host": "Sabrina Carpenter",
+  "date": "October 18, 2025",
+  "items": [
+   {
+    "id": "S51E3-09",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Frees George Santos, Young Republican Group Chat Leaks"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: SKIMS' Pubic Hair Thong, KPop Demon Hunters Costumes"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: The Movie Guy on Scary Movies"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Tommy Brennan on Growing Up in the Midwest"
+     }
+    ]
+   },
+   {
+    "id": "S51E3-15",
+    "type": "extra",
+    "got": [
+     "Behind the Sketch: Grind Song"
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S51E4",
+  "host": "Miles Teller",
+  "date": "November 1, 2025",
+  "items": [
+   {
+    "id": "S51E4-09",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump's Tone-Deaf Bathroom Remodel, SNAP Benefits Run Out"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Two People Who Just Hooked Up Discuss the Government Shutdown"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Prince Andrew Loses Royal Titles, Special Olympics Slam Kid Rock for Using Slur"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: George Santos on the New York City Marathon"
+     },
+     {
+      "pos": 5,
+      "title": "Weekend Update: Jane Wickline on Late Night Hookup Texts"
+     }
+    ]
+   },
+   {
+    "id": "S51E4-13",
+    "type": "missing",
+    "wiki": "Weekend Update: Cut for Time",
+    "cat": "Weekend Update"
+   },
+   {
+    "id": "S51E4-14",
+    "type": "extra",
+    "got": [
+     "Behind the Sketch: Missing Wives Docuseries"
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S51E5",
+  "host": "Nikki Glaser",
+  "date": "November 8, 2025",
+  "items": [
+   {
+    "id": "S51E5-03",
+    "type": "missing",
+    "wiki": "Karaoke Night",
+    "cat": "Sketch"
+   },
+   {
+    "id": "S51E5-04",
+    "type": "missing",
+    "wiki": "Spirit Tunnel Anxiety",
+    "cat": "Pre-recorded"
+   },
+   {
+    "id": "S51E5-09",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Executive Collapses in Oval Office, Zohran Mamdani Elected New Mayor of NYC"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Pete Davidson Talks About His and Colin Jost’s Staten Island Ferry"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S51E6",
+  "host": "Glen Powell",
+  "date": "November 15, 2025",
+  "items": [
+   {
+    "id": "S51E6-06",
+    "type": "flagged",
+    "flags": [
+     "low-match"
+    ],
+    "wiki": "Norwegian Movie",
+    "cat": "Sketch",
+    "got": [
+     "Scandinavian Movie"
+    ]
+   },
+   {
+    "id": "S51E6-12",
+    "type": "missing",
+    "wiki": "MacGruber: Epstein Files Part 2",
+    "cat": "Pre-recorded"
+   },
+   {
+    "id": "S51E6-15",
+    "type": "missing",
+    "wiki": "MacGruber: Epstein Files Part 3",
+    "cat": "Pre-recorded"
+   },
+   {
+    "id": "S51E6-16",
+    "type": "extra",
+    "got": [
+     "A Look Back: Haircut"
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S51E7",
+  "host": "Melissa McCarthy",
+  "date": "December 6, 2025",
+  "items": [
+   {
+    "id": "S51E7-07",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Wins FIFA Peace Prize, Democrats Release Epstein Island Photos"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Redhead Who Just Went on Vacation Gives Tropical Travel Tips"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Columbia's New Star Wars Ponchos, 7-Eleven's Japanese-Style Egg Salad Sandwich"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Drunk Raccoon on Breaking into a Liquor Store"
+     }
+    ]
+   },
+   {
+    "id": "S51E7-13",
+    "type": "missing",
+    "wiki": "In Memoriam",
+    "cat": "Other"
+   }
+  ]
+ },
+ {
+  "ep": "S51E8",
+  "host": "Josh O'Connor",
+  "date": "December 13, 2025",
+  "items": [
+   {
+    "id": "S51E8-08",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Struggles to Focus at Rally, Claims Affordability Is \"New Word\""
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Marcello Hernández on Going Home for the Holidays"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Long Island Outspends Nations on OnlyFans, Pantone’s Controversial Color of the Year"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Jane Wickline on the Greatest Threat to Humanity"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S51E9",
+  "host": "Ariana Grande",
+  "date": "December 20, 2025",
+  "items": [
+   {
+    "id": "S51E9-09",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Epstein Files Released"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Michael Che’s Nephew Threatens Santa"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Christmas Joke Swap 2025"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Trend Forecasters on Holiday, Singing and Chinese Trends"
+     }
+    ]
+   },
+   {
+    "id": "S51E9-13",
+    "type": "missing",
+    "wiki": "Band Shot",
+    "cat": "Other"
+   },
+   {
+    "id": "S51E9-14",
+    "type": "missing",
+    "wiki": "In Memoriam",
+    "cat": "Other"
+   }
+  ]
+ },
+ {
+  "ep": "S51E10",
+  "host": "Finn Wolfhard",
+  "date": "January 17, 2026",
+  "items": [
+   {
+    "id": "S51E10-08",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Presented with Nobel Peace Prize, Defends Minneapolis ICE Agents"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Harry Styles Announces New Album, Zohran Mamdani's Free Childcare Plan"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Michael Irvin on Miami vs. Indiana College Football Championship"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Tamara on Her Confusing New Year's Resolution About Buttons"
+     },
+     {
+      "pos": 5,
+      "title": "Weekend Update: Tommy Brennan on Trump's ICE Deployments in Minnesota"
+     }
+    ]
+   },
+   {
+    "id": "S51E10-13",
+    "type": "missing",
+    "wiki": "In Memoriam",
+    "cat": "Other"
+   }
+  ]
+ },
+ {
+  "ep": "S51E11",
+  "host": "Teyana Taylor",
+  "date": "January 24, 2026",
+  "items": [
+   {
+    "id": "S51E11-08",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Says God Is \"Very Proud\" of Him, Vance Says MN Protestors Should Write Op-Eds"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Marcello Hernández Translates Gen Z Terms"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: China’s Birth Rate Drops to Record-Breaking Low, Mysterious \"Dorito-Shaped\" Aircraft"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Mr. On Blast Speaks His Mind Without Holding Back"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S51E12",
+  "host": "Alexander Skarsgård",
+  "date": "January 31, 2026",
+  "items": [
+   {
+    "id": "S51E12-09",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Replaces Gregory Bovino with Border Czar Tom Homan"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Two People Who Just Hooked Up Talk Super Bowl LX"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Luigi Mangione Won’t Face Death Penalty"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Sarah Sherman Reports on the Weather"
+     }
+    ]
+   },
+   {
+    "id": "S51E12-14",
+    "type": "missing",
+    "wiki": "In Memoriam",
+    "cat": "Other"
+   }
+  ]
+ },
+ {
+  "ep": "S51E13",
+  "host": "Connor Storrie",
+  "date": "February 28, 2026",
+  "items": [
+   {
+    "id": "S51E13-08",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: U.S. Launches Attack on Iran; Supreme Leader Ali Khamenei Killed"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Punch the Monkey and His Mom"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Picture of Stephen Hawking in Epstein Files Goes Viral"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Beth’s Maid of Honor Katie Recaps the Week’s News"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S51E14",
+  "host": "Ryan Gosling",
+  "date": "March 7, 2026",
+  "items": [
+   {
+    "id": "S51E14-08",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Fires Kristi Noem, Wants to Pick Iran's Next Leader"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Pastor Update and His Bandleader Teddy Share Some Positivity"
+     }
+    ]
+   },
+   {
+    "id": "S51E14-13",
+    "type": "missing",
+    "wiki": "In Memoriam",
+    "cat": "Other"
+   }
+  ]
+ },
+ {
+  "ep": "S51E15",
+  "host": "Harry Styles",
+  "date": "March 14, 2026",
+  "items": [
+   {
+    "id": "S51E15-08",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Posts \"Make Iran Great Again,\" Says U.S. Won War on Day 1"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Tucker Carlson on Liberal Politics and the 2026 Oscars"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: KPop Demon Hunters Sequel Announced, Apple Unveils New Emojis"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Red Heart and Aerial Tramway Emojis on Apple's New Emojis Release"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S51E16",
+  "host": "Jack Black",
+  "date": "April 4, 2026",
+  "items": [
+   {
+    "id": "S51E16-08",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Fires Bondi Over Epstein Files, Says He'll Bring Iran Back to Stone Age"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Kristi Noem's Husband on His Bimbo Scandal"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Tiger Woods Gets Arrested For DUI, Reese’s Returns to Real Chocolate"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Professor Snape Addresses New Spin on Harry Potter Role"
+     },
+     {
+      "pos": 5,
+      "title": "Weekend Update: A Guy and His Girlfriend Who’s Always Cold on Dating App Fatigue"
+     }
+    ]
+   },
+   {
+    "id": "S51E16-15",
+    "type": "missing",
+    "wiki": "Weekend Update: Cut for Time",
+    "cat": "Weekend Update"
+   }
+  ]
+ },
+ {
+  "ep": "S51E17",
+  "host": "Colman Domingo",
+  "date": "April 11, 2026",
+  "items": [
+   {
+    "id": "S51E17-08",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: U.S. and Iran Peace Talks, Melania Trump Denies Ties to Epstein"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Two Kids from the Back of the Bus"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: King Charles III to Address Congress, Talking Pig Sets World Record"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Gen Z Sexpert Lindt Greer"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S51E18",
+  "host": "Olivia Rodrigo",
+  "date": "May 2, 2026",
+  "items": [
+   {
+    "id": "S51E18-08",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: White House Correspondents' Dinner Shooting, Hegseth Says Iran War Costs Reach $25B"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Kam Patterson on Megan Thee Stallion and Klay Thompson's Breakup"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Sex Offender Named \"Cookie Monster\" Arrested, Coors Releases Non-Alcoholic Beer"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Alix Earle and Alex Cooper on Their Brewing Feud"
+     }
+    ]
+   },
+   {
+    "id": "S51E18-13",
+    "type": "extra",
+    "got": [
+     "Edge of Destiny 360°"
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S51E19",
+  "host": "Matt Damon",
+  "date": "May 9, 2026",
+  "items": [
+   {
+    "id": "S51E19-03",
+    "type": "flagged",
+    "flags": [
+     "renamed"
+    ],
+    "wiki": "The Monsters Channel: Godzilla 2",
+    "cat": "Sketch",
+    "got": [
+     "Godzilla Movie"
+    ]
+   },
+   {
+    "id": "S51E19-08",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Dismisses Iran Weapons Fire as \"Love Tap,\" Kash Patel's Personalized Whiskey"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Two Kamikaze Dolphins on the Iran War"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: School Kids Save Bus from Crash, DoorDash Driver Posts Video of Passed-Out Customer"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Tucker Carlson on Liberal Politics and the 2026 Met Gala"
+     },
+     {
+      "pos": 5,
+      "title": "Weekend Update: Jane Wickline on Being Chronically Late"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S51E20",
+  "host": "Will Ferrell",
+  "date": "May 16, 2026",
+  "items": [
+   {
+    "id": "S51E20-07",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Meets with Xi Jinping in China, Rejects Iran's Reparations Demands"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Mr. On Blast Speaks His Mind Again Without Holding Back"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: 40th Anniversary of NBC Logo, Rare Flower Only Exists in New Jersey"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Colin Jost and Michael Che Swap Jokes for Season 51 Finale"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ep": "S52E1",
+  "host": "Jalen Brunson",
+  "date": "September 26, 2026",
+  "items": [
+   {
+    "id": "S52E1-09",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Picks Up China’s President from Airport, Netanyahu Addresses UN"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Tucker Carlson Reviews the Summer’s Blockbuster Films"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: 20% of Gen Z Have Never Had Sex, Survey Finds"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Anthropic CEO Dario Amodei on AI’s Threat to Humanity"
+     },
+     {
+      "pos": 5,
+      "title": "Weekend Update: Stella Lefty on Accusations of Plagiarism"
+     }
+    ]
+   },
+   {
+    "id": "S52E1-14",
+    "type": "missing",
+    "wiki": "Weekend Update: Cut for Time",
+    "cat": "Weekend Update"
+   }
+  ]
+ },
+ {
+  "ep": "S52E2",
+  "host": "Dakota Johnson",
+  "date": "October 3, 2026",
+  "items": [
+   {
+    "id": "S52E2-09",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump’s Claims About His White House Ballroom, Hegseth’s New U.S. Military Standards"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Legend of Zelda's Link and Grand Theft Auto's Jason on Their Competing Video Games"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Shark Sighting in Flooded NJ Street"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Kam Patterson Gives His Thoughts on the Glee Reboot"
+     },
+     {
+      "pos": 5,
+      "title": "Weekend Update: Matchmaker Debbie Mush Gives Michael Che Dating Advice"
+     }
+    ]
+   },
+   {
+    "id": "S52E2-13",
+    "type": "missing",
+    "wiki": "Band Shot",
+    "cat": "Other"
+   },
+   {
+    "id": "S52E2-15",
+    "type": "missing",
+    "wiki": "Amazing Tales of Truth: Part 2",
+    "cat": "Sketch"
+   }
+  ]
+ },
+ {
+  "ep": "S52E3",
+  "host": "Shane Gillis",
+  "date": "October 10, 2026",
+  "items": [
+   {
+    "id": "S52E3-08",
+    "type": "missing",
+    "wiki": "Band Shot",
+    "cat": "Other"
+   },
+   {
+    "id": "S52E3-10",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Doesn't Win Nobel Peace Prize, Hegseth's New War Department Logo"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Mr. Wonderful on Building an AI Data Center in Utah"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: The American Dream Price Rises to $5 Million, National No Bra Day"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: A Mother Whose Babysitter Cancelled Shares Tips for Fall Family Fun"
+     }
+    ]
+   },
+   {
+    "id": "S52E3-14",
+    "type": "missing",
+    "wiki": "Another Band Shot",
+    "cat": "Other"
+   }
+  ]
+ },
+ {
+  "ep": "S52E4",
+  "host": "Inde Navarrette",
+  "date": "October 31, 2026",
+  "items": [
+   {
+    "id": "S52E4-09",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Obsesses Over Men's Asses & Ramps Up Attacks on Abdul El-Sayed"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Pennywise the Clown on Gen Z Wellness Parties"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Scotland Opens Epstein & Prince Andrew Investigation, NYC Bans Horse-Drawn Carriages"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Drunk Uncle on the Milwaukee Brewers' World Series Win"
+     }
+    ]
+   },
+   {
+    "id": "S52E4-13",
+    "type": "missing",
+    "wiki": "Band Shot",
+    "cat": "Other"
+   },
+   {
+    "id": "S52E4-14",
+    "type": "missing",
+    "wiki": "In Memoriam",
+    "cat": "Other"
+   }
+  ]
+ },
+ {
+  "ep": "S52E5",
+  "host": "Druski",
+  "date": "November 7, 2026",
+  "items": [
+   {
+    "id": "S52E5-09",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Democrats Win Control of Congress, Trump Blames Poor Quality GOP Candidates"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Elon Musk on His Tough Week After Midterms"
+     },
+     {
+      "pos": 3,
+      "title": "Weekend Update: Bob Dylan Meets with Pope Leo, Martha Stewart Apologizes for Halloween Costume"
+     },
+     {
+      "pos": 4,
+      "title": "Weekend Update: Two People Who Just Hooked Up on the Midterms"
+     }
+    ]
+   },
+   {
+    "id": "S52E5-14",
+    "type": "missing",
+    "wiki": "In Memoriam",
+    "cat": "Other"
+   }
+  ]
+ },
+ {
+  "ep": "S52E6",
+  "host": "John Mulaney",
+  "date": "November 14, 2026",
+  "items": [
+   {
+    "id": "S52E6-08",
+    "type": "wu-group",
+    "wiki": "Weekend Update with Colin Jost and Michael Che",
+    "cat": "Weekend Update",
+    "clips": [
+     {
+      "pos": 1,
+      "title": "Weekend Update: Trump Admin Comments on FAA Outage, Biden Writes Memoir About His Presidency"
+     },
+     {
+      "pos": 2,
+      "title": "Weekend Update: Tommy Brennan Performs an Original Thanksgiving Song"
+     }
+    ]
+   },
+   {
+    "id": "S52E6-12",
+    "type": "missing",
+    "wiki": "Band Shot",
+    "cat": "Other"
+   }
+  ]
+ }
+]
