@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>SNL Wiki ↔ YouTube 对齐工作台</title>
+<style>
+:root{
+  --bg:#0e1116;--card:#161b22;--card2:#1c222c;--border:#262d37;--border2:#333c49;
+  --fg:#e9eef4;--muted:#9aa3ae;--yellow:#ffd21f;--blue:#7fb3ff;--green:#4ac284;--amber:#e0a028;--red:#e08686;
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
+background:var(--bg);color:var(--fg)}
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+padding:12px 22px;background:rgba(14,17,22,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+header h1{font-size:16px;margin:0;font-weight:700}
+header h1 span{color:var(--yellow)}
+.sp{flex:1}
+.legend{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:20px;height:0;border-top:3px solid;vertical-align:middle;margin-right:5px}
+.legend .ok i{border-color:var(--green)}
+.legend .bad i{border-color:var(--red);border-top-style:dashed}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--card2);color:var(--fg);
+border:1px solid var(--border2);border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:#4a5564}
+.btn.primary{background:var(--yellow);color:#111;border-color:var(--yellow);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 22px 60px}
+.hint{color:var(--muted);font-size:13px;margin:0 0 16px}
+.hint b{color:var(--blue)}
+.align-area{position:relative;display:flex;gap:140px;align-items:flex-start}
+.col{flex:1;min-width:0}
+.col-head{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+padding:0 4px 10px;display:flex;justify-content:space-between;align-items:center}
+.col-head .tag-note{font-weight:400;letter-spacing:0;text-transform:none}
+/* 左栏 segment 行 */
+.row{display:flex;align-items:center;gap:10px;height:58px;padding:0 12px;border:1px solid var(--border);
+border-radius:10px;background:var(--card2);margin-bottom:10px;position:relative;z-index:2}
+.row.seg{cursor:pointer;user-select:none}
+.row.seg.selected{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset;background:rgba(127,179,255,.07)}
+.row.seg .idx{color:var(--muted);font-size:12px;width:20px;text-align:right;flex-shrink:0}
+.row .title{font-weight:500;line-height:1.3;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.count{font-size:11px;color:var(--muted);flex-shrink:0;background:var(--bg);border:1px solid var(--border);
+border-radius:999px;padding:0 8px;line-height:18px}
+.count.has{color:var(--green);border-color:#24402f;background:#14291d}
+/* 右栏槽位 */
+.slot{min-height:58px;border:1px solid var(--border);border-radius:10px;background:var(--card2);
+margin-bottom:10px;padding:6px;display:flex;flex-direction:column;gap:6px;position:relative;z-index:2}
+.slot.dragover{border-color:var(--blue);background:rgba(127,179,255,.08);box-shadow:0 0 0 1px var(--blue) inset}
+.slot .empty{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;gap:5px;
+border:1px dashed var(--border2);border-radius:8px;color:var(--muted);font-size:12px;cursor:pointer}
+.slot .empty:hover{color:var(--blue);border-color:var(--blue);background:rgba(127,179,255,.06)}
+.vcard{display:flex;align-items:center;gap:8px;height:40px;padding:0 8px 0 10px;border:1px solid var(--border2);
+border-radius:8px;background:var(--bg);cursor:grab}
+.vcard:active{cursor:grabbing}
+.vcard.dragging{opacity:.4}
+.vcard .grip{color:var(--muted);font-size:14px;flex-shrink:0}
+.st-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.st-dot.ok{background:var(--green)}
+.st-dot.bad{background:var(--red)}
+.vcard .vt{font-weight:500;font-size:13px;line-height:1.3;min-width:0;overflow:hidden;text-overflow:ellipsis;
+white-space:nowrap;flex:1;cursor:pointer}
+.ib{background:transparent;border:1px solid var(--border2);color:var(--muted);border-radius:6px;
+width:24px;height:24px;font-size:12px;cursor:pointer;font-family:inherit;line-height:1;flex-shrink:0}
+.ib:hover{border-color:#4a5564;color:var(--fg)}
+.ib:disabled{opacity:.3;cursor:default}
+.pv{background:transparent;border:1px solid var(--border2);color:var(--blue);border-radius:6px;
+padding:0 9px;height:24px;font-size:12px;cursor:pointer;font-family:inherit;flex-shrink:0}
+.pv:hover{border-color:var(--blue);background:rgba(127,179,255,.08)}
+.pool-h{margin:18px 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.slot.pool{min-height:50px;border-style:dashed;border-color:var(--border2)}
+.tag{display:inline-block;padding:1px 8px;border-radius:6px;font-size:11px;font-weight:600;white-space:nowrap;flex-shrink:0}
+.tag.cold{background:#2a2410;color:var(--yellow)}.tag.mono{background:#251b2c;color:#e39bff}
+.tag.sketch{background:#2b1a17;color:#ff8a7a}.tag.pretape{background:#172133;color:var(--blue)}
+.tag.wu{background:#2a2113;color:var(--amber)}.tag.music{background:#16261d;color:var(--green)}
+.tag.other{background:var(--card2);color:var(--muted)}
+/* SVG 连线 */
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+#lines g{pointer-events:stroke;cursor:pointer}
+#lines .hit{stroke:transparent;stroke-width:16}
+#lines .vis{stroke-width:2.5;fill:none}
+#lines .vis.ok{stroke:var(--green)}
+#lines .vis.bad{stroke:var(--red);stroke-dasharray:6 5}
+/* 浮动预览窗 */
+.preview{position:fixed;left:calc(100vw - 430px);top:90px;width:400px;z-index:100;background:var(--card);
+border:1px solid var(--border2);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.55);overflow:hidden}
+.pv-titlebar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card2);
+border-bottom:1px solid var(--border);cursor:move;user-select:none}
+.pv-titlebar .t{font-weight:600;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.pv-titlebar .close{background:transparent;border:0;color:var(--muted);font-size:18px;cursor:pointer;line-height:1;padding:0 4px}
+.pv-titlebar .close:hover{color:var(--red)}
+.pv-body{padding:12px}
+.pv-body .frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;margin-bottom:8px}
+.pv-body .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pv-open{margin:4px 0 10px;font-size:12px;text-align:center}
+.pv-open a{color:var(--blue)}
+.pv-title{font-weight:600;font-size:14px;margin-bottom:6px;line-height:1.4}
+.pv-meta{font-size:12px;color:var(--muted);display:flex;gap:14px;margin-bottom:8px}
+.pv-desc{max-height:130px;overflow-y:auto;font-size:12px;color:var(--muted);line-height:1.5;
+background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;white-space:pre-wrap}
+.pv-actions{margin-top:12px;display:flex;gap:8px}
+.pv-actions .btn{flex:1;justify-content:center}
+.pv-actions .btn:disabled{opacity:.4;cursor:not-allowed}
+@media (max-width:900px){.align-area{gap:40px;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <h1><span>SNL</span> Wiki ↔ YouTube 对齐工作台</h1>
+  <div class="legend">
+    <span class="ok"><i></i>配对了</span>
+    <span class="bad"><i></i>配错了</span>
+  </div>
+  <div class="sp"></div>
+  <button class="btn" onclick="exportJSON()">导出 JSON</button>
+  <button class="btn" onclick="exportCSV()">导出 CSV</button>
+</header>
+<div class="wrap">
+  <p class="hint">左栏 <b>Wiki 节目单</b>固定；右栏<b>槽位</b>一一对应。绿线＝配对了，红线＝配错了。<b>拖视频到别的槽位</b>＝重新匹配；<b>点连线</b>解除（回到「未匹配」池）；空槽位点<b>「＋ 插入视频链接」</b>可手动加（比如歌手自发的表演视频）。<b>WU 一个片段对多个视频</b>，组内 ↑↓ 调序。</p>
+
+  <div class="align-area" id="alignArea">
+    <div class="col">
+      <div class="col-head"><span>SNL Wiki 节目单</span><span class="tag-note">固定 · 参照基准</span></div>
+      <div id="segList"></div>
+    </div>
+    <svg id="lines"></svg>
+    <div class="col">
+      <div class="col-head"><span>YouTube 视频槽位</span><span class="tag-note">拖到槽位＝匹配</span></div>
+      <div id="vidList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="preview" id="preview" hidden>
+  <div class="pv-titlebar" id="pvTitlebar">
+    <span class="t" id="pvTitle">视频预览</span>
+    <span class="close" onclick="closePreview()" title="关闭">✕</span>
+  </div>
+  <div class="pv-body">
+    <div class="frame"><iframe id="pvFrame" src="" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <div class="pv-open">若播放器报错，<a id="pvOpenLink" href="#" target="_blank" rel="noopener">在 YouTube 打开 ↗</a></div>
+    <div class="pv-title" id="pvName"></div>
+    <div class="pv-meta"><span id="pvDur"></span><span id="pvDate"></span></div>
+    <div class="pv-desc" id="pvDesc"></div>
+    <div class="pv-actions">
+      <button class="btn primary" id="pvMatchBtn" onclick="matchFromPreview()">匹配到当前选中的 Segment</button>
+      <button class="btn" onclick="closePreview()">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ 模拟数据（S50E1 · Jean Smart，完整 Playlist） ============ */
+const SEGMENTS = [
+  {id:"s1", cat:"Cold Open", title:"Harris and Trump Rallies Cold Opening"},
+  {id:"s2", cat:"Monologue", title:"Monologue by Jean Smart"},
+  {id:"s3", cat:"Sketch", title:"$100,000 Pyramid"},
+  {id:"s4", cat:"Pretape", title:"Spirit Halloween"},
+  {id:"s5", cat:"Sketch", title:"Textbook Writer"},
+  {id:"s6", cat:"Music Performance", title:"Jelly Roll performed \u201cLiar\u201d."},
+  {id:"s7", cat:"Weekend Update", title:"Weekend Update with Colin Jost and Michael Che"},
+  {id:"s8", cat:"Sketch", title:"I Love Lucy"},
+  {id:"s9", cat:"Sketch", title:"Charli XCX Talk Show"},
+  {id:"s10", cat:"Music Performance", title:"Jelly Roll performed \u201cWinning Streak\u201d"},
+  {id:"s11", cat:"Sketch", title:"Real Housewives of Santa Fe Dinner"},
+  {id:"s12", cat:"Other", title:"In Memoriam"},
+  {id:"s13", cat:"Pretape", title:"A Father's Promise"},
+  {id:"s14", cat:"Sketch", title:"Blonde Dragon People"},
+];
+
+const VIDEOS = [
+  {id:"v1", seg:"s3", videoId:"LZns-rPjZsE", title:"$100,000 Pyramid - SNL", duration:"5:21", upload:"2024-09-29", desc:"Contestants play for money they'll never see. Jean Smart hosts."},
+  {id:"v2", seg:"s7", videoId:"Y2tOpMV6T0I", title:"Weekend Update: Trump Calls Kamala Harris \u201cMentally Disabled Person\u201d - SNL", duration:"3:52", upload:"2024-09-29", desc:"Colin Jost and Michael Che react to the week's news."},
+  {id:"v3", seg:"s4", videoId:"gG0x7u86hGo", title:"Spirit Halloween - SNL", duration:"4:48", upload:"2024-09-29", desc:"The seasonal costume store comes to life with its own staff culture."},
+  {id:"v4", seg:"s7", videoId:"vfIbbP3vuwA", title:"Weekend Update: Baby Hippo Moo Deng on Fame - SNL", duration:"4:05", upload:"2024-09-29", desc:"Bowen Yang's Baby Hippo Moo Deng has thoughts about fame."},
+  {id:"v5", seg:"s8", videoId:"LpGXzKs3lrk", title:"I Love Lucy - SNL", duration:"5:33", upload:"2024-09-29", desc:"A loving tribute to the classic sitcom, recreated shot for shot."},
+  {id:"v6", seg:"s5", videoId:"UJ0y7YRdreY", title:"Textbook Writer - SNL", duration:"4:15", upload:"2024-09-29", desc:"A textbook writer's personal life bleeds into the sample problems."},
+  {id:"v7", seg:"s7", videoId:"NzdNHxw_8K0", title:"Weekend Update: New York City Mayor Eric Adams on His Federal Indictments - SNL", duration:"5:40", upload:"2024-09-29", desc:"Eric Adams defends himself against federal charges."},
+  {id:"v8", seg:"s14", videoId:"L9wzXC8Pbq8", title:"Blonde Dragon People - SNL", duration:"4:22", upload:"2024-09-29", desc:"Cut for Time. A dragon people support group."},
+  {id:"v9", seg:"s9", videoId:"fTXMjrRZago", title:"Charli XCX Talk Show - SNL", duration:"4:56", upload:"2024-09-29", desc:"Charli XCX brings 'brat' energy to a very pink talk show set."},
+  {id:"v10", seg:"s7", videoId:"PCVR5MkUj58", title:"Weekend Update: Meryl Streep Speaks at U.N. - SNL", duration:"4:31", upload:"2024-09-29", desc:"Meryl Streep addresses the United Nations."},
+  {id:"v11", seg:"s11", videoId:"z95jvn43cq4", title:"Real Housewives of Santa Fe Dinner - SNL", duration:"6:40", upload:"2024-09-29", desc:"Dinner with the ladies of Santa Fe goes exactly how you'd expect."},
+  {id:"v12", seg:"s13", videoId:"yMvAANwbmOA", title:"A Father's Promise - SNL", duration:"5:05", upload:"2024-09-29", desc:"Cut for Time. A father makes a promise he may not be able to keep."},
+];
+
+/* 匹配关系：视频 id → 片段 id。seg 字段 = 正确片段（金标准），用于判定「配对了/配错了」 */
+const matches = new Map();
+VIDEOS.forEach(v => matches.set(v.id, v.seg));
+// 故意配错两条，演示红色「配错了」连线
+matches.set('v1', 's4');
+matches.set('v3', 's3');
+
+let selectedSeg = null;
+let dragVidId = null;
+let previewVidId = null;
+
+const CAT_CLS = {"Cold Open":"cold","Monologue":"mono","Sketch":"sketch","Pre-recorded":"pretape",
+  "Weekend Update":"wu","Music Performance":"music"};
+const CAT_SHORT = {"Pre-recorded":"Pretape","Weekend Update":"WU","Music Performance":"Music"};
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vidById = id => VIDEOS.find(v=>v.id===id);
+const isCorrect = v => matches.get(v.id) === v.seg;
+
+/* ============ 渲染 ============ */
+function renderSegs(){
+  const el = document.getElementById('segList');
+  el.innerHTML = SEGMENTS.map((s,i)=>{
+    const n = [...matches.values()].filter(x=>x===s.id).length;
+    const cls = "row seg" + (selectedSeg===s.id ? " selected" : "");
+    const tag = CAT_CLS[s.cat]||'other';
+    const c = n ? '<span class="count has">'+n+' 视频</span>' : '';
+    return '<div class="'+cls+'" data-seg="'+s.id+'" onclick="selectSeg(\''+s.id+'\')">'
+      +'<span class="idx">'+(i+1)+'</span>'
+      +'<span class="tag '+tag+'">'+esc(CAT_SHORT[s.cat]||s.cat)+'</span>'
+      +'<span class="title" title="'+esc(s.title)+'">'+esc(s.title)+'</span>'
+      + c
+      +'</div>';
+  }).join('');
+}
+
+function vcard(v){
+  const segId = matches.get(v.id);
+  const slotVids = segId ? VIDEOS.filter(x => matches.get(x.id) === segId) : [];
+  const k = slotVids.findIndex(x => x.id === v.id);
+  const dot = segId ? '<span class="st-dot '+(isCorrect(v)?'ok':'bad')+'" title="'+(isCorrect(v)?'配对了':'配错了')+'"></span>' : '';
+  let ob = '';
+  if(slotVids.length > 1){
+    ob = '<button class="ib" '+(k<=0?'disabled':'')+' onclick="moveInSlot(\''+v.id+'\',-1)" title="组内上移">↑</button>'
+      +'<button class="ib" '+(k>=slotVids.length-1?'disabled':'')+' onclick="moveInSlot(\''+v.id+'\',1)" title="组内下移">↓</button>';
+  }
+  return '<div class="vcard" draggable="true" data-vid="'+v.id+'"'
+    +' ondragstart="vDragStart(event,\''+v.id+'\')" ondragend="vDragEnd()">'
+    +'<span class="grip">⠿</span>'
+    + dot
+    +'<span class="vt" title="'+esc(v.title)+'" onclick="clickVideo(\''+v.id+'\')">'+esc(v.title)+'</span>'
+    + ob
+    +'<button class="pv" onclick="openPreview(\''+v.id+'\')">预览</button>'
+    +'</div>';
+}
+
+function renderVids(){
+  const el = document.getElementById('vidList');
+  let html = '';
+  SEGMENTS.forEach((seg, si)=>{
+    const vids = VIDEOS.filter(v => matches.get(v.id) === seg.id);
+    html += '<div class="slot" data-slot="'+si+'" ondragover="slotDragOver(event)" ondrop="slotDrop(event,'+si+')">';
+    html += vids.length ? vids.map(vcard).join('') : '<div class="empty" onclick="insertVideo('+si+')">＋ 插入视频链接</div>';
+    html += '</div>';
+  });
+  const unmatched = VIDEOS.filter(v => !matches.has(v.id));
+  if(unmatched.length){
+    html += '<div class="pool-h">未匹配的视频 · '+unmatched.length+'</div>';
+    html += '<div class="slot pool" ondragover="slotDragOver(event)" ondrop="slotDrop(event,-1)">'
+      + unmatched.map(vcard).join('')
+      + '</div>';
+  }
+  el.innerHTML = html;
+}
+
+function render(){
+  renderSegs();
+  renderVids();
+  drawLines();
+}
+
+/* ============ SVG 连线 ============ */
+function drawLines(){
+  const area = document.getElementById('alignArea');
+  const svg = document.getElementById('lines');
+  const areaRect = area.getBoundingClientRect();
+  svg.setAttribute('viewBox', '0 0 '+areaRect.width+' '+areaRect.height);
+
+  let html = '';
+  VIDEOS.forEach(v=>{
+    const segId = matches.get(v.id);
+    if(!segId) return;
+    const segEl = area.querySelector('.row.seg[data-seg="'+segId+'"]');
+    const vidEl = area.querySelector('.vcard[data-vid="'+v.id+'"]');
+    if(!segEl || !vidEl) return;
+    const sr = segEl.getBoundingClientRect(), vr = vidEl.getBoundingClientRect();
+    const x1 = sr.right - areaRect.left;
+    const y1 = sr.top + sr.height/2 - areaRect.top;
+    const x2 = vr.left - areaRect.left;
+    const y2 = vr.top + vr.height/2 - areaRect.top;
+    const cls = isCorrect(v) ? 'ok' : 'bad';
+    const midX = (x1+x2)/2;
+    const d = 'M '+x1+' '+y1+' C '+midX+' '+y1+', '+midX+' '+y2+', '+x2+' '+y2;
+    html += '<g data-vid="'+v.id+'" onclick="breakMatch(\''+v.id+'\')" title="点此解除匹配">'
+      +'<path class="hit" d="'+d+'"/>'
+      +'<path class="vis '+cls+'" d="'+d+'"/>'
+      +'</g>';
+  });
+  svg.innerHTML = html;
+}
+window.addEventListener('resize', () => { if(document.getElementById('segList').innerHTML) drawLines(); });
+
+/* ============ 交互 ============ */
+function selectSeg(segId){ selectedSeg = (selectedSeg===segId ? null : segId); render(); }
+function clickVideo(vidId){
+  if(selectedSeg){ matches.set(vidId, selectedSeg); selectedSeg = null; render(); }
+}
+function breakMatch(vidId){ matches.delete(vidId); render(); }
+function vDragStart(e, vidId){ dragVidId = vidId; e.dataTransfer.effectAllowed='move'; e.target.classList.add('dragging'); }
+function vDragEnd(){ dragVidId = null; document.querySelectorAll('.vcard.dragging').forEach(r=>r.classList.remove('dragging')); }
+function slotDragOver(e){ e.preventDefault(); }
+function slotDrop(e, si){
+  e.preventDefault();
+  if(!dragVidId) return;
+  if(si >= 0) matches.set(dragVidId, SEGMENTS[si].id);
+  else matches.delete(dragVidId);
+  dragVidId = null;
+  render();
+}
+function moveInSlot(vidId, dir){
+  const segId = matches.get(vidId);
+  if(!segId) return;
+  const slotVids = VIDEOS.filter(v => matches.get(v.id) === segId);
+  const k = slotVids.findIndex(v => v.id === vidId);
+  const t = k + dir;
+  if(t < 0 || t >= slotVids.length) return;
+  const a = VIDEOS.findIndex(v => v.id === vidId);
+  const b = VIDEOS.findIndex(v => v.id === slotVids[t].id);
+  [VIDEOS[a], VIDEOS[b]] = [VIDEOS[b], VIDEOS[a]];
+  render();
+}
+
+/* ============ 插入新视频链接（空槽位） ============ */
+function extractVideoId(url){
+  const s = String(url||'').trim();
+  const m = s.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  if(m) return m[1];
+  if(/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+  return null;
+}
+async function insertVideo(si){
+  const url = prompt('粘贴 YouTube 视频链接（或视频 ID）：');
+  if(!url) return;
+  const vid = extractVideoId(url);
+  if(!vid){ alert('无法识别该链接，请粘贴完整的 YouTube 视频链接或 11 位视频 ID'); return; }
+  let title = '视频 '+vid;
+  try {
+    const r = await fetch('https://www.youtube.com/oembed?url='+encodeURIComponent('https://www.youtube.com/watch?v='+vid)+'&format=json');
+    if(r.ok){ const d = await r.json(); if(d.title) title = d.title; }
+  } catch(e){}
+  const id = 'vx'+(Date.now());
+  VIDEOS.push({id, seg:SEGMENTS[si].id, videoId:vid, title, duration:'—', upload:'—', desc:'手动添加'});
+  matches.set(id, SEGMENTS[si].id);
+  render();
+}
+
+/* ============ 导出 ============ */
+function exportJSON(){
+  const data = {
+    segments: SEGMENTS.map(s=>({id:s.id, cat:s.cat, title:s.title})),
+    videos: VIDEOS.map(v=>({id:v.id, videoId:v.videoId, title:v.title})),
+    matches: Object.fromEntries([...matches.entries()].map(([vid,seg])=>[vid,seg])),
+  };
+  download('snl-align.json', JSON.stringify(data, null, 2), 'application/json');
+}
+function exportCSV(){
+  const lines = ['order,segment,video,videoId'];
+  SEGMENTS.forEach((s,i)=>{
+    const vids = VIDEOS.filter(v=>matches.get(v.id)===s.id);
+    if(vids.length){
+      vids.forEach(v=>lines.push((i+1)+','+q(s.title)+','+q(v.title)+','+q(v.videoId)));
+    } else {
+      lines.push((i+1)+','+q(s.title)+',,');
+    }
+  });
+  VIDEOS.filter(v=>!matches.has(v.id)).forEach(v=>{
+    lines.push(',,'+q(v.title)+','+q(v.videoId));
+  });
+  download('snl-align.csv', '\uFEFF'+lines.join('\n'), 'text/csv');
+}
+function q(s){ return '"'+String(s==null?'':s).replace(/"/g,'""')+'"'; }
+function download(name, content, type){
+  const blob = new Blob([content], {type:type+';charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* ============ 浮动预览窗口 ============ */
+function openPreview(vidId){
+  const v = vidById(vidId);
+  if(!v) return;
+  previewVidId = v.id;
+  document.getElementById('pvTitle').textContent = v.title;
+  document.getElementById('pvName').textContent = v.title;
+  document.getElementById('pvDur').textContent = '时长 '+v.duration;
+  document.getElementById('pvDate').textContent = '上传 '+v.upload;
+  document.getElementById('pvDesc').textContent = v.desc;
+  document.getElementById('pvFrame').src = 'https://www.youtube.com/embed/'+v.videoId;
+  document.getElementById('pvOpenLink').href = 'https://www.youtube.com/watch?v='+v.videoId;
+  document.getElementById('preview').hidden = false;
+  updateMatchBtn();
+}
+function closePreview(){
+  document.getElementById('preview').hidden = true;
+  document.getElementById('pvFrame').src = '';
+  previewVidId = null;
+}
+function updateMatchBtn(){
+  const btn = document.getElementById('pvMatchBtn');
+  if(selectedSeg){
+    const s = SEGMENTS.find(x=>x.id===selectedSeg);
+    btn.disabled = false;
+    btn.textContent = '匹配到「'+ (s ? (CAT_SHORT[s.cat]||s.cat)+' · '+s.title.slice(0,18) : selectedSeg) +'」';
+  } else {
+    btn.disabled = true;
+    btn.textContent = '先在左栏选中一个 Segment';
+  }
+}
+function matchFromPreview(){
+  if(selectedSeg && previewVidId){
+    matches.set(previewVidId, selectedSeg);
+    selectedSeg = null;
+    render();
+    updateMatchBtn();
+  }
+}
+/* 预览窗拖动 */
+(function(){
+  let sx=0, sy=0, ox=0, oy=0, dragging=false;
+  const bar = document.getElementById('pvTitlebar');
+  const pv = document.getElementById('preview');
+  bar.addEventListener('mousedown', e=>{
+    dragging = true;
+    sx = e.clientX; sy = e.clientY;
+    ox = pv.offsetLeft; oy = pv.offsetTop;
+    e.preventDefault();
+  });
+  window.addEventListener('mousemove', e=>{
+    if(!dragging) return;
+    pv.style.left = (ox + e.clientX - sx)+'px';
+    pv.style.top = (oy + e.clientY - sy)+'px';
+  });
+  window.addEventListener('mouseup', ()=>{ dragging = false; });
+})();
+
+render();
+</script>
+</body>
+</html>
