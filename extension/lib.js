@@ -21,7 +21,7 @@
 
   // 章节切分：{ "sketches and musical performances": "正文", ... }
   function splitSections(wt) {
-    const heads = [...wt.matchAll(/\n(==+)\s*([^=\n]+?)\s*\1\s*\n/g)]
+    const heads = [...wt.matchAll(/\n(==+)[ \t]*([^=\n]+?)[ \t]*\1[ \t]*\n/g)]
       .map(m => ({ start: m.index, end: m.index + m[0].length, name: m[2].trim().toLowerCase() }));
     const out = {};
     heads.forEach((h, i) => {
