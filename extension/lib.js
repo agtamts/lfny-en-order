@@ -76,7 +76,7 @@
     return rows;
   }
 
-  // 整页 → [{title, cat, group}]，group: 0 正式播出 / 1 Cut for Time / 2 Post Production
+  // 整页 → [{title, cat, group}]，group: 0 正式播出 / 1 Cut for Time / 2 Post-Broadcast
   function episodeRows(wt) {
     const secs = splitSections(wt);
     const pick = (...keys) => {
@@ -90,7 +90,7 @@
     const add = (list, group) => list.forEach(r => rows.push({ ...r, group }));
     add(pick("sketches and musical"), 0);
     add(pick("cut for time"), 1);
-    add(pick("post production", "post broadcast"), 2);
+    add(pick("post broadcast"), 2);
     return rows;
   }
 
