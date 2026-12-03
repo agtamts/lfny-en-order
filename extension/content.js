@@ -20,7 +20,7 @@
   // 界面文案跟 Chrome 的界面语言走；万一取不到就退回英文
   const FALLBACK = {
     resetOrder: "Reset order", resumeFrom: "Resume #$1", clipsCount: "$1 clips",
-    other: "Other", cutForTime: "Cut for Time", postBroadcast: "Post-Broadcast",
+    other: "Other", cutForTime: "Cut for Time", postBroadcast: "Post Production",
     qLowMatch: "Order may be off: this clip was matched loosely.",
     qWuOrder: "Weekend Update clip order is inferred from the upload order.",
     qFallback: "Order came from the bundled snapshot (the wiki was unreachable).",
