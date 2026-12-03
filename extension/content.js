@@ -13,6 +13,7 @@
     pid: null, label: "", season: 0, ep: 0,
     blocks: [], queue: [], custom: null, sub: null, pos: null, lastVid: null,
     hud: null, panel: null, pill: null,
+    skipMusic: false,
   };
 
   const log = (...a) => console.debug("[LFNY en order]", ...a);
@@ -20,6 +21,7 @@
   // 界面文案跟 Chrome 的界面语言走；万一取不到就退回英文
   const FALLBACK = {
     resetOrder: "Reset order", resumeFrom: "Resume #$1", clipsCount: "$1 clips",
+    skipMusic: "Skip Music Performance",
     other: "Other", cutForTime: "Cut for Time", postBroadcast: "Post-Broadcast",
     qLowMatch: "Order may be off: this clip was matched loosely.",
     qWuOrder: "Weekend Update clip order is inferred from the upload order.",
@@ -111,7 +113,11 @@
   function parseLabel(title) {
     const m = /Season\s+(\d+)\s+Episode\s+(\d+)/i.exec(title || "");
     if (!m) return null;
-    return { season: +m[1], ep: +m[2], label: `S${m[1]}E${m[2]}` };
+    let host = "";
+    const after = (title || "").slice(m.index + m[0].length);
+    const hm = /^\s*[|\-–—]\s*(.+?)\s*$/.exec(after);
+    if (hm) host = hm[1].trim();
+    return { season: +m[1], ep: +m[2], label: `S${m[1]}E${m[2]}`, host };
   }
 
   function readWatchPage() {
@@ -191,7 +197,7 @@
       if (fb[pid]) { blocks = fb[pid].blocks; usedFallback = true; }
     }
     if (!blocks) return null;
-    const v = { label: meta ? meta.label : plTitle, season: meta ? meta.season : 0,
+    const v = { label: meta ? (meta.label + (meta.host ? " \u00b7 " + meta.host : "")) : plTitle, season: meta ? meta.season : 0,
                 ep: meta ? meta.ep : 0, blocks, n: items.length, schema: ORDER_SCHEMA,
                 fallback: usedFallback,
                 wikiUrl: wikiDate ? "https://snl.fandom.com/wiki/" + wikiDate.replace(/ /g, "_") : null };
@@ -219,11 +225,12 @@
     return out;
   }
 
-  // 面板显示顺序：手动顺序优先，没视频的段落留在原始位置
+  // 面板显示顺序：手动顺序优先，没视频的段落留在原始位置；开启 Skip Music 时不显示音乐段
   function displayBlocks() {
-    const withVids = S.blocks.filter(b => b.videos.length);
-    const noVids = S.blocks.filter(b => !b.videos.length);
-    if (!S.custom || !S.custom.length) return S.blocks.slice();
+    const all = S.blocks.filter(b => !(S.skipMusic && b.cat === "Music Performance"));
+    const withVids = all.filter(b => b.videos.length);
+    const noVids = all.filter(b => !b.videos.length);
+    if (!S.custom || !S.custom.length) return all.slice();
     const byKey = new Map(withVids.map(b => [blockKey(b), b]));
     const out = S.custom.map(k => byKey.get(k)).filter(Boolean);
     withVids.forEach(b => { if (!out.includes(b)) out.push(b); });
@@ -258,7 +265,10 @@
 
   function buildQueue() {
     const q = [];
-    orderedBlocks().forEach(b => b.videos.forEach(v => q.push(v.vid)));
+    orderedBlocks().forEach(b => {
+      if (S.skipMusic && b.cat === "Music Performance") return;
+      b.videos.forEach(v => q.push(v.vid));
+    });
     S.queue = q;
   }
 
@@ -625,6 +635,13 @@
       buildQueue(); render();
     };
     ft.append(b2);
+    const b3 = el("button", S.skipMusic ? "hot" : "", t("skipMusic"));
+    b3.onclick = async () => {
+      S.skipMusic = !S.skipMusic;
+      await set({ skipMusic: S.skipMusic });
+      buildQueue(); render();
+    };
+    ft.append(b3);
     if (S.wikiUrl) {
       const w = el("a", "wiki", t("wiki"));
       w.href = S.wikiUrl; w.target = "_blank"; w.rel = "noopener";
@@ -685,6 +702,7 @@
 
   /* ============ 主流程 ============ */
   async function boot() {
+    S.skipMusic = !!(await get("skipMusic"))["skipMusic"];
     const pid = qs().get("list");
     if (!pid) { if (S.hud) S.hud.style.display = "none"; return; }
     if (!S.hud) buildHUD();

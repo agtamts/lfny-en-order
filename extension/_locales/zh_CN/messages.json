@@ -8,6 +8,9 @@
   "resetOrder": {
     "message": "恢复默认顺序"
   },
+  "skipMusic": {
+    "message": "Skip Music Performance"
+  },
   "resumeFrom": {
     "message": "继续第 $1 段",
     "placeholders": {

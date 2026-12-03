@@ -8,6 +8,9 @@
   "resetOrder": {
     "message": "Reset order"
   },
+  "skipMusic": {
+    "message": "Skip Music Performance"
+  },
   "resumeFrom": {
     "message": "Resume #$1",
     "placeholders": {
