@@ -120,6 +120,18 @@
     return { season: +m[1], ep: +m[2], label: `S${m[1]}E${m[2]}`, host };
   }
 
+  // 特辑（如 "SNL50 | The Anniversary Special"）→ 维基页
+  function parseSpecial(title) {
+    const t = (title || "").trim();
+    if (/360|°/.test(t)) return null;   // 排除 360° 版
+    const m = /^SNL\s*(\d+)\s*(?:st|nd|rd|th)?[\s|,.\-–—]*(?:The\s+)?Anniversary/i.exec(t);
+    if (!m) return null;
+    const n = +m[1];
+    const ord = n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10 === 2 && n % 100 !== 12 ? "nd"
+      : n % 10 === 3 && n % 100 !== 13 ? "rd" : "th";
+    return { page: `Saturday Night Live ${n}${ord} Anniversary Special`, label: `SNL${n} · Anniversary Special` };
+  }
+
   function readWatchPage() {
     const items = [];
     document.querySelectorAll("ytd-playlist-panel-video-renderer").forEach(el => {
@@ -177,16 +189,23 @@
     }
 
     const meta = parseLabel(plTitle);
-    let rows = null, wikiDate = null;
+    const special = parseSpecial(plTitle);
+    let rows = null, wikiPage = null;
     if (meta) {
       try {
         const guide = await guideFor(meta.season);
         const date = guide && guide[meta.ep];
         if (date) {
-          wikiDate = date;
+          wikiPage = date;
           const wt = await wikiText(date);
           if (wt) rows = window.SNL.wiki.episodeRows(wt);
         }
+      } catch (e) { log("wiki 失败", e); }
+    } else if (special) {
+      try {
+        wikiPage = special.page;
+        const wt = await wikiText(special.page);
+        if (wt) rows = window.SNL.wiki.episodeRows(wt);
       } catch (e) { log("wiki 失败", e); }
     }
     let blocks = null;
@@ -197,10 +216,11 @@
       if (fb[pid]) { blocks = fb[pid].blocks; usedFallback = true; }
     }
     if (!blocks) return null;
-    const v = { label: meta ? (meta.label + (meta.host ? " \u00b7 " + meta.host : "")) : plTitle, season: meta ? meta.season : 0,
+    const label = meta ? (meta.label + (meta.host ? " \u00b7 " + meta.host : "")) : (special ? special.label : plTitle);
+    const v = { label, season: meta ? meta.season : 0,
                 ep: meta ? meta.ep : 0, blocks, n: items.length, schema: ORDER_SCHEMA,
                 fallback: usedFallback,
-                wikiUrl: wikiDate ? "https://snl.fandom.com/wiki/" + wikiDate.replace(/ /g, "_") : null };
+                wikiUrl: wikiPage ? "https://snl.fandom.com/wiki/" + wikiPage.replace(/ /g, "_") : null };
     await set({ [key]: { v, ts: Date.now() } });
     return v;
   }
@@ -744,9 +764,10 @@
     // 到这里 = 片单取不到顺序。只对"像 SNL 片单"的才显示不可用胶囊，普通片单继续隐形
     const { title } = readPlaylist();
     const meta = parseLabel(title);
-    if (meta) {
+    const special = parseSpecial(title);
+    if (meta || special) {
       S.fail = true;
-      S.label = meta.label;
+      S.label = meta ? meta.label : special.label;
       console.warn("[LFNY en order] 取不到顺序（wiki 不可达或该期不在内置快照）：", S.pid);
       S.hud.style.display = "";
       renderFail();

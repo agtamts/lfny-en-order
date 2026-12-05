@@ -175,12 +175,13 @@
 
   // rows: [{title, cat, group}]  videos: [{vid, title}] 片单原顺序
   function match(rows, videos) {
+    const rk = r => r.title + "\u0000" + (r.group || 0);   // 行身份 = 标题 + 分组（同名不同分组是不同的段）
     const vids = videos.map((v, i) => ({
       ...v, clean: stripSnl(v.title), used: false, i,
       wu: stripSnl(v.title).toLowerCase().startsWith("weekend update"),
     }));
     const matches = [];
-    const has = t => matches.some(m => m.title === t);
+    const has = r => matches.some(m => m.key === rk(r));
 
     // A: 维基行里点名了 Weekend Update 的某个子段
     for (const r of rows) {
@@ -193,11 +194,11 @@
         const s = sim(sub, v.clean.split(":").slice(1).join(":"));
         if (s > bs) { best = v; bs = s; }
       }
-      if (best && bs >= 0.6) { best.used = true; matches.push({ src: "wu_sub", title: r.title, idx: [best.i], score: bs }); }
+      if (best && bs >= 0.6) { best.used = true; matches.push({ src: "wu_sub", key: rk(r), title: r.title, grp: r.group || 0, idx: [best.i], score: bs }); }
     }
 
     // B: 逐行贪心匹配
-    const pending = rows.filter(r => !["montage", "bumper", "goodbye"].includes(classify(r.title)) && !has(r.title));
+    const pending = rows.filter(r => !has(r));
     const scored = [];
     pending.forEach(r => {
       const k = classify(r.title);
@@ -228,23 +229,43 @@
     scored.sort((a, b) => b.score - a.score);
     const taken = new Set();
     for (const s of scored) {
-      if (s.v.used || taken.has(s.r.title) || s.score < 0.45) continue;
-      s.v.used = true; taken.add(s.r.title);
-      matches.push({ src: "row", title: s.r.title, idx: [s.v.i], score: s.score });
+      if (s.v.used || taken.has(rk(s.r)) || s.score < 0.45) continue;
+      s.v.used = true; taken.add(rk(s.r));
+      matches.push({ src: "row", key: rk(s.r), title: s.r.title, grp: s.r.group || 0, idx: [s.v.i], score: s.score });
     }
 
-    // C: 剩下的 Weekend Update 片段归到主条目，保持片单顺序
-    const mainWu = rows.find(r => classify(r.title) === "wu" && !r.title.includes(":"));
+    // C1: 带简介的 WU 行（Cut for Time / Post-Broadcast 里的 WU 子段）用简介里的人名去配具体视频
+    for (const r of rows) {
+      if (classify(r.title) !== "wu" || (r.group || 0) === 0 || has(r)) continue;
+      const hay = new Set(norm(`${r.title} ${r.summary || ""}`).split(" "));
+      if (!hay.size) continue;
+      let best = null, bs = 0;
+      for (const v of vids) {
+        if (v.used || !v.wu) continue;
+        const toks = [...distinct(v.clean)].filter(t => t.length >= 4);
+        if (!toks.length) continue;
+        const hit = toks.filter(t => hay.has(t)).length;
+        const score = hit / toks.length;
+        if (hit >= 2 && score >= 0.5 && score > bs) { best = v; bs = score; }
+      }
+      if (best) {
+        best.used = true;
+        matches.push({ src: "alias", key: rk(r), title: r.title, grp: r.group || 0, idx: [best.i], score: bs });
+      }
+    }
+
+    // C2: 剩下的 Weekend Update 片段归到主条目（group 0），保持片单顺序
+    const mainWu = rows.find(r => classify(r.title) === "wu" && !r.title.includes(":") && (r.group || 0) === 0);
     const wuLeft = vids.filter(v => !v.used && v.wu);
     if (wuLeft.length) {
-      let target = matches.find(m => mainWu && m.title === mainWu.title);
-      if (!target && mainWu) { target = { src: "row", title: mainWu.title, idx: [] }; matches.push(target); }
+      let target = matches.find(m => mainWu && m.title === mainWu.title && m.grp === 0);
+      if (!target && mainWu) { target = { src: "row", key: rk(mainWu), title: mainWu.title, grp: 0, idx: [] }; matches.push(target); }
       if (target) { target.idx.push(...wuLeft.map(v => v.i)); wuLeft.forEach(v => { v.used = true; }); }
     }
 
     // D: 剩余视频 vs 仍未匹配的维基行（维基改过名的情形）
     for (const r of rows) {
-      if (has(r.title) || ["montage", "bumper", "goodbye"].includes(classify(r.title))) continue;
+      if (has(r)) continue;
       const dr = distinct(r.title);
       let best = null, bs = 0;
       for (const v of vids) {
@@ -261,12 +282,11 @@
         if (sub) s += 0.3;
         if (s > bs) { best = v; bs = s; }
       }
-      if (best && bs >= 0.55) { best.used = true; matches.push({ src: "renamed", title: r.title, idx: [best.i], score: bs }); }
+      if (best && bs >= 0.55) { best.used = true; matches.push({ src: "renamed", key: rk(r), title: r.title, grp: r.group || 0, idx: [best.i], score: bs }); }
     }
 
     // E: 维基简介里写的别名（例：The Kid From Number Eight 的简介里有 El Chavo Del Ocho）
-    const aliasRows = rows.filter(r => !has(r.title) &&
-      !["montage", "bumper", "goodbye"].includes(classify(r.title)));
+    const aliasRows = rows.filter(r => !has(r));
     if (aliasRows.length) {
       const pool = vids.filter(v => !v.used && !v.wu);
       const scored = [];
@@ -283,12 +303,12 @@
       }
       scored.sort((a, b) => b.score - a.score);
       for (const s of scored) {
-        if (s.v.used || has(s.r.title)) continue;
+        if (s.v.used || has(s.r)) continue;
         // 同一视频对两行的分数太接近就不猜，宁可留成 extra
-        const rival = scored.find(x => x.v === s.v && x.r.title !== s.r.title && !has(x.r.title));
+        const rival = scored.find(x => x.v === s.v && x.r.title !== s.r.title && !has(x.r));
         if (rival && s.score - rival.score < 0.15) continue;
         s.v.used = true;
-        matches.push({ src: "alias", title: s.r.title, idx: [s.v.i], score: s.score });
+        matches.push({ src: "alias", key: rk(s.r), title: s.r.title, grp: s.r.group || 0, idx: [s.v.i], score: s.score });
       }
     }
 
@@ -301,25 +321,25 @@
 
     // 维基有、片单没有
     for (const r of rows) {
-      if (has(r.title) || ["montage", "bumper", "goodbye"].includes(classify(r.title))) continue;
-      matches.push({ src: "missing", title: r.title, idx: [] });
+      if (has(r)) continue;
+      matches.push({ src: "missing", key: rk(r), title: r.title, grp: r.group || 0, idx: [] });
     }
 
     const orderOf = new Map();
-    rows.forEach((r, i) => { if (!orderOf.has(r.title)) orderOf.set(r.title, i); });
-    matches.sort((a, b) => (orderOf.get(a.title) ?? 1e6) - (orderOf.get(b.title) ?? 1e6));
+    rows.forEach((r, i) => { if (!orderOf.has(rk(r))) orderOf.set(rk(r), i); });
+    matches.sort((a, b) => (orderOf.get(a.key) ?? 1e6) - (orderOf.get(b.key) ?? 1e6));
 
     const catOf = new Map(), groupOf = new Map();
     rows.forEach(r => {
-      if (!catOf.has(r.title)) catOf.set(r.title, r.cat || "Other");
-      if (!groupOf.has(r.title)) groupOf.set(r.title, r.group || 0);
+      if (!catOf.has(rk(r))) catOf.set(rk(r), r.cat || "Other");
+      if (!groupOf.has(rk(r))) groupOf.set(rk(r), r.group || 0);
     });
 
     return matches.map(m => {
       const cat = m.extra
         ? (MONO.test(m.title) ? "Monologue" : "Other")
         : (MONO.test(m.title) || m.idx.some(i => MONO.test(vids[i].clean)))
-          ? "Monologue" : (catOf.get(m.title) || "Other");
+          ? "Monologue" : (catOf.get(m.key) || "Other");
       const flags = [];
       // 相似度偏低 = 这段可能是靠猜配上的
       if (m.score != null && m.score < 0.62) flags.push("low-match");
@@ -332,7 +352,7 @@
       return {
         wiki: m.title,
         cat,
-        group: m.extra ? 3 : (groupOf.get(m.title) || 0),
+        group: m.extra ? 3 : (m.grp != null ? m.grp : (groupOf.get(m.key) || 0)),
         extra: !!m.extra,
         kind: m.idx.length ? classify(m.title) : "missing",
         missing: !m.idx.length,
