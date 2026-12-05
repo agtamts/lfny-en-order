@@ -13,7 +13,6 @@
     pid: null, label: "", season: 0, ep: 0,
     blocks: [], queue: [], custom: null, sub: null, pos: null, lastVid: null,
     hud: null, panel: null, pill: null,
-    skipMusic: false,
   };
 
   const log = (...a) => console.debug("[LFNY en order]", ...a);
@@ -21,7 +20,6 @@
   // 界面文案跟 Chrome 的界面语言走；万一取不到就退回英文
   const FALLBACK = {
     resetOrder: "Reset order", resumeFrom: "Resume #$1", clipsCount: "$1 clips",
-    skipMusic: "Skip Music Performance",
     other: "Other", cutForTime: "Cut for Time", postBroadcast: "Post-Broadcast",
     qLowMatch: "Order may be off: this clip was matched loosely.",
     qWuOrder: "Weekend Update clip order is inferred from the upload order.",
@@ -245,12 +243,11 @@
     return out;
   }
 
-  // 面板显示顺序：手动顺序优先，没视频的段落留在原始位置；开启 Skip Music 时不显示音乐段
+  // 面板显示顺序：手动顺序优先，没视频的段落留在原始位置
   function displayBlocks() {
-    const all = S.blocks.filter(b => !(S.skipMusic && b.cat === "Music Performance"));
-    const withVids = all.filter(b => b.videos.length);
-    const noVids = all.filter(b => !b.videos.length);
-    if (!S.custom || !S.custom.length) return all.slice();
+    const withVids = S.blocks.filter(b => b.videos.length);
+    const noVids = S.blocks.filter(b => !b.videos.length);
+    if (!S.custom || !S.custom.length) return S.blocks.slice();
     const byKey = new Map(withVids.map(b => [blockKey(b), b]));
     const out = S.custom.map(k => byKey.get(k)).filter(Boolean);
     withVids.forEach(b => { if (!out.includes(b)) out.push(b); });
@@ -285,10 +282,7 @@
 
   function buildQueue() {
     const q = [];
-    orderedBlocks().forEach(b => {
-      if (S.skipMusic && b.cat === "Music Performance") return;
-      b.videos.forEach(v => q.push(v.vid));
-    });
+    orderedBlocks().forEach(b => b.videos.forEach(v => q.push(v.vid)));
     S.queue = q;
   }
 
@@ -530,6 +524,7 @@
     button{flex:1;background:#222a33;color:#e9eef4;border:1px solid #2f3944;border-radius:8px;
       padding:6px 4px;font-size:11px;cursor:pointer;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     button:hover{border-color:#3d4752}
+    .ft button{flex:0 0 auto;padding:6px 12px}
     button.hot{background:#ffd21f;color:#101010;border-color:#ffd21f;font-weight:600}
   `;
 
@@ -655,13 +650,6 @@
       buildQueue(); render();
     };
     ft.append(b2);
-    const b3 = el("button", S.skipMusic ? "hot" : "", t("skipMusic"));
-    b3.onclick = async () => {
-      S.skipMusic = !S.skipMusic;
-      await set({ skipMusic: S.skipMusic });
-      buildQueue(); render();
-    };
-    ft.append(b3);
     if (S.wikiUrl) {
       const w = el("a", "wiki", t("wiki"));
       w.href = S.wikiUrl; w.target = "_blank"; w.rel = "noopener";
@@ -722,7 +710,6 @@
 
   /* ============ 主流程 ============ */
   async function boot() {
-    S.skipMusic = !!(await get("skipMusic"))["skipMusic"];
     const pid = qs().get("list");
     if (!pid) { if (S.hud) S.hud.style.display = "none"; return; }
     if (!S.hud) buildHUD();
