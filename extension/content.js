@@ -302,17 +302,25 @@
   let navLock = 0, fired = false, hooked = null;
   let expectNext = null, expectUntil = 0;   // 自动续播纠偏：YouTube 抢跳时拉回插件顺序
 
+  // 点播放列表里对应视频的链接做 SPA 跳转：不整页刷新，全屏状态不会丢
+  function clickPlaylistLink(vid) {
+    const a = [...document.querySelectorAll('a[href*="watch?v="]')]
+      .find(el => el.href.includes("v=" + vid) &&
+        el.closest("ytd-playlist-panel-renderer, ytd-playlist-video-list-renderer, yt-lockup-view-model"));
+    if (a) { a.click(); return true; }
+    return false;
+  }
+
   function navigateTo(vid, pid) {
     if (!vid) return;
     if (Date.now() - navLock < 1500) return;
     navLock = Date.now();
     fired = false;
-    const a = [...document.querySelectorAll('a[href*="watch?v="]')]
-      .find(el => el.href.includes("v=" + vid) &&
-        el.closest("ytd-playlist-panel-renderer, ytd-playlist-video-list-renderer, yt-lockup-view-model"));
-    if (a) {
-      a.click();
-      setTimeout(() => { if (!location.search.includes("v=" + vid)) location.assign(`/watch?v=${vid}&list=${pid}`); }, 900);
+    if (clickPlaylistLink(vid)) {
+      setTimeout(() => {
+        if (!location.search.includes("v=" + vid) && !clickPlaylistLink(vid))
+          location.assign(`/watch?v=${vid}&list=${pid}`);
+      }, 900);
     } else {
       location.assign(`/watch?v=${vid}&list=${pid}`);
     }
@@ -454,7 +462,7 @@
     if (expectNext && Date.now() < expectUntil) {
       const cur = vidNow();
       if (cur === expectNext) expectNext = null;
-      else if (cur) location.assign(`/watch?v=${expectNext}&list=${S.pid}`);
+      else if (cur && !clickPlaylistLink(expectNext)) location.assign(`/watch?v=${expectNext}&list=${S.pid}`);
     }
   }, 1000);
 
