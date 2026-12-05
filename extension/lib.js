@@ -134,6 +134,14 @@
     return "sketch";
   }
 
+  // 过渡性片段（不算正片）：开场蒙太奇 / 下期预告 / 道别 / 乐队镜头 / 悼念
+  function isDropped(title) {
+    const c = classify(title);
+    if (c === "montage" || c === "bumper" || c === "goodbye") return true;
+    const t = (title || "").toLowerCase();
+    return t.includes("band shot") || t.includes("in memoriam");
+  }
+
   function norm(s) {
     return (s || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ")
       .split(" ").filter(w => w && !STOP.has(w)).join(" ").trim();
@@ -198,7 +206,7 @@
     }
 
     // B: 逐行贪心匹配
-    const pending = rows.filter(r => !has(r));
+    const pending = rows.filter(r => !isDropped(r.title) && !has(r));
     const scored = [];
     pending.forEach(r => {
       const k = classify(r.title);
@@ -265,7 +273,7 @@
 
     // D: 剩余视频 vs 仍未匹配的维基行（维基改过名的情形）
     for (const r of rows) {
-      if (has(r)) continue;
+      if (isDropped(r.title) || has(r)) continue;
       const dr = distinct(r.title);
       let best = null, bs = 0;
       for (const v of vids) {
@@ -286,7 +294,7 @@
     }
 
     // E: 维基简介里写的别名（例：The Kid From Number Eight 的简介里有 El Chavo Del Ocho）
-    const aliasRows = rows.filter(r => !has(r));
+    const aliasRows = rows.filter(r => !isDropped(r.title) && !has(r));
     if (aliasRows.length) {
       const pool = vids.filter(v => !v.used && !v.wu);
       const scored = [];
@@ -321,7 +329,7 @@
 
     // 维基有、片单没有
     for (const r of rows) {
-      if (has(r)) continue;
+      if (isDropped(r.title) || has(r)) continue;
       matches.push({ src: "missing", key: rk(r), title: r.title, grp: r.group || 0, idx: [] });
     }
 
