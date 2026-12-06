@@ -184,7 +184,7 @@
   async function resolveOrder(pid, plTitle, items) {
     const key = "order:" + pid;
     const c = (await get(key))[key];
-    if (c && c.v && c.v.schema === ORDER_SCHEMA && Date.now() - c.ts < CACHE_TTL && c.v.n === items.length) {
+    if (c && c.v && c.v.schema === ORDER_SCHEMA && Date.now() - c.ts < CACHE_TTL) {
       return c.v;
     }
 
@@ -964,6 +964,25 @@
         }
       }
       await new Promise(r => setTimeout(r, 800));
+    }
+    // 循环失败：直接用缓存兜底（watch 页片单面板可能只渲染了少量条目）
+    const ck = (await get("order:" + pid))["order:" + pid];
+    if (ck && ck.v && ck.v.schema === ORDER_SCHEMA && Date.now() - ck.ts < CACHE_TTL) {
+      const v = ck.v;
+      S.fail = null;
+      S.blocks = v.blocks; S.label = v.label; S.season = v.season; S.ep = v.ep;
+      S.usedFallback = !!v.fallback;
+      S.wikiUrl = v.wikiUrl || null;
+      const co = (await get("custom:" + pid))["custom:" + pid];
+      S.custom = co && co.length ? co : null;
+      S.pos = (await get("pos:" + pid))["pos:" + pid] || null;
+      S.sub = (await get("sub:" + pid))["sub:" + pid] || null;
+      applySubOrder();
+      buildQueue();
+      S.hud.style.display = "";
+      S.lastVid = vidNow();
+      render();
+      return;
     }
     // 到这里 = 片单取不到顺序。只对"像 SNL 片单"的才显示不可用胶囊，普通片单继续隐形
     const { title } = readPlaylist();
