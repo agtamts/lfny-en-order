@@ -509,7 +509,7 @@
 
   const CSS = `
     *{box-sizing:border-box}
-    .wrap{display:flex;flex-direction:row;align-items:center;gap:10px}
+    .wrap{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
     /* 横向（非全屏） */
     .hbar{display:flex;align-items:center;gap:8px;justify-content:flex-end}
     .pill{display:flex;align-items:center;gap:8px;background:rgba(20,24,29,.94);color:#e9eef4;
@@ -538,17 +538,14 @@
     .l-ep{font-size:11px;font-weight:700;line-height:1.25;letter-spacing:.4px;text-align:center;white-space:pre-line}
     .l-div{width:20px;height:1px;background:rgba(255,255,255,.20)}
     .l-prog{font-size:10px;color:#ffd21f;font-weight:600}
-    .short{width:34px;height:34px;border-radius:50%;padding:0}
-    .short::before{content:"";width:9px;height:9px;border:0 solid currentColor;border-top-width:2px;border-left-width:2px;border-radius:2.5px}
-    #prev::before{transform:rotate(45deg)}
-    #next::before{transform:rotate(225deg)}
+    .short{width:34px;height:34px;border-radius:50%;padding:0;font-size:13px}
     .short.off{opacity:.3;cursor:default;pointer-events:none}
     .sw{color:#e0a028;font-size:11px;line-height:1.3;padding:4px 2px 0}
     a.wiki{flex:0 0 auto;background:#222a33;color:#e9eef4;border:1px solid #2f3944;border-radius:8px;
       padding:6px 12px;font-size:11px;cursor:pointer;font-family:inherit;white-space:nowrap;text-decoration:none}
     a.wiki:hover{border-color:#3d4752}
     b{color:#ffd21f;font-weight:600}
-    .card{background:#11151a;border:1px solid #2c343d;border-radius:12px;margin-bottom:8px;
+    .card{background:#11151a;border:1px solid #2c343d;border-radius:12px;
       width:356px;max-height:62vh;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.5);overflow:hidden}
     .hd{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;
       border-bottom:1px solid #232a32;background:#11151a}
@@ -631,8 +628,8 @@
     const divLine = el("div", "l-div");
     const progLine = el("div", "l-prog"); progLine.id = "progLine";
     long.append(epLine, divLine, progLine);
-    const prev = el("button", "bubble short off"); prev.id = "prev";
-    const next = el("button", "bubble short off"); next.id = "next";
+    const prev = el("button", "bubble short off", "\u2303"); prev.id = "prev";
+    const next = el("button", "bubble short off", "\u2304"); next.id = "next";
     prev.title = t("prevClip"); next.title = t("nextClip");
     prev.onclick = () => jumpTo(-1);
     next.onclick = () => jumpTo(1);
