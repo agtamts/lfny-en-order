@@ -692,7 +692,7 @@
     const fs = !!document.fullscreenElement;
     S.hud.classList.toggle("fs", fs);
     const faded = S.hud.dataset.faded === "1";
-    const tuck = faded ? " translateX(26px)" : "";
+    const tuck = faded ? " translateX(60px)" : "";
     if (fs) {
       S.hud.style.top = "0"; S.hud.style.bottom = "0";
       S.hud.style.transform = tuck.trim() || "none";
@@ -700,7 +700,7 @@
       S.hud.style.top = "auto"; S.hud.style.bottom = "16px";
       S.hud.style.transform = tuck.trim() || "none";
     }
-    S.hud.style.opacity = faded ? "0.28" : "1";
+    S.hud.style.opacity = faded ? "0" : "1";
   }
   function showHUD() { if (S.hud) { S.hud.dataset.faded = "0"; layout(); } }
   function fadeHUD() { if (S.hud) { S.hud.dataset.faded = "1"; layout(); } }
