@@ -216,9 +216,12 @@
       if (fb[pid]) { blocks = fb[pid].blocks; usedFallback = true; }
     }
     if (!blocks) return null;
-    const label = meta ? (meta.label + (meta.host ? " \u00b7 " + meta.host : "")) : (special ? special.label : plTitle);
-    const v = { label, season: meta ? meta.season : 0,
-                ep: meta ? meta.ep : 0, blocks, n: items.length, schema: ORDER_SCHEMA,
+    // 标题解析不到时（如 watch 页切换视频后），复用缓存里上一回的 episode 元数据，避免显示 S0E00
+    const prev = c && c.v ? c.v : null;
+    const label = meta ? (meta.label + (meta.host ? " \u00b7 " + meta.host : ""))
+                : (special ? special.label : (prev ? prev.label : plTitle));
+    const v = { label, season: meta ? meta.season : (prev ? prev.season : 0),
+                ep: meta ? meta.ep : (prev ? prev.ep : 0), blocks, n: items.length, schema: ORDER_SCHEMA,
                 fallback: usedFallback,
                 wikiUrl: wikiPage ? "https://snl.fandom.com/wiki/" + wikiPage.replace(/ /g, "_") : null };
     await set({ [key]: { v, ts: Date.now() } });
@@ -519,7 +522,10 @@
     .l-ep{font-size:11px;font-weight:700;line-height:1.25;letter-spacing:.4px;text-align:center;white-space:pre-line}
     .l-div{width:20px;height:1px;background:rgba(255,255,255,.20)}
     .l-prog{font-size:10px;color:#ffd21f;font-weight:600}
-    .short{width:34px;height:34px;border-radius:50%;font-size:14px;padding:0}
+    .short{width:34px;height:34px;border-radius:50%;padding:0}
+    .short::before{content:"";width:9px;height:9px;border:0 solid currentColor;border-top-width:2px;border-left-width:2px;border-radius:2.5px}
+    #prev::before{transform:rotate(45deg)}
+    #next::before{transform:rotate(225deg)}
     .short.off{opacity:.3;cursor:default;pointer-events:none}
     .sw{color:#e0a028;font-size:11px;line-height:1.3;padding:4px 2px 0}
     a.wiki{flex:0 0 auto;background:#222a33;color:#e9eef4;border:1px solid #2f3944;border-radius:8px;
@@ -594,8 +600,8 @@
     const divLine = el("div", "l-div");
     const progLine = el("div", "l-prog"); progLine.id = "progLine";
     long.append(epLine, divLine, progLine);
-    const prev = el("button", "bubble short off", "\u25b2"); prev.id = "prev";
-    const next = el("button", "bubble short off", "\u25bc"); next.id = "next";
+    const prev = el("button", "bubble short off"); prev.id = "prev";
+    const next = el("button", "bubble short off"); next.id = "next";
     prev.title = t("prevClip"); next.title = t("nextClip");
     prev.onclick = () => jumpTo(-1);
     next.onclick = () => jumpTo(1);
