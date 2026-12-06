@@ -320,7 +320,6 @@
     if (!vid) return;
     if (Date.now() - navLock < 1500) return;
     navLock = Date.now();
-    fired = false;
     if (clickPlaylistLink(vid)) {
       setTimeout(() => {
         if (!location.search.includes("v=" + vid) && !clickPlaylistLink(vid))
@@ -464,6 +463,7 @@
     fired = false;
     const go = async () => {
       if (fired) return;
+      if (Date.now() - navLock < 1500) return;   // 刚跳转过，忽略 ended/timeupdate 的重复触发，防止连跳
       const n = nextVid();
       if (n) {
         fired = true;
