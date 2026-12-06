@@ -538,7 +538,7 @@
     .l-ep{font-size:11px;font-weight:700;line-height:1.25;letter-spacing:.4px;text-align:center;white-space:pre-line}
     .l-div{width:20px;height:1px;background:rgba(255,255,255,.20)}
     .l-prog{font-size:10px;color:#ffd21f;font-weight:600}
-    .short{width:34px;height:34px;border-radius:50%;padding:0;font-size:13px}
+    .short{flex:none;width:34px;height:34px;border-radius:50%;padding:0;font-size:13px}
     .short.off{opacity:.3;cursor:default;pointer-events:none}
     .sw{color:#e0a028;font-size:11px;line-height:1.3;padding:4px 2px 0}
     a.wiki{flex:0 0 auto;background:#222a33;color:#e9eef4;border:1px solid #2f3944;border-radius:8px;
