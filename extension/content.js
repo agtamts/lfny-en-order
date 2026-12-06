@@ -585,6 +585,17 @@
     S.pill.onclick = () => togglePanel();
     S.hud = root;
     document.documentElement.appendChild(root);
+    document.addEventListener("fullscreenchange", syncFullscreen);
+    syncFullscreen();
+  }
+
+  // 全屏时把 pill 挪到进度条上方靠左，避开右下角设置/全屏按钮
+  function syncFullscreen() {
+    if (!S.hud) return;
+    const fs = !!document.fullscreenElement;
+    S.hud.style.left = fs ? "20px" : "auto";
+    S.hud.style.right = fs ? "auto" : "16px";
+    S.hud.style.bottom = fs ? "64px" : "16px";
   }
 
   function togglePanel(force) {
