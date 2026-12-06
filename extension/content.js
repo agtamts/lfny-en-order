@@ -928,6 +928,11 @@
     pruneStorage();
     if (pid !== S.pid) {
       S.pid = pid; S.blocks = []; S.queue = []; S.custom = null; S.pos = null; S.fail = null; S.wikiUrl = null;
+    } else if (S.blocks.length) {
+      // 同一片单内切视频：顺序已加载，不重新解析（避免 watch 页片单面板没加载出来时误判失败把插件藏掉）
+      S.hud.style.display = "";
+      render();
+      return;
     }
     S.hud.style.display = "none";
 
