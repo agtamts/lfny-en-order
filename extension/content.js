@@ -454,6 +454,11 @@
     return true;
   }
 
+  // 广告播放中检测：广告也走 video 元素，不能触发切段
+  function isAdPlaying() {
+    return !!document.querySelector(".ad-showing, .ytp-ad-player-overlay, .ytp-ad-image-overlay");
+  }
+
   function hookVideo() {
     const v = document.querySelector("video.html5-main-video")
       || [...document.querySelectorAll("video")].find(x => x.readyState > 0 && x.duration)
@@ -475,10 +480,11 @@
     };
     v.addEventListener("timeupdate", () => {
       if (!S.queue.length || S.queue.indexOf(vidNow()) < 0) return;
+      if (isAdPlaying()) return;   // 广告播放中不切段
       const d = v.duration;
       if (d > 0 && d - v.currentTime <= CUTOFF) go();
     });
-    v.addEventListener("ended", go);
+    v.addEventListener("ended", () => { if (!isAdPlaying()) go(); });
   }
 
   setInterval(() => {
