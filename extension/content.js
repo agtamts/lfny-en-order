@@ -510,7 +510,23 @@
   const CSS = `
     *{box-sizing:border-box}
     .wrap{display:flex;flex-direction:row;align-items:center;gap:10px}
-    .bubbles{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+    /* 横向（非全屏） */
+    .hbar{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+    .pill{display:flex;align-items:center;gap:8px;background:rgba(20,24,29,.94);color:#e9eef4;
+      border:1px solid #2c343d;border-radius:999px;padding:7px 12px;cursor:pointer;
+      box-shadow:0 6px 20px rgba(0,0,0,.45);font-size:12px;user-select:none}
+    .pill:hover{border-color:#3d4752}
+    .dot{width:7px;height:7px;border-radius:50%;background:#ffd21f;flex:none}
+    .dot.warn{background:#e0a028}
+    .nav{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(20,24,29,.94);color:#e9eef4;
+      border:1px solid #2c343d;cursor:pointer;font-size:14px;line-height:1;padding:0;
+      display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+    .nav:hover{border-color:#3d4752}
+    .nav.off{opacity:.3;cursor:default;pointer-events:none}
+    /* 竖向（全屏） */
+    .bubbles{display:none;flex-direction:column;align-items:flex-end;gap:8px}
+    :host(.fs) .hbar{display:none}
+    :host(.fs) .bubbles{display:flex}
     .bubble{display:flex;align-items:center;justify-content:center;background:rgba(18,22,27,.55);
       backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);
       border:1px solid rgba(255,255,255,.10);color:#e9eef4;
@@ -594,6 +610,21 @@
     S.panel = el("div", "card");
     S.panel.style.display = "none";
 
+    // 横向（非全屏）
+    const hbar = el("div", "hbar");
+    const hPill = el("div", "pill"); hPill.id = "hPill";
+    const hDot = el("span", "dot"); hDot.id = "hDot";
+    const hTxt = el("span"); hTxt.id = "hTxt";
+    hPill.append(hDot, hTxt);
+    const hPrev = el("button", "nav off", "\u25c0"); hPrev.id = "hPrev";
+    const hNext = el("button", "nav off", "\u25b6"); hNext.id = "hNext";
+    hPrev.title = t("prevClip"); hNext.title = t("nextClip");
+    hPrev.onclick = () => jumpTo(-1);
+    hNext.onclick = () => jumpTo(1);
+    hbar.append(hPill, hPrev, hNext);
+    hPill.onclick = () => togglePanel();
+
+    // 竖向（全屏）
     const bubbles = el("div", "bubbles");
     const long = el("div", "bubble long");
     const epLine = el("div", "l-ep"); epLine.id = "epLine";
@@ -608,7 +639,7 @@
     bubbles.append(long, prev, next);
     S.pill = long;
     long.onclick = () => togglePanel();
-    wrap.append(S.panel, bubbles);
+    wrap.append(S.panel, hbar, bubbles);
     sh.append(wrap);
 
     S.hud = root;
@@ -633,6 +664,7 @@
   function layout() {
     if (!S.hud) return;
     const fs = !!document.fullscreenElement;
+    S.hud.classList.toggle("fs", fs);
     const faded = S.hud.dataset.faded === "1";
     const tuck = faded ? " translateX(26px)" : "";
     if (fs) {
@@ -805,9 +837,16 @@
     if (progLine) progLine.textContent = "NA";
     S.pill.title = t("naWhy");
     S.pill.onclick = null;
+    const hPill = sh.getElementById("hPill"), hDot = sh.getElementById("hDot"), hTxt = sh.getElementById("hTxt");
+    if (hTxt) { hTxt.replaceChildren(); hTxt.append(`${S.label} \u00b7 `, el("b", null, t("naNotAvailable"))); }
+    if (hDot) hDot.className = "dot warn";
+    if (hPill) { hPill.title = t("naWhy"); hPill.onclick = null; }
     const pv = sh.getElementById("prev"), nx = sh.getElementById("next");
+    const hpv = sh.getElementById("hPrev"), hnx = sh.getElementById("hNext");
     if (pv) pv.className = "bubble short off";
     if (nx) nx.className = "bubble short off";
+    if (hpv) hpv.className = "nav off";
+    if (hnx) hnx.className = "nav off";
   }
 
   function renderPill() {
@@ -817,19 +856,41 @@
     const epLine = sh.getElementById("epLine");
     const progLine = sh.getElementById("progLine");
     const pv = sh.getElementById("prev"), nx = sh.getElementById("next");
+    const hPill = sh.getElementById("hPill"), hDot = sh.getElementById("hDot"), hTxt = sh.getElementById("hTxt");
+    const hpv = sh.getElementById("hPrev"), hnx = sh.getElementById("hNext");
     if (!S.blocks.length) {
       if (epLine) epLine.textContent = "LFNY\nEN";
       if (progLine) progLine.textContent = "\u2013";
+      if (hTxt) hTxt.textContent = "LFNY en order";
       if (pv) pv.className = "bubble short off";
       if (nx) nx.className = "bubble short off";
+      if (hpv) hpv.className = "nav off";
+      if (hnx) hnx.className = "nav off";
       return;
     }
     const total = S.queue.length;
     const cur = S.queue.indexOf(vidNow());
+    const no = cur >= 0 ? cur + 1 : 0;
     if (epLine) epLine.textContent = `S${S.season}\nE${String(S.ep).padStart(2, "0")}`;
     if (progLine) progLine.textContent = cur >= 0 ? `${cur + 1}/${total}` : `0/${total}`;
     if (pv) pv.className = "bubble short" + (cur <= 0 ? " off" : "");
     if (nx) nx.className = "bubble short" + (cur < 0 || cur >= total - 1 ? " off" : "");
+    if (hpv) hpv.className = "nav" + (cur <= 0 ? " off" : "");
+    if (hnx) hnx.className = "nav" + (cur < 0 || cur >= total - 1 ? " off" : "");
+    if (hTxt) {
+      hTxt.replaceChildren();
+      hTxt.append(`${S.label} \u00b7 `);
+      if (no) hTxt.append(el("b", null, String(no)), `/${total}`);
+      else hTxt.append(t("clipsCount", String(total)));
+      if (S.usedFallback) {
+        const q = el("a", "q", " ?");
+        q.title = t("qFallback");
+        q.onclick = e => { e.stopPropagation(); e.preventDefault(); };
+        hTxt.append(q);
+      }
+    }
+    if (hDot) hDot.className = "dot";
+    if (hPill) hPill.title = S.label;
     S.pill.title = S.label;
   }
 
