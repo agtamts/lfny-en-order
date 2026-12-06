@@ -8,6 +8,12 @@
   "resetOrder": {
     "message": "Reset order"
   },
+  "prevClip": {
+    "message": "Previous clip"
+  },
+  "nextClip": {
+    "message": "Next clip"
+  },
   "resumeFrom": {
     "message": "Resume #$1",
     "placeholders": {

@@ -20,6 +20,7 @@
   // 界面文案跟 Chrome 的界面语言走；万一取不到就退回英文
   const FALLBACK = {
     resetOrder: "Reset order", resumeFrom: "Resume #$1", clipsCount: "$1 clips",
+    prevClip: "Previous clip", nextClip: "Next clip",
     other: "Other", cutForTime: "Cut for Time", postBroadcast: "Post-Broadcast",
     qLowMatch: "Order may be off: this clip was matched loosely.",
     qWuOrder: "Weekend Update clip order is inferred from the upload order.",
@@ -333,6 +334,16 @@
   }
   const isLast = () => S.queue.length > 0 && S.queue.indexOf(vidNow()) === S.queue.length - 1;
 
+  // 手动前后切换当前段落（左右箭头）：走 SPA 跳转，全屏不丢
+  function jumpTo(dir) {
+    const i = S.queue.indexOf(vidNow());
+    if (i < 0) return;
+    const j = i + dir;
+    if (j < 0 || j >= S.queue.length) return;
+    expectNext = null;   // 手动跳转，取消自动纠偏
+    navigateTo(S.queue[j], S.pid);
+  }
+
   /* 一期播完 → 自动接下一期（季终滚到下一季第 1 期） */
   const CH_MARK = '"lockupMetadataViewModel":{"title":{"content":"';
   const CH_PREFIX = "SNL | Season ";
@@ -534,6 +545,12 @@
     button:hover{border-color:#3d4752}
     .ft button{flex:0 0 auto;padding:6px 12px}
     button.hot{background:#ffd21f;color:#101010;border-color:#ffd21f;font-weight:600}
+    .bar{display:flex;align-items:center;gap:8px}
+    .nav{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(20,24,29,.94);color:#e9eef4;
+      border:1px solid #2c343d;cursor:pointer;font-size:14px;line-height:1;padding:0;
+      display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+    .nav:hover{border-color:#3d4752}
+    .nav.off{opacity:.3;cursor:default;pointer-events:none}
   `;
 
   function el(tag, cls, text) {
@@ -557,7 +574,14 @@
     const dot = el("span", "dot"); dot.id = "dot";
     const txt = el("span"); txt.id = "txt";
     S.pill.append(dot, txt);
-    sh.append(S.panel, S.pill);
+    const bar = el("div", "bar");
+    const prev = el("button", "nav off", "\u25c0"); prev.id = "prev";
+    const next = el("button", "nav off", "\u25b6"); next.id = "next";
+    prev.title = t("prevClip"); next.title = t("nextClip");
+    prev.onclick = () => jumpTo(-1);
+    next.onclick = () => jumpTo(1);
+    bar.append(prev, S.pill, next);
+    sh.append(S.panel, bar);
     S.pill.onclick = () => togglePanel();
     S.hud = root;
     document.documentElement.appendChild(root);
@@ -693,6 +717,9 @@
     if (dot) dot.className = "dot warn";
     S.pill.title = t("naWhy");
     S.pill.onclick = null;
+    const pv = sh.getElementById("prev"), nx = sh.getElementById("next");
+    if (pv) pv.className = "nav off";
+    if (nx) nx.className = "nav off";
   }
 
   function renderPill() {
@@ -700,10 +727,19 @@
     if (!S.pill) return;
     const sh = S.hud.shadowRoot;
     const txt = sh.getElementById("txt");
-    if (!S.blocks.length) { txt.textContent = "LFNY en order"; return; }
+    if (!S.blocks.length) {
+      txt.textContent = "LFNY en order";
+      const pv = sh.getElementById("prev"), nx = sh.getElementById("next");
+      if (pv) pv.className = "nav off";
+      if (nx) nx.className = "nav off";
+      return;
+    }
     const total = S.queue.length;
     const cur = S.queue.indexOf(vidNow());
     const no = cur >= 0 ? cur + 1 : 0;
+    const pv = sh.getElementById("prev"), nx = sh.getElementById("next");
+    if (pv) pv.className = "nav" + (cur <= 0 ? " off" : "");
+    if (nx) nx.className = "nav" + (cur < 0 || cur >= total - 1 ? " off" : "");
     txt.replaceChildren();
     txt.append(`${S.label} \u00b7 `);
     if (no) txt.append(el("b", null, String(no)), `/${total}`);

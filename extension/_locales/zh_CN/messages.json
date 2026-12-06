@@ -8,6 +8,12 @@
   "resetOrder": {
     "message": "恢复默认顺序"
   },
+  "prevClip": {
+    "message": "上一段"
+  },
+  "nextClip": {
+    "message": "下一段"
+  },
   "resumeFrom": {
     "message": "继续第 $1 段",
     "placeholders": {
