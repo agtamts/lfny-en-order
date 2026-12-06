@@ -509,7 +509,9 @@
 
   const CSS = `
     *{box-sizing:border-box}
-    .wrap{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+    .wrap{display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+    :host(.fs) .wrap{flex-direction:row;align-items:center;gap:10px;height:100%}
+    .card,.hbar,.bubbles{pointer-events:auto}
     /* 横向（非全屏） */
     .hbar{display:flex;align-items:center;gap:8px;justify-content:flex-end}
     .pill{display:flex;align-items:center;gap:8px;background:rgba(20,24,29,.94);color:#e9eef4;
@@ -597,7 +599,7 @@
   function buildHUD() {
     const root = el("div");
     root.id = "snl-order-root";
-    root.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:2147483000;font:13px/1.45 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;transition:opacity .35s ease,transform .35s ease";
+    root.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:2147483000;pointer-events:none;font:13px/1.45 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;transition:opacity .35s ease,transform .35s ease";
     const sh = root.attachShadow({ mode: "open" });
     const st = document.createElement("style");
     st.textContent = CSS;
@@ -665,8 +667,8 @@
     const faded = S.hud.dataset.faded === "1";
     const tuck = faded ? " translateX(26px)" : "";
     if (fs) {
-      S.hud.style.top = "50%"; S.hud.style.bottom = "auto";
-      S.hud.style.transform = "translateY(-50%)" + tuck;
+      S.hud.style.top = "0"; S.hud.style.bottom = "0";
+      S.hud.style.transform = tuck.trim() || "none";
     } else {
       S.hud.style.top = "auto"; S.hud.style.bottom = "16px";
       S.hud.style.transform = tuck.trim() || "none";
