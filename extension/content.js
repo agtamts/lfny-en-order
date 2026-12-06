@@ -540,7 +540,8 @@
     .l-ep{font-size:11px;font-weight:700;line-height:1.25;letter-spacing:.4px;text-align:center;white-space:pre-line}
     .l-div{width:20px;height:1px;background:rgba(255,255,255,.20)}
     .l-prog{font-size:10px;color:#ffd21f;font-weight:600}
-    .short{flex:none;width:34px;height:34px;border-radius:50%;padding:0;font-size:13px}
+    .short{flex:none;width:34px;height:34px;border-radius:50%;padding:0}
+    .short svg{display:block}
     .short.off{opacity:.3;cursor:default;pointer-events:none}
     .sw{color:#e0a028;font-size:11px;line-height:1.3;padding:4px 2px 0}
     a.wiki{flex:0 0 auto;background:#222a33;color:#e9eef4;border:1px solid #2f3944;border-radius:8px;
@@ -596,6 +597,24 @@
     return e;
   }
 
+  // 圆润 chevron 图标（SVG，圆角线帽）
+  function chevronIcon(dir) {
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "16");
+    svg.setAttribute("height", "16");
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", dir === "up" ? "M6 15 L12 9 L18 15" : "M6 9 L12 15 L18 9");
+    p.setAttribute("fill", "none");
+    p.setAttribute("stroke", "currentColor");
+    p.setAttribute("stroke-width", "2.6");
+    p.setAttribute("stroke-linecap", "round");
+    p.setAttribute("stroke-linejoin", "round");
+    svg.appendChild(p);
+    return svg;
+  }
+
   function buildHUD() {
     const root = el("div");
     root.id = "snl-order-root";
@@ -630,8 +649,10 @@
     const divLine = el("div", "l-div");
     const progLine = el("div", "l-prog"); progLine.id = "progLine";
     long.append(epLine, divLine, progLine);
-    const prev = el("button", "bubble short off", "\u2303"); prev.id = "prev";
-    const next = el("button", "bubble short off", "\u2304"); next.id = "next";
+    const prev = el("button", "bubble short off"); prev.id = "prev";
+    const next = el("button", "bubble short off"); next.id = "next";
+    prev.append(chevronIcon("up"));
+    next.append(chevronIcon("down"));
     prev.title = t("prevClip"); next.title = t("nextClip");
     prev.onclick = () => jumpTo(-1);
     next.onclick = () => jumpTo(1);
