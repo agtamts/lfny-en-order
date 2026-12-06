@@ -545,7 +545,7 @@
     button:hover{border-color:#3d4752}
     .ft button{flex:0 0 auto;padding:6px 12px}
     button.hot{background:#ffd21f;color:#101010;border-color:#ffd21f;font-weight:600}
-    .bar{display:flex;align-items:center;gap:8px}
+    .bar{display:flex;align-items:center;gap:8px;justify-content:flex-end}
     .nav{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(20,24,29,.94);color:#e9eef4;
       border:1px solid #2c343d;cursor:pointer;font-size:14px;line-height:1;padding:0;
       display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.45)}
