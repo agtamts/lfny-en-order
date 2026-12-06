@@ -7,7 +7,7 @@
   const API = "https://snl.fandom.com/api.php";
   const CACHE_TTL = 7 * 24 * 3600 * 1000;
   const ORDER_SCHEMA = (typeof SNL_SCHEMA !== "undefined" ? SNL_SCHEMA : "dev");  // 打包时按 lib.js 内容算的 hash，改代码自动作废旧缓存
-  const CUTOFF = 0.45;         // 结束前多少秒切下一段（早于 YouTube 自己的自动下一个）
+  const CUTOFF = 10;           // 结束前多少秒切下一段（片尾约 10 秒无内容，提前切掉）
 
   const S = {
     pid: null, label: "", season: 0, ep: 0,
