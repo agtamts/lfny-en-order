@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LFNY en order — 全屏覆盖交互原型</title>
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --panel: #11151a;
+    --panel2: #161c23;
+    --line: #232a32;
+    --line2: #2c343d;
+    --text: #e9eef4;
+    --muted: #77838f;
+    --accent: #ffd21f;
+    --ok: #8fd6a0;
+    --warn: #e6a23c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #000; }
+  body { font: 13px/1.45 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--text); }
+
+  /* ===== 全屏舞台（模拟 YouTube 全屏播放） ===== */
+  .stage {
+    position: relative; width: 840px; height: 472px; overflow: hidden;
+    background: radial-gradient(130% 120% at 28% 18%, #2a3340 0%, #1a2129 45%, #0b0e12 100%);
+    user-select: none;
+  }
+  .video-title { position: absolute; top: 16px; left: 22px; font-size: 13px; color: #d6dde6; opacity: .92; }
+  .subtitle { position: absolute; left: 50%; bottom: 66px; transform: translateX(-50%);
+    background: rgba(0,0,0,.6); color: #fff; font-size: 14px; padding: 4px 12px; border-radius: 4px; white-space: nowrap; }
+
+  .controls { position: absolute; left: 0; right: 0; bottom: 0; height: 58px;
+    background: linear-gradient(transparent, rgba(0,0,0,.78)); display: flex; align-items: flex-end; padding: 0 16px 8px; }
+  .ctrl-btn { background: transparent; border: 0; color: #e9eef4; font-size: 16px; cursor: pointer; padding: 4px 8px; }
+  .time { font-size: 12px; color: #c9d1d9; padding: 0 8px; align-self: center; }
+  .spacer { flex: 1; }
+  .fake-right { color: #c9d1d9; font-size: 15px; padding: 0 5px; }
+  .progress { position: absolute; left: 0; right: 0; bottom: 52px; height: 4px; background: rgba(255,255,255,.22); }
+  .progress .fill { height: 100%; width: 2%; background: #f03; border-radius: 2px; position: relative; transition: width .4s ease; }
+  .progress .knob { position: absolute; right: -6px; top: -4px; width: 12px; height: 12px; border-radius: 50%; background: #f03; }
+
+  /* ===== 右侧覆盖控件 ===== */
+  .overlay {
+    position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: row; align-items: center; gap: 10px;
+    transition: opacity .35s ease, transform .35s ease;
+  }
+  .overlay.faded { opacity: .28; transform: translateY(-50%) translateX(26px); }
+
+  /* 展开面板 */
+  .panel {
+    display: none; width: 300px; max-height: 428px; flex-direction: column;
+    background: var(--panel); border: 1px solid var(--line2); border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.5); overflow: hidden;
+  }
+  .panel.open { display: flex; }
+  .panel .hd { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .panel .hd .t { font-size: 12px; color: var(--muted); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pin-btn { background: var(--panel2); border: 1px solid var(--line2); color: var(--muted); border-radius: 8px;
+    font-size: 11px; padding: 4px 10px; cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 5px; font-family: inherit; }
+  .pin-btn.on { color: #101010; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .panel .list { overflow: auto; flex: 1; }
+  .row { display: flex; align-items: center; gap: 8px; padding: 7px 12px; cursor: pointer; }
+  .row:hover { background: #1b2229; }
+  .row.cur { background: #1d2530; }
+  .row .n { width: 22px; text-align: right; color: var(--muted); font-size: 11px; flex: none; }
+  .row .tt { flex: 1; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row .k { font-size: 10px; flex: none; }
+  .row .st { font-size: 11px; flex: none; width: 14px; text-align: center; }
+  .st.ok { color: var(--ok); }
+  .st.warn { color: var(--warn); }
+  .st.missing { color: var(--muted); }
+
+  /* 气泡列：长胶囊 + 下方两个短胶囊 + 角落固定 */
+  .bubbles { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .bubble { display: flex; align-items: center; gap: 8px; background: rgba(20,24,29,.94); color: var(--text);
+    border: 1px solid var(--line2); box-shadow: 0 6px 20px rgba(0,0,0,.45); cursor: pointer; font-family: inherit; }
+  .bubble:hover { border-color: #3d4752; }
+  .long { writing-mode: vertical-rl; border-radius: 999px; padding: 14px 9px; font-size: 12px; border: 1px solid var(--line2); }
+  .long .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+  .long b { color: var(--accent); font-weight: 600; }
+  .short { width: 34px; height: 34px; border-radius: 50%; justify-content: center; font-size: 14px; padding: 0; }
+  .short.off { opacity: .3; cursor: default; pointer-events: none; }
+  .corner-pin { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line2);
+    background: rgba(20,24,29,.94); color: var(--muted); font-size: 13px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; align-self: flex-end; font-family: inherit; }
+  .corner-pin.on { color: var(--accent); border-color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="video-title">Grandpa's Wake - SNL</div>
+  <div class="subtitle">I was just looking through the photo books.</div>
+
+  <div class="overlay" id="overlay">
+    <div class="panel" id="panel">
+      <div class="hd">
+        <span class="t">LFNY en order · S51E17 · Colman Domingo</span>
+        <button class="pin-btn" id="pinBtn">📌 Pin</button>
+      </div>
+      <div class="list" id="list"></div>
+    </div>
+    <div class="bubbles">
+      <div class="bubble long" id="longBubble"><span class="dot"></span><span id="longText"></span></div>
+      <button class="bubble short" id="prevBtn" title="上一个 Segment">◀</button>
+      <button class="bubble short" id="nextBtn" title="下一个 Segment">▶</button>
+      <button class="corner-pin" id="cornerPin" title="常驻固定">📌</button>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="ctrl-btn" id="playBtn">⏸</button>
+    <button class="ctrl-btn">⏮</button>
+    <button class="ctrl-btn">⏭</button>
+    <button class="ctrl-btn">🔊</button>
+    <span class="time">0:03 / 5:57</span>
+    <div class="spacer"></div>
+    <span class="fake-right">⚙</span>
+    <span class="fake-right">⛶</span>
+  </div>
+  <div class="progress"><div class="fill"><div class="knob"></div></div></div>
+</div>
+
+<script>
+  // ===== 模拟数据（S51E17 · Colman Domingo） =====
+  const EP = {
+    label: "S51E17 · Colman Domingo",
+    segments: [
+      { n: 1,  title: "Trump Tariffs Cold Open", cat: "Cold Open", status: "ok" },
+      { n: 2,  title: "Colman Domingo Monologue", cat: "Monologue", status: "ok" },
+      { n: 3,  title: "Airport Security", cat: "Sketch", status: "ok" },
+      { n: 4,  title: "Emergency Alert", cat: "Sketch", status: "ok" },
+      { n: 5,  title: "Church of Lady Gaga", cat: "Sketch", status: "ok" },
+      { n: 6,  title: "Rusty's Family Restaurant", cat: "Sketch", status: "warn" },
+      { n: 7,  title: "Mid-Day News", cat: "Sketch", status: "ok" },
+      { n: 8,  title: "Post", cat: "Pretape", status: "ok" },
+      { n: 9,  title: "Weekend Update with Colin Jost and Michael Che", cat: "WU", status: "ok" },
+      { n: 10, title: "Weekend Update: Jane Wickline", cat: "WU", status: "ok" },
+      { n: 11, title: "Grandpa's Wake", cat: "Sketch", status: "ok" },
+      { n: 12, title: "The Couple You Can't Believe Are Together", cat: "Sketch", status: "ok" },
+      { n: 13, title: "Foo Fighters — Live at SNL", cat: "Music", status: "missing" },
+      { n: 14, title: "Wicked Screen Tests", cat: "Pretape", status: "ok" },
+    ]
+  };
+
+  const state = { playing: true, pinned: false, panelOpen: false, hovering: false, inRightZone: false, current: 11 };
+  const FADE_MS = 3000;
+  let idleTimer = null;
+  const total = EP.segments.length;
+
+  // DOM
+  const stage = document.getElementById('stage');
+  const overlay = document.getElementById('overlay');
+  const panel = document.getElementById('panel');
+  const list = document.getElementById('list');
+  const longText = document.getElementById('longText');
+  const longBubble = document.getElementById('longBubble');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const pinBtn = document.getElementById('pinBtn');
+  const cornerPin = document.getElementById('cornerPin');
+  const playBtn = document.getElementById('playBtn');
+
+  const catColor = c => ({ "Cold Open": "#ffd21f", "Monologue": "#e39bff", "Sketch": "#ff8a7a", "Pretape": "#7fb3ff", "WU": "#e6a23c", "Music": "#8fd6a0" }[c] || "#8b98a5");
+  const stIcon = s => s === "ok" ? "✓" : s === "warn" ? "⚠" : "·";
+
+  function renderLong() {
+    longText.replaceChildren();
+    longText.append(`${EP.label} · `);
+    const b = document.createElement("b");
+    b.textContent = `${state.current}/${total}`;
+    longText.append(b);
+    prevBtn.classList.toggle("off", state.current <= 1);
+    nextBtn.classList.toggle("off", state.current >= total);
+  }
+
+  function renderPanel() {
+    list.replaceChildren();
+    EP.segments.forEach(seg => {
+      const row = document.createElement("div");
+      row.className = "row" + (seg.n === state.current ? " cur" : "");
+      const n = document.createElement("span"); n.className = "n"; n.textContent = seg.n;
+      const tt = document.createElement("span"); tt.className = "tt"; tt.textContent = seg.title;
+      const k = document.createElement("span"); k.className = "k"; k.textContent = seg.cat; k.style.color = catColor(seg.cat);
+      const st = document.createElement("span"); st.className = "st " + seg.status; st.textContent = stIcon(seg.status);
+      row.append(n, tt, k, st);
+      row.onclick = () => setCurrent(seg.n);
+      list.appendChild(row);
+    });
+  }
+
+  function setCurrent(n) {
+    state.current = Math.max(1, Math.min(total, n));
+    renderLong(); renderPanel();
+    document.querySelector(".progress .fill").style.width = "0%";  // 模拟跳转回零
+  }
+
+  function show() { overlay.classList.remove("faded"); }
+  function hide() { overlay.classList.add("faded"); }
+
+  function resetIdle() {
+    show();
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      if (!state.pinned && !state.panelOpen && state.playing && !state.hovering && !state.inRightZone) hide();
+    }, FADE_MS);
+  }
+
+  function togglePanel(force) {
+    state.panelOpen = force != null ? force : !state.panelOpen;
+    panel.classList.toggle("open", state.panelOpen);
+    if (state.panelOpen) { show(); renderPanel(); }
+    else resetIdle();
+  }
+
+  function setPinned(v) {
+    state.pinned = v;
+    pinBtn.classList.toggle("on", v);
+    pinBtn.textContent = v ? "📌 已固定" : "📌 Pin";
+    cornerPin.classList.toggle("on", v);
+    if (v) show(); else resetIdle();
+  }
+
+  function togglePlay() {
+    state.playing = !state.playing;
+    playBtn.textContent = state.playing ? "⏸" : "▶";
+    if (!state.playing) show(); else resetIdle();
+  }
+
+  // 事件绑定
+  longBubble.onclick = () => togglePanel();
+  prevBtn.onclick = () => setCurrent(state.current - 1);
+  nextBtn.onclick = () => setCurrent(state.current + 1);
+  pinBtn.onclick = () => setPinned(!state.pinned);
+  cornerPin.onclick = () => setPinned(!state.pinned);
+  playBtn.onclick = togglePlay;
+
+  overlay.addEventListener("mouseenter", () => { state.hovering = true; show(); });
+  overlay.addEventListener("mouseleave", () => { state.hovering = false; resetIdle(); });
+
+  document.addEventListener("mousemove", e => {
+    const r = stage.getBoundingClientRect();
+    state.inRightZone = e.clientX > r.right - r.width * 0.3;
+    resetIdle();
+  });
+
+  // 初始化
+  renderLong();
+  renderPanel();
+  resetIdle();
+</script>
+</body>
+</html>

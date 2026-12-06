@@ -12,10 +12,11 @@
   const S = {
     pid: null, label: "", season: 0, ep: 0,
     blocks: [], queue: [], custom: null, sub: null, pos: null, lastVid: null,
-    hud: null, panel: null, pill: null,
+    hud: null, panel: null, pill: null, toast: null,
   };
 
   const log = (...a) => console.debug("[LFNY en order]", ...a);
+  let idleTimer = null, toastTimer = null, hovering = false, inRightZone = false;
 
   // 界面文案跟 Chrome 的界面语言走；万一取不到就退回英文
   const FALLBACK = {
@@ -334,7 +335,17 @@
   }
   const isLast = () => S.queue.length > 0 && S.queue.indexOf(vidNow()) === S.queue.length - 1;
 
-  // 手动前后切换当前段落（左右箭头）：走 SPA 跳转，全屏不丢
+  // 手动前后切换当前段落（上下箭头）：走 SPA 跳转，全屏不丢
+  function queueTitle(i) {
+    let k = 0;
+    for (const b of orderedBlocks()) {
+      for (const v of b.videos) {
+        if (k === i) return v.title || b.wiki;
+        k++;
+      }
+    }
+    return "";
+  }
   function jumpTo(dir) {
     const i = S.queue.indexOf(vidNow());
     if (i < 0) return;
@@ -342,6 +353,7 @@
     if (j < 0 || j >= S.queue.length) return;
     expectNext = null;   // 手动跳转，取消自动纠偏
     navigateTo(S.queue[j], S.pid);
+    toast(queueTitle(j));
   }
 
   /* 一期播完 → 自动接下一期（季终滚到下一季第 1 期） */
@@ -494,16 +506,25 @@
 
   const CSS = `
     *{box-sizing:border-box}
-    .pill{display:flex;align-items:center;gap:8px;background:rgba(20,24,29,.94);color:#e9eef4;
-      border:1px solid #2c343d;border-radius:999px;padding:7px 12px;cursor:pointer;
-      box-shadow:0 6px 20px rgba(0,0,0,.45);font-size:12px;user-select:none}
-    .pill:hover{border-color:#3d4752}
+    .wrap{display:flex;flex-direction:row;align-items:center;gap:10px}
+    .bubbles{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+    .bubble{display:flex;align-items:center;justify-content:center;background:rgba(18,22,27,.55);
+      backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);
+      border:1px solid rgba(255,255,255,.10);color:#e9eef4;
+      box-shadow:0 6px 22px rgba(0,0,0,.45);cursor:pointer;font-family:inherit}
+    .bubble:hover{border-color:rgba(255,255,255,.22)}
+    .long{width:34px;min-height:96px;border-radius:999px;padding:13px 0;
+      display:flex;flex-direction:column;align-items:center;gap:9px;
+      overflow:hidden;white-space:nowrap}
+    .l-ep{font-size:11px;font-weight:700;line-height:1.25;letter-spacing:.4px;text-align:center;white-space:pre-line}
+    .l-div{width:20px;height:1px;background:rgba(255,255,255,.20)}
+    .l-prog{font-size:10px;color:#ffd21f;font-weight:600}
+    .short{width:34px;height:34px;border-radius:50%;font-size:14px;padding:0}
+    .short.off{opacity:.3;cursor:default;pointer-events:none}
     .sw{color:#e0a028;font-size:11px;line-height:1.3;padding:4px 2px 0}
     a.wiki{flex:0 0 auto;background:#222a33;color:#e9eef4;border:1px solid #2f3944;border-radius:8px;
       padding:6px 12px;font-size:11px;cursor:pointer;font-family:inherit;white-space:nowrap;text-decoration:none}
     a.wiki:hover{border-color:#3d4752}
-    .dot{width:7px;height:7px;border-radius:50%;background:#ffd21f;flex:none}
-    .dot.warn{background:#e0a028}
     b{color:#ffd21f;font-weight:600}
     .card{background:#11151a;border:1px solid #2c343d;border-radius:12px;margin-bottom:8px;
       width:356px;max-height:62vh;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.5);overflow:hidden}
@@ -545,12 +566,6 @@
     button:hover{border-color:#3d4752}
     .ft button{flex:0 0 auto;padding:6px 12px}
     button.hot{background:#ffd21f;color:#101010;border-color:#ffd21f;font-weight:600}
-    .bar{display:flex;align-items:center;gap:8px;justify-content:flex-end}
-    .nav{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(20,24,29,.94);color:#e9eef4;
-      border:1px solid #2c343d;cursor:pointer;font-size:14px;line-height:1;padding:0;
-      display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.45)}
-    .nav:hover{border-color:#3d4752}
-    .nav.off{opacity:.3;cursor:default;pointer-events:none}
   `;
 
   function el(tag, cls, text) {
@@ -563,46 +578,103 @@
   function buildHUD() {
     const root = el("div");
     root.id = "snl-order-root";
-    root.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:2147483000;font:13px/1.45 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif";
+    root.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:2147483000;font:13px/1.45 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;transition:opacity .35s ease,transform .35s ease";
     const sh = root.attachShadow({ mode: "open" });
     const st = document.createElement("style");
     st.textContent = CSS;
     sh.appendChild(st);
+
+    const wrap = el("div", "wrap");
     S.panel = el("div", "card");
     S.panel.style.display = "none";
-    S.pill = el("div", "pill");
-    const dot = el("span", "dot"); dot.id = "dot";
-    const txt = el("span"); txt.id = "txt";
-    S.pill.append(dot, txt);
-    const bar = el("div", "bar");
-    const prev = el("button", "nav off", "\u25c0"); prev.id = "prev";
-    const next = el("button", "nav off", "\u25b6"); next.id = "next";
+
+    const bubbles = el("div", "bubbles");
+    const long = el("div", "bubble long");
+    const epLine = el("div", "l-ep"); epLine.id = "epLine";
+    const divLine = el("div", "l-div");
+    const progLine = el("div", "l-prog"); progLine.id = "progLine";
+    long.append(epLine, divLine, progLine);
+    const prev = el("button", "bubble short off", "\u25b2"); prev.id = "prev";
+    const next = el("button", "bubble short off", "\u25bc"); next.id = "next";
     prev.title = t("prevClip"); next.title = t("nextClip");
     prev.onclick = () => jumpTo(-1);
     next.onclick = () => jumpTo(1);
-    bar.append(S.pill, prev, next);
-    sh.append(S.panel, bar);
-    S.pill.onclick = () => togglePanel();
+    bubbles.append(long, prev, next);
+    S.pill = long;
+    long.onclick = () => togglePanel();
+    wrap.append(S.panel, bubbles);
+    sh.append(wrap);
+
     S.hud = root;
     document.documentElement.appendChild(root);
+
+    // toast 单独挂在 body 上，避免 root 的 transform 影响 fixed 定位
+    S.toast = el("div");
+    S.toast.style.cssText = "position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(8px);background:rgba(18,22,27,.82);color:#fff;padding:8px 16px;border-radius:999px;font:13px/1.45 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;white-space:nowrap;max-width:70vw;overflow:hidden;text-overflow:ellipsis;z-index:2147483001;border:1px solid rgba(255,255,255,.12)";
+    document.body.appendChild(S.toast);
+
+    S.hud.addEventListener("mouseenter", () => { hovering = true; showHUD(); });
+    S.hud.addEventListener("mouseleave", () => { hovering = false; resetIdle(); });
     document.addEventListener("fullscreenchange", syncFullscreen);
-    syncFullscreen();
+    document.addEventListener("pause", () => showHUD(), true);
+    document.addEventListener("play", () => resetIdle(), true);
+    document.addEventListener("mousemove", onMouseMove);
+    layout();
+    resetIdle();
   }
 
-  // 全屏时把 pill 挪到进度条上方靠左，避开右下角设置/全屏按钮
-  function syncFullscreen() {
+  // 位置布局 + 智能显隐
+  function layout() {
     if (!S.hud) return;
     const fs = !!document.fullscreenElement;
-    S.hud.style.left = fs ? "20px" : "auto";
-    S.hud.style.right = fs ? "auto" : "16px";
-    S.hud.style.bottom = fs ? "64px" : "16px";
+    const faded = S.hud.dataset.faded === "1";
+    const tuck = faded ? " translateX(26px)" : "";
+    if (fs) {
+      S.hud.style.top = "50%"; S.hud.style.bottom = "auto";
+      S.hud.style.transform = "translateY(-50%)" + tuck;
+    } else {
+      S.hud.style.top = "auto"; S.hud.style.bottom = "16px";
+      S.hud.style.transform = tuck.trim() || "none";
+    }
+    S.hud.style.opacity = faded ? "0.28" : "1";
+  }
+  function showHUD() { if (S.hud) { S.hud.dataset.faded = "0"; layout(); } }
+  function fadeHUD() { if (S.hud) { S.hud.dataset.faded = "1"; layout(); } }
+  function syncFullscreen() { showHUD(); resetIdle(); }
+  function resetIdle() {
+    if (!S.hud) return;
+    showHUD();
+    clearTimeout(idleTimer);
+    if (!document.fullscreenElement) return;   // 非全屏不淡出
+    idleTimer = setTimeout(() => {
+      const v = document.querySelector("video.html5-main-video") || document.querySelector("video");
+      const paused = v ? v.paused : false;
+      const panelOpen = S.panel && S.panel.style.display !== "none";
+      if (!paused && !panelOpen && !hovering && !inRightZone) fadeHUD();
+    }, 3000);
+  }
+  function onMouseMove(e) {
+    inRightZone = e.clientX > window.innerWidth - 130;
+    resetIdle();
+  }
+  function toast(msg) {
+    if (!S.toast) return;
+    S.toast.textContent = msg;
+    S.toast.style.opacity = "1";
+    S.toast.style.transform = "translateX(-50%) translateY(0)";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      S.toast.style.opacity = "0";
+      S.toast.style.transform = "translateX(-50%) translateY(8px)";
+    }, 1600);
   }
 
   function togglePanel(force) {
     if (!S.panel) return;
     const show = force != null ? force : S.panel.style.display === "none";
     S.panel.style.display = show ? "flex" : "none";
-    if (show) renderPanel();
+    if (show) { renderPanel(); showHUD(); clearTimeout(idleTimer); }
+    else resetIdle();
   }
 
   function render() { renderPill(); renderPanel(); }
@@ -721,46 +793,38 @@
   function renderFail() {
     if (!S.pill || !S.hud) return;
     const sh = S.hud.shadowRoot;
-    const txt = sh.getElementById("txt");
-    txt.replaceChildren();
-    txt.append(`${S.label} \u00b7 `, el("b", null, t("naNotAvailable")));
-    const dot = sh.getElementById("dot");
-    if (dot) dot.className = "dot warn";
+    const epLine = sh.getElementById("epLine");
+    const progLine = sh.getElementById("progLine");
+    if (epLine) epLine.textContent = "S??\nE??";
+    if (progLine) progLine.textContent = "NA";
     S.pill.title = t("naWhy");
     S.pill.onclick = null;
     const pv = sh.getElementById("prev"), nx = sh.getElementById("next");
-    if (pv) pv.className = "nav off";
-    if (nx) nx.className = "nav off";
+    if (pv) pv.className = "bubble short off";
+    if (nx) nx.className = "bubble short off";
   }
 
   function renderPill() {
     if (S.fail) { renderFail(); return; }
     if (!S.pill) return;
     const sh = S.hud.shadowRoot;
-    const txt = sh.getElementById("txt");
+    const epLine = sh.getElementById("epLine");
+    const progLine = sh.getElementById("progLine");
+    const pv = sh.getElementById("prev"), nx = sh.getElementById("next");
     if (!S.blocks.length) {
-      txt.textContent = "LFNY en order";
-      const pv = sh.getElementById("prev"), nx = sh.getElementById("next");
-      if (pv) pv.className = "nav off";
-      if (nx) nx.className = "nav off";
+      if (epLine) epLine.textContent = "LFNY\nEN";
+      if (progLine) progLine.textContent = "\u2013";
+      if (pv) pv.className = "bubble short off";
+      if (nx) nx.className = "bubble short off";
       return;
     }
     const total = S.queue.length;
     const cur = S.queue.indexOf(vidNow());
-    const no = cur >= 0 ? cur + 1 : 0;
-    const pv = sh.getElementById("prev"), nx = sh.getElementById("next");
-    if (pv) pv.className = "nav" + (cur <= 0 ? " off" : "");
-    if (nx) nx.className = "nav" + (cur < 0 || cur >= total - 1 ? " off" : "");
-    txt.replaceChildren();
-    txt.append(`${S.label} \u00b7 `);
-    if (no) txt.append(el("b", null, String(no)), `/${total}`);
-    else txt.append(t("clipsCount", String(total)));
-    if (S.usedFallback) {
-      const q = el("a", "q", " ?");
-      q.title = t("qFallback");
-      q.onclick = e => { e.stopPropagation(); e.preventDefault(); };
-      txt.append(q);
-    }
+    if (epLine) epLine.textContent = `S${S.season}\nE${String(S.ep).padStart(2, "0")}`;
+    if (progLine) progLine.textContent = cur >= 0 ? `${cur + 1}/${total}` : `0/${total}`;
+    if (pv) pv.className = "bubble short" + (cur <= 0 ? " off" : "");
+    if (nx) nx.className = "bubble short" + (cur < 0 || cur >= total - 1 ? " off" : "");
+    S.pill.title = S.label;
   }
 
   /* ============ 主流程 ============ */
