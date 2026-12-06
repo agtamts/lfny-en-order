@@ -580,7 +580,7 @@
     prev.title = t("prevClip"); next.title = t("nextClip");
     prev.onclick = () => jumpTo(-1);
     next.onclick = () => jumpTo(1);
-    bar.append(prev, S.pill, next);
+    bar.append(S.pill, prev, next);
     sh.append(S.panel, bar);
     S.pill.onclick = () => togglePanel();
     S.hud = root;
