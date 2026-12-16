@@ -210,18 +210,22 @@
     }
     let blocks = null;
     let usedFallback = false;
+    let fbEntry = null;
     if (rows && rows.length >= 5) blocks = window.SNL.match(rows, items);
     if (!blocks) {
       const fb = await loadFallback();
-      if (fb[pid]) { blocks = fb[pid].blocks; usedFallback = true; }
+      if (fb[pid]) { fbEntry = fb[pid]; blocks = fbEntry.blocks; usedFallback = true; }
     }
     if (!blocks) return null;
-    // 标题解析不到时（如 watch 页切换视频后），复用缓存里上一回的 episode 元数据，避免显示 S0E00
+    // 标题解析不到时（如 watch 页切换视频后），复用缓存里上一回的 episode 元数据，避免显示 S0E00；
+    // 缓存也没有时，再退回内置快照里的 season/ep（第一次加载、标题还没读到的场景）
     const prev = c && c.v ? c.v : null;
     const label = meta ? (meta.label + (meta.host ? " \u00b7 " + meta.host : ""))
-                : (special ? special.label : (prev ? prev.label : plTitle));
-    const v = { label, season: meta ? meta.season : (prev ? prev.season : 0),
-                ep: meta ? meta.ep : (prev ? prev.ep : 0), blocks, n: items.length, schema: ORDER_SCHEMA,
+                : (special ? special.label : (prev ? prev.label : (fbEntry ? fbEntry.label : plTitle)));
+    const v = { label,
+                season: meta ? meta.season : (prev ? prev.season : (fbEntry ? fbEntry.season : 0)),
+                ep: meta ? meta.ep : (prev ? prev.ep : (fbEntry ? fbEntry.ep : 0)),
+                blocks, n: items.length, schema: ORDER_SCHEMA,
                 fallback: usedFallback,
                 wikiUrl: wikiPage ? "https://snl.fandom.com/wiki/" + wikiPage.replace(/ /g, "_") : null };
     await set({ [key]: { v, ts: Date.now() } });

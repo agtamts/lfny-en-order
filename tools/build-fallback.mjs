@@ -35,6 +35,7 @@ for (const k of keys) {
     const blocks = SNL.match(rows, playlistItems(pid));
     out[pid] = {
       label: `S${season}E${ep}`,
+      season, ep,
       blocks: blocks.map(b => ({
         wiki: b.wiki, cat: b.cat, group: b.group, ...(b.extra ? { extra: true } : {}),
         videos: b.videos.map(v => ({ vid: v.vid, title: v.title })),
