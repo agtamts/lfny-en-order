@@ -31,3 +31,7 @@ echo "── 3/3 打包"
 (cd /tmp/lfny-ff && zip -rq "$OUT" . -x '.*' -x '*/.DS_Store')
 echo "built $OUT"
 unzip -p "$OUT" manifest.json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const m=JSON.parse(s);console.log("  version:",m.version,"| gecko:",m.browser_specific_settings.gecko.id,"| background:",JSON.stringify(m.background));})'
+
+# 同时输出未打包目录，供 about:debugging 临时载入（Firefox 认 background.scripts，不认 service_worker）
+rm -rf "$ROOT/dist/firefox" && cp -R /tmp/lfny-ff "$ROOT/dist/firefox"
+echo "unpacked: $ROOT/dist/firefox/  ← about:debugging 载入这里的 manifest.json"
