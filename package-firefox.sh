@@ -20,7 +20,11 @@ const fs = require("fs");
 const p = "/tmp/lfny-ff/manifest.json";
 const m = JSON.parse(fs.readFileSync(p, "utf8"));
 m.browser_specific_settings = {
-  gecko: { id: "lfny-en-order@agtamts.github.io", strict_min_version: "109.0" }
+  gecko: {
+    id: "lfny-en-order@agtamts.github.io",
+    strict_min_version: "109.0",
+    data_collection_permissions: { required: ["none"] }
+  }
 };
 m.background = { scripts: ["background.js"] };   // Firefox MV3 用 event page，不用 service_worker
 fs.writeFileSync(p, JSON.stringify(m, null, 2));
