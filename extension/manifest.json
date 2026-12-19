@@ -51,5 +51,6 @@
     "service_worker": "background.js"
   },
   "short_name": "LFNY en order",
-  "default_locale": "en"
+  "default_locale": "en",
+  "options_page": "editor.html"
 }

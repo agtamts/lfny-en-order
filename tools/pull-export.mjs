@@ -21,7 +21,7 @@ for (const e of eps) {
   const blocks = [];
   let cur = null;
   for (const r of e.rows) {
-    const key = `${r.wiki}\u0000${r.cat}\u0000${r.grp}\u0000${r.extra ? 1 : 0}`;
+    const key = `${r.segment_id ?? ""}:${r.wiki}\u0000${r.cat}\u0000${r.grp}\u0000${r.extra ? 1 : 0}`;
     if (!cur || cur.key !== key) {
       cur = { key, wiki: r.wiki, cat: r.cat, group: r.extra ? 3 : (r.grp || 0), videos: [] };
       if (r.extra) cur.extra = true;

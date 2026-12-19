@@ -181,10 +181,13 @@
   }
 
   /* ============ 顺序 ============ */
-  async function resolveOrder(pid, plTitle, items) {
+  async function resolveOrder(pid, plTitle, items, review) {
     const key = "order:" + pid;
     const c = (await get(key))[key];
     // 已核准（金标准）：人工核过的顺序优先于维基自动匹配，也优先于缓存
+    if (review?.approved && Array.isArray(review.blocks)) {
+      return { ...review, reviewVersion: review.version, fallback: false, wikiUrl: null };
+    }
     const fb0 = await loadFallback();
     const g = fb0[pid];
     if (g && g.approved) {
@@ -304,6 +307,11 @@
     const q = [];
     orderedBlocks().forEach(b => b.videos.forEach(v => q.push(v.vid)));
     S.queue = q;
+    // Local only. Capture the order after both playlist and sub-segment overrides.
+    if (S.pid && S.reviewVersion) {
+      set({ ["seen:" + S.pid]: { ts: Date.now(), version: S.reviewVersion,
+        blocks: displayBlocks(), queue: q } });
+    }
   }
 
   async function moveBlock(key, dir) {
@@ -942,7 +950,7 @@
     if (!S.hud) buildHUD();
     pruneStorage();
     if (pid !== S.pid) {
-      S.pid = pid; S.blocks = []; S.queue = []; S.custom = null; S.pos = null; S.fail = null; S.wikiUrl = null;
+      S.reviewVersion = null; S.pid = pid; S.blocks = []; S.queue = []; S.custom = null; S.pos = null; S.fail = null; S.wikiUrl = null;
     } else if (S.blocks.length) {
       // 同一片单内切视频：顺序已加载，不重新解析（避免 watch 页片单面板没加载出来时误判失败把插件藏掉）
       S.hud.style.display = "";
@@ -951,12 +959,15 @@
     }
     S.hud.style.display = "none";
 
+    const localReview = (await get("review:" + pid))["review:" + pid];
     for (let attempt = 0; attempt < 6; attempt++) {
       const { title, items } = readPlaylist();
-      if (items.length >= 3) {
-        const r = await resolveOrder(pid, title, items);
+      if (localReview?.approved || items.length >= 3) {
+        const r = await resolveOrder(pid, title, items, localReview);
         if (r) {
           S.fail = null;
+          if (S.pid !== pid) return;
+          S.reviewVersion = r.reviewVersion || null;
           S.blocks = r.blocks; S.label = r.label; S.season = r.season; S.ep = r.ep;
           S.usedFallback = !!r.fallback;
           S.wikiUrl = r.wikiUrl || null;
