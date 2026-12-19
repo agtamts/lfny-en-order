@@ -188,7 +188,9 @@
     const fb0 = await loadFallback();
     const g = fb0[pid];
     if (g && g.approved) {
-      const v = { label: g.label, season: g.season, ep: g.ep, blocks: g.blocks,
+      const m = parseLabel(plTitle);
+      const label = m ? (m.label + (m.host ? " \u00b7 " + m.host : "")) : g.label;
+      const v = { label, season: g.season, ep: g.ep, blocks: g.blocks,
                   n: items.length, schema: ORDER_SCHEMA, fallback: false, wikiUrl: null };
       await set({ [key]: { v, ts: Date.now() } });
       return v;
