@@ -184,6 +184,15 @@
   async function resolveOrder(pid, plTitle, items) {
     const key = "order:" + pid;
     const c = (await get(key))[key];
+    // 已核准（金标准）：人工核过的顺序优先于维基自动匹配，也优先于缓存
+    const fb0 = await loadFallback();
+    const g = fb0[pid];
+    if (g && g.approved) {
+      const v = { label: g.label, season: g.season, ep: g.ep, blocks: g.blocks,
+                  n: items.length, schema: ORDER_SCHEMA, fallback: false, wikiUrl: null };
+      await set({ [key]: { v, ts: Date.now() } });
+      return v;
+    }
     if (c && c.v && c.v.schema === ORDER_SCHEMA && Date.now() - c.ts < CACHE_TTL) {
       return c.v;
     }
