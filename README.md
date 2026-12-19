@@ -48,15 +48,16 @@ YouTube playlist clips ───────────────────
                                         (结束前 10 秒切段；广告播放中不切)
 ```
 
-匹配全部在本地 content script 里完成。维基响应缓存在 `chrome.storage.local`（7 天）；**已核准的期**直接从内置快照读取（人工核过的顺序优先于自动匹配），维基不可达时其余期数回退到自动生成的快照（S50–S52 共 47 期）。
+匹配全部在本地 content script 里完成。**已核准的期**优先从 GitHub Pages 拉取（`agtamts.github.io/lfny-en-order-data/approved.json`，本地缓存 1 小时），拉不到时退回内置快照；未核准的期现场抓维基自动匹配，维基不可达时再退回自动生成的快照（S50–S52 共 47 期）。
 
 ## 数据来源与人工核对
 
-顺序来自 SNL Fandom 维基（网友编辑，绝大多数正确、偶尔有误）。为了把维基对不上、或顺序存疑的期数修准，配了一套人工核对后台：
+顺序来自 SNL Fandom 维基（网友编辑，绝大多数正确、偶尔有误）。为了把维基对不上、或顺序存疑的期数修准，配了一套人工核对 + 自动分发管线：
 
 - 核对工作台：<https://lfny.agtamts.uk>（Cloudflare Workers + D1）
 - `node tools/sync.mjs` —— 自动生成的顺序 + find 对照推送到后台
-- 后台核准后，`node tools/pull-export.mjs` —— 把已核准的期回灌进 `extension/fallback.json`（`approved` 标记，插件优先使用）
+- 后台核准后，GitHub Actions **每小时自动**导出已核准的期到 <https://agtamts.github.io/lfny-en-order-data/approved.json>（仓库 `lfny-en-order-data`）
+- 插件运行时从这个公开 JSON 拉核准顺序；`node tools/pull-export.mjs` 则把同一份数据回灌进 `extension/fallback.json` 作离线兜底
 
 ## 说明 Notes and limitations
 
