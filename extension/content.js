@@ -247,10 +247,31 @@
   }
 
   let fallbackCache = null;
+  const REMOTE_URL = "https://agtamts.github.io/lfny-en-order-data/approved.json";
+  const REMOTE_TTL = 3600 * 1000;   // 远程核准数据本地缓存 1 小时
   async function loadFallback() {
     if (fallbackCache) return fallbackCache;
-    try { fallbackCache = await (await fetch(chrome.runtime.getURL("fallback.json"))).json(); }
-    catch (e) { fallbackCache = {}; }
+    // 打包快照（本地，离线兜底）
+    let bundled = {};
+    try { bundled = await (await fetch(chrome.runtime.getURL("fallback.json"))).json(); }
+    catch (e) { bundled = {}; }
+    // 远程核准数据（GitHub Pages，比打包快照新；拉到就覆盖同一批期数）
+    let remote = null;
+    try {
+      const ck = (await get("remote:approved"))["remote:approved"];
+      if (ck && ck.v && Date.now() - ck.ts < REMOTE_TTL) {
+        remote = ck.v;
+      } else {
+        const r = await fetch(REMOTE_URL, { credentials: "omit" });
+        if (r.ok) {
+          remote = await r.json();
+          await set({ "remote:approved": { v: remote, ts: Date.now() } });
+        } else if (ck && ck.v) {
+          remote = ck.v;   // 拉取失败：退回过期缓存
+        }
+      }
+    } catch (e) { log("远程核准数据不可达，用打包快照", e); }
+    fallbackCache = remote ? { ...bundled, ...remote } : bundled;
     return fallbackCache;
   }
 
