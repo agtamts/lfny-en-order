@@ -1,0 +1,25 @@
+name: auto-import-new-episodes
+
+on:
+  schedule:
+    - cron: "30 6 * * 1"   # 周一 6:30 UTC（周六播出后，周日/周一 playlist 已就绪）
+    - cron: "30 6 * * 4"   # 周四 6:30 UTC（兜底：维基/playlist 更新晚的情况）
+  workflow_dispatch: {}
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 装 yt-dlp
+        run: pip install -q yt-dlp
+      - name: 导入 S52 新期数
+        run: node tools/push-review.mjs 52
+        env:
+          LFNY_REVIEW_URL: https://lfny.agtamts.uk

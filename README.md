@@ -55,8 +55,9 @@ YouTube playlist clips ───────────────────
 顺序来自 SNL Fandom 维基（网友编辑，绝大多数正确、偶尔有误）。为了把维基对不上、或顺序存疑的期数修准，配了一套人工核对 + 自动分发管线：
 
 - 核对工作台：<https://lfny.agtamts.uk>（Cloudflare Workers + D1）
-- `node tools/sync.mjs` —— 自动生成的顺序 + find 对照推送到后台
-- 后台核准后，GitHub Actions **每小时自动**导出已核准的期到 <https://agtamts.github.io/lfny-en-order-data/approved.json>（仓库 `lfny-en-order-data`）
+- GitHub Actions **每周自动导入**新期数（周一/周四），随节目播出自动进后台待核准
+- `node tools/sync.mjs` —— 手动推送自动顺序 + find 对照到后台
+- 后台核准后，点工作台「⇧ 导出」按钮（或 `gh workflow run auto-export-approved -R agtamts/lfny-en-order-data`）把已核准的期发布到 <https://agtamts.github.io/lfny-en-order-data/approved.json>
 - 插件运行时从这个公开 JSON 拉核准顺序；`node tools/pull-export.mjs` 则把同一份数据回灌进 `extension/fallback.json` 作离线兜底
 
 ## 说明 Notes and limitations
