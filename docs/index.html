@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LFNY en order — SNL episodes, in broadcast order</title>
+<meta name="description" content="A tiny browser extension that reorders Saturday Night Live playlists on YouTube so they play in the order the show aired.">
+<style>
+  :root{
+    --bg:#0e1116; --card:#11151a; --card2:#161c23; --border:#232a32; --border2:#2c343d;
+    --ink:#e9eef4; --muted:#9aa6b2; --dim:#7f8b98;
+    --yellow:#ffd21f; --amber:#e0a028;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; -webkit-font-smoothing:antialiased; text-wrap:pretty;
+  }
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--border)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:.2px}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--yellow);flex:none}
+  .brand .en{font-family:var(--mono);color:var(--yellow);font-size:13px}
+  nav .right{display:flex;align-items:center;gap:14px}
+  nav a.gh{color:var(--muted);font-size:13px;text-decoration:none;border-bottom:1px solid transparent}
+  nav a.gh:hover{color:var(--ink);border-color:var(--border2)}
+  .lang{display:flex;border:1px solid var(--border2);border-radius:8px;overflow:hidden;font-size:12px}
+  .lang button{background:transparent;color:var(--muted);border:0;padding:5px 10px;cursor:pointer;font-family:inherit}
+  .lang button.on{background:var(--card2);color:var(--ink)}
+
+  /* hero */
+  header.hero{padding:72px 0 48px}
+  .hero .kicker{font-family:var(--mono);font-size:12px;color:var(--yellow);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px}
+  h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:0 0 18px;font-weight:800;letter-spacing:-.5px;max-width:17ch}
+  h1 .accent{color:var(--yellow)}
+  .hero p.lead{font-size:17px;color:var(--muted);max-width:56ch;margin:0 0 28px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--border2)}
+  .btn.primary{background:var(--yellow);color:#151200;border-color:var(--yellow)}
+  .btn.primary:hover{background:#ffe45e}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.ghost:hover{background:var(--card2)}
+  .soon{font-size:12px;color:var(--dim)}
+
+  /* demo panel */
+  .demo{margin:0 0 72px}
+  .demo .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px 24px;max-width:680px}
+  .demo .hdr{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;color:var(--dim);margin-bottom:16px}
+  .demo .hdr .dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);flex:none}
+  .demo .pill{display:inline-block;font-family:var(--mono);font-size:12px;color:var(--ink);background:var(--card2);border:1px solid var(--border2);border-radius:999px;padding:5px 12px;margin-bottom:16px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media(max-width:640px){.cols{grid-template-columns:1fr}}
+  .col h3{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--dim);margin:0 0 10px}
+  .col ol{margin:0;padding:0;list-style:none;counter-reset:n}
+  .col li{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+  .col li:last-child{border-bottom:0}
+  .col li::before{counter-increment:n;content:counter(n);font-family:var(--mono);font-size:11px;color:var(--dim);min-width:14px}
+  .col.bad li{color:var(--dim)}
+  .col.bad li::before{content:"—";color:var(--amber)}
+  .col.good li{color:var(--ink)}
+  .col.good li::before{color:var(--yellow)}
+  .col.good li b{color:var(--yellow);font-weight:600}
+
+  /* sections */
+  section{padding:0 0 64px}
+  section h2{font-size:26px;margin:0 0 14px;font-weight:700;letter-spacing:-.3px}
+  section .sub{color:var(--muted);max-width:60ch;margin:0 0 26px;font-size:15px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:720px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px}
+  .step .n{font-family:var(--mono);font-size:12px;color:var(--yellow);margin-bottom:10px;display:block}
+  .step h3{font-size:16px;margin:0 0 6px;font-weight:650}
+  .step p{font-size:14px;color:var(--muted);margin:0}
+  .privacy{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px}
+  .privacy ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 24px}
+  @media(max-width:640px){.privacy ul{grid-template-columns:1fr}}
+  .privacy li{display:flex;gap:10px;font-size:14px;color:var(--muted)}
+  .privacy li::before{content:"✓";color:var(--yellow);font-weight:700}
+
+  footer{border-top:1px solid var(--border);padding:28px 0 48px;margin-top:8px}
+  footer .links{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:14px}
+  footer a{color:var(--muted);font-size:13px;text-decoration:none}
+  footer a:hover{color:var(--ink)}
+  footer .disc{font-size:12px;color:var(--dim);max-width:70ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+    <div class="brand"><span class="dot"></span>LFNY <span class="en">en order</span></div>
+    <div class="right">
+      <a class="gh" href="https://github.com/agtamts/lfny-en-order">GitHub</a>
+      <div class="lang">
+        <button id="lang-en" class="on">EN</button>
+        <button id="lang-zh">中文</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="kicker" data-i18n="hero.kicker">Browser extension · Chrome &amp; Firefox</div>
+    <h1><span data-i18n="hero.t1">SNL episodes,</span><br><span class="accent" data-i18n="hero.t2">in the order they aired.</span></h1>
+    <p class="lead" data-i18n="hero.lead">A tiny extension that reorders Saturday Night Live playlists on YouTube — Cold Open first, Weekend Update where it belongs, and the whole episode autoplays in broadcast order.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/agtamts/lfny-en-order#install" data-i18n="hero.chrome">Add to Chrome</a>
+      <a class="btn ghost" href="https://github.com/agtamts/lfny-en-order#install" data-i18n="hero.firefox">Add to Firefox</a>
+      <span class="soon" data-i18n="hero.soon">Chrome Web Store &amp; Firefox AMO — under review</span>
+    </div>
+  </header>
+
+  <div class="demo">
+    <div class="card">
+      <div class="hdr"><span class="dot"></span>LFNY en order</div>
+      <div class="pill">S51E19 · Matt Damon · 15 clips</div>
+      <div class="cols">
+        <div class="col bad">
+          <h3 data-i18n="demo.bad">YouTube upload order</h3>
+          <ol>
+            <li>Monologue</li><li>Sketch</li><li>Cold Open</li><li>Music</li>
+            <li>Weekend Update</li><li>Pretape</li><li>Sketch</li>
+          </ol>
+        </div>
+        <div class="col good">
+          <h3 data-i18n="demo.good">LFNY order</h3>
+          <ol>
+            <li><b>Cold Open</b></li><li><b>Monologue</b></li><li><b>Sketch</b></li>
+            <li><b>Pretape</b></li><li><b>Weekend Update</b></li><li><b>Sketch</b></li><li><b>Music</b></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2 data-i18n="fix.h">Why it exists</h2>
+    <p class="sub" data-i18n="fix.p">YouTube lists a night's clips in upload order, which scrambles the show. This restores the actual broadcast sequence — segment by segment — and keeps rolling through the whole episode.</p>
+  </section>
+
+  <section>
+    <h2 data-i18n="use.h">How it works</h2>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><h3 data-i18n="use.s1h">Open any SNL playlist</h3><p data-i18n="use.s1p">Every official episode playlist on the Saturday Night Live channel.</p></div>
+      <div class="step"><span class="n">02</span><h3 data-i18n="use.s2h">It reorders itself</h3><p data-i18n="use.s2p">The panel matches each clip to the wiki and sorts it into broadcast order.</p></div>
+      <div class="step"><span class="n">03</span><h3 data-i18n="use.s3h">Just press play</h3><p data-i18n="use.s3p">It autoplays the whole night — then carries you into the next episode.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="priv.h">Private by design</h2>
+    <div class="privacy">
+      <ul>
+        <li data-i18n="priv.1">No account, no sign-in</li>
+        <li data-i18n="priv.2">No data collection, no analytics</li>
+        <li data-i18n="priv.3">No server — it runs in your browser</li>
+        <li data-i18n="priv.4">No tracking of what you watch</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="https://agtamts.github.io/lfny-en-order-policy/">Privacy policy</a>
+      <a href="https://github.com/agtamts/lfny-en-order">Source code</a>
+      <a href="https://lfny.agtamts.uk/">Review workbench</a>
+    </div>
+    <div class="disc" data-i18n="footer.disc">Unofficial fan tool. Not affiliated with, endorsed by, or connected to NBC or Saturday Night Live.</div>
+  </footer>
+
+</div>
+
+<script>
+  const I18N = {
+    en: {
+      "hero.kicker": "Browser extension · Chrome & Firefox",
+      "hero.t1": "SNL episodes,",
+      "hero.t2": "in the order they aired.",
+      "hero.lead": "A tiny extension that reorders Saturday Night Live playlists on YouTube — Cold Open first, Weekend Update where it belongs, and the whole episode autoplays in broadcast order.",
+      "hero.chrome": "Add to Chrome",
+      "hero.firefox": "Add to Firefox",
+      "hero.soon": "Chrome Web Store & Firefox AMO — under review",
+      "demo.bad": "YouTube upload order",
+      "demo.good": "LFNY order",
+      "fix.h": "Why it exists",
+      "fix.p": "YouTube lists a night's clips in upload order, which scrambles the show. This restores the actual broadcast sequence — segment by segment — and keeps rolling through the whole episode.",
+      "use.h": "How it works",
+      "use.s1h": "Open any SNL playlist", "use.s1p": "Every official episode playlist on the Saturday Night Live channel.",
+      "use.s2h": "It reorders itself", "use.s2p": "The panel matches each clip to the wiki and sorts it into broadcast order.",
+      "use.s3h": "Just press play", "use.s3p": "It autoplays the whole night — then carries you into the next episode.",
+      "priv.h": "Private by design",
+      "priv.1": "No account, no sign-in",
+      "priv.2": "No data collection, no analytics",
+      "priv.3": "No server — it runs in your browser",
+      "priv.4": "No tracking of what you watch",
+      "footer.disc": "Unofficial fan tool. Not affiliated with, endorsed by, or connected to NBC or Saturday Night Live."
+    },
+    zh: {
+      "hero.kicker": "浏览器扩展 · Chrome & Firefox",
+      "hero.t1": "SNL 每集，",
+      "hero.t2": "按播出顺序播。",
+      "hero.lead": "一个小插件，把 YouTube 上的 SNL 分集播放列表按实际播出顺序重排——Cold Open 在最前，Weekend Update 回到它该在的位置，整集自动连播。",
+      "hero.chrome": "添加到 Chrome",
+      "hero.firefox": "添加到 Firefox",
+      "hero.soon": "Chrome 商店 & Firefox 附加组件 — 审核中",
+      "demo.bad": "YouTube 上传顺序",
+      "demo.good": "LFNY 重排顺序",
+      "fix.h": "它解决什么",
+      "fix.p": "YouTube 按上传顺序排列当晚的片段，节目被打乱。这个插件按段恢复真实播出顺序，并一路连播完整集。",
+      "use.h": "怎么用",
+      "use.s1h": "打开任意 SNL 播放列表", "use.s1p": "SNL 官方频道的每集分集播放列表。",
+      "use.s2h": "它自动重排", "use.s2p": "面板把每个片段和维基对应，按播出顺序排序。",
+      "use.s3h": "点播放就行", "use.s3p": "整晚自动连播，播完还自动接下一期。",
+      "priv.h": "隐私优先",
+      "priv.1": "无需账号、无需登录",
+      "priv.2": "不收集数据、无统计",
+      "priv.3": "无服务器——全在你浏览器里跑",
+      "priv.4": "不追踪你看什么",
+      "footer.disc": "非官方同好工具，与 NBC 及 Saturday Night Live 无关、无任何关联。"
+    }
+  };
+  let lang = "en";
+  function apply(){
+    document.documentElement.lang = lang;
+    document.getElementById("lang-en").classList.toggle("on", lang==="en");
+    document.getElementById("lang-zh").classList.toggle("on", lang==="zh");
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (I18N[lang][k] != null) el.innerHTML = I18N[lang][k];
+    });
+    try{ localStorage.setItem("lfny-lang", lang); }catch(e){}
+  }
+  document.getElementById("lang-en").onclick = () => { lang="en"; apply(); };
+  document.getElementById("lang-zh").onclick = () => { lang="zh"; apply(); };
+  try{ const s = localStorage.getItem("lfny-lang"); if (s==="en"||s==="zh") lang = s; }catch(e){}
+  apply();
+</script>
+</body>
+</html>
